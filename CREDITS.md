@@ -1,0 +1,39 @@
+# Manbalar
+
+Har bir skill o'z papkasidagi `LICENSE` (yoki `LICENSE.txt`, `NOTICE.md`) shartlari bilan tarqatiladi.
+
+| Manba | Litsenziya | Skillar |
+|---|---|---|
+| adithya-s-k/manim_skill | MIT | manim-composer, manimce-best-practices |
+| AgriciDaniel/claude-shorts | MIT | shorts |
+| Ansub/claude-shorts | MIT | claude-shorts |
+| anthropics/skills | Apache-2.0 | algorithmic-art, canvas-design, frontend-design, slack-gif-creator, theme-factory |
+| buildfastwithai/buildfast-skills | MIT | generative-film, motion-studio |
+| calesthio/generative-media-skills | MIT | motion-graphics-direction, title-kinetic-typography |
+| charlie947/motion-graphics-skills | MIT | animated-chart, apple-launch-film, brand-intake, launch-video, loop-cover, milestone-reveal, motion-brief-writer, motion-effects, motion-prompt-writer, reel-export, reference-to-motion, title-sequence-3d, vox-explainer |
+| CloudAI-X/threejs-skills | MIT | threejs-animation, threejs-fundamentals, threejs-geometry, threejs-interaction, threejs-lighting, threejs-loaders, threejs-materials, threejs-performance, threejs-postprocessing, threejs-react-three-fiber, threejs-shaders, threejs-textures |
+| debpalash/VoiceStudio | AGPL-3.0 | voicestudio |
+| diffusionstudio/lottie | MIT | text-to-lottie |
+| digitalsamba/agent-video-toolkit | MIT | ffmpeg |
+| emilkowalski/skills | MIT | animate, animation-performance, animation-vocabulary, apple-design, choreograph, emil-design-eng, find-animation-opportunities, gestures, improve-animations, learn-taste, prototype, review-animations |
+| GoogleChrome/modern-web-guidance | Apache-2.0 | modern-web-guidance |
+| greensock/gsap-skills | MIT | gsap-core, gsap-frameworks, gsap-performance, gsap-plugins, gsap-react, gsap-scrolltrigger, gsap-timeline, gsap-utils |
+| heygen-com/hyperframes | Apache-2.0 | figma, hyperframes, hyperframes-cli, hyperframes-registry, media-use, remotion-to-hyperframes, reverse-any-video, slideshow, style-sampling |
+| heygen-com/hyperframes-community-skills | Apache-2.0 | camera-3d-captions, p5-paint-animation, session-story |
+| iart-ai/kinetic-typography-skills | MIT | kinetic-typography |
+| iart-ai/motion-design-skills | MIT | after-effects, animation-principles, beat-sync-editing, color-motion, logo-animation, motion-art-direction, motion-background, remotion-video, shot-composition |
+| kurbaitaev/ghost-editor | MIT | ghost-editor |
+| Leonxlnx/cinetic | MIT | cinetic |
+| Leonxlnx/taste-skill | MIT | design-taste-frontend |
+| LottieFiles/motion-design-skill | MIT | motion-design |
+| MengTo/Skills | MIT | html-demo |
+| OpenMontageInc/OpenMontage | AGPL-3.0 | canvas-procedural-animation, character-animation-qa, character-rigging, framer-motion, lottie-bodymovin, motion-graphics, music-to-video, pose-library-design, svg-character-animation, threejs-world-generation, video-download, video-edit, video-understand, visual-style, website-to-video |
+| pbakaus/impeccable | Apache-2.0 | impeccable |
+| Rieranthony/product-film-skill | MIT | product-film |
+| vercel-labs/skills | MIT | find-skills |
+| (shu repo) | MIT | animatsiya-qoidalari |
+
+## O'zgartirishlar
+
+- `generative-film`, `character-rigging`, `canvas-procedural-animation`: `SKILL.md` dagi `description` qatori YAML xatosini tuzatish uchun qo'shtirnoqqa olindi (2026-12-07). Boshqa o'zgarish yo'q.
+- Qolgan skillar manbadagidek, faqat kesh papkalari (`__pycache__`, `node_modules`) olib tashlangan.
