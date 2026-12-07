@@ -1,5 +1,7 @@
 # Animatsiya skillari
 
+**Jamlagan va tartibga solgan: [isoqovrozimurod](https://github.com/isoqovrozimurod)**
+
 128 ta agent skill bitta joyda: web animatsiya, motion grafika, 3D (three.js va Blender), video yaratish, Reels, montaj va ovoz.
 Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot va boshqa agentlarda ishlaydi.
 
@@ -98,6 +100,18 @@ Bunday talablar har bir skillning `SKILL.md` faylida yozilgan.
 npx skills add remotion-dev/skills -g -a claude-code -y
 ```
 
+## Muallif
+
+To'plamni **isoqovrozimurod** jamlagan va tartibga solgan.
+`animatsiya-qoidalari`, `foydali-reels` va `3d-explainer-reels` skillarining muallifi ham isoqovrozimurod.
+
+Bu repodan foydalansangiz, fork qilsangiz yoki skillarni boshqa joyda tarqatsangiz, manbani ko'rsating:
+
+> animatsiya-skills — jamlagan isoqovrozimurod, https://github.com/isoqovrozimurod/animatsiya-skills
+
+Har bir skill papkasida shu ma'lumot yozilgan `TOPLAM.md` fayli bor. Skillni ko'chirganda uni va `LICENSE` faylini saqlang.
+
 ## Litsenziya
 
-Har bir skill o'z papkasidagi `LICENSE` fayli shartlari bilan tarqatiladi (MIT, Apache-2.0 yoki AGPL-3.0). Batafsil: [CREDITS.md](CREDITS.md).
+To'plamning o'zi (skillarni tanlash va tartiblash, README, CREDITS, `tools/`) va isoqovrozimurod yozgan skillar MIT litsenziyasi bilan tarqatiladi: [LICENSE](LICENSE).
+Boshqa skillar o'z papkasidagi `LICENSE` fayli shartlari bilan tarqatiladi (MIT, Apache-2.0 yoki AGPL-3.0). Batafsil: [CREDITS.md](CREDITS.md).

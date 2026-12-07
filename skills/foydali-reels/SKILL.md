@@ -1,6 +1,10 @@
 ---
 name: foydali-reels
 description: "foydali.dev Instagram Reels formulasi: 3 soniyalik ilmoq, bob tuzilishi, karaoke titr, HUD, sababli o'tishlar, CTA, ovoz. AI va texnologiya bo'yicha o'zbekcha 9:16 video qilishda o'qing."
+license: MIT
+metadata:
+  author: isoqovrozimurod
+  source: https://github.com/isoqovrozimurod/animatsiya-skills
 ---
 
 # foydali.dev Reels formulasi

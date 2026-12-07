@@ -1,5 +1,8 @@
 # Manbalar
 
+To'plamni jamlagan va tartibga solgan: **isoqovrozimurod** (https://github.com/isoqovrozimurod/animatsiya-skills).
+Quyidagi jadvalda har bir skillning asl manbasi ko'rsatilgan.
+
 Har bir skill o'z papkasidagi `LICENSE` (yoki `LICENSE.txt`, `NOTICE.md`) shartlari bilan tarqatiladi.
 
 | Manba | Litsenziya | Skillar |
@@ -40,4 +43,5 @@ Har bir skill o'z papkasidagi `LICENSE` (yoki `LICENSE.txt`, `NOTICE.md`) shartl
 - `generative-film`, `character-rigging`, `canvas-procedural-animation`: `SKILL.md` dagi `description` qatori YAML xatosini tuzatish uchun qo'shtirnoqqa olindi (2026-12-07). Boshqa o'zgarish yo'q.
 - `3d-metal-material`: `description` qatori xuddi shu sababdan qo'shtirnoqqa olindi (2026-12-07).
 - `text-to-blender`: `description` dagi "Blender nomi aytilmagan 3D so'rovlarda ham ishlat" jumlasi "faqat Blender, Blender render yoki fotoreal 3D so'ralganda ishlat; three.js/HyperFrames 3D uchun `3d-explainer-reels`" ga almashtirildi, toki u har qanday 3D so'rovni o'ziga tortmasin (2026-12-07).
+- Har bir skill papkasiga `TOPLAM.md` fayli qo'shildi: unda to'plamni jamlovchi va manba ko'rsatilgan. Skillarning o'z fayllari bu bilan o'zgarmadi (2026-12-07).
 - Qolgan skillar manbadagidek, faqat kesh papkalari (`__pycache__`, `node_modules`) olib tashlangan.

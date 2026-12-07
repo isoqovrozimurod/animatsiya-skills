@@ -1,6 +1,10 @@
 ---
 name: animatsiya-qoidalari
 description: "Generik bo'lmagan animatsiya qoidalari: motion thesis, easing, vaqt, titr kirishi, sahna o'tishi, seek(t) video, 6 tegli brief. Har qanday animation, motion graphics, video, web dizayn ishida o'qing."
+license: MIT
+metadata:
+  author: isoqovrozimurod
+  source: https://github.com/isoqovrozimurod/animatsiya-skills
 ---
 
 # Animatsiya qoidalari

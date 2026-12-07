@@ -1,6 +1,10 @@
 ---
 name: 3d-explainer-reels
 description: "9:16 3D tushuntirish Reels: kesma diorama, portlatilgan ko'rinish, skaner, yig'iluvchi dunyo, kamera, yorug'lik, 3D'ga bog'langan yorliq va HUD. three.js+HyperFrames, Blender yo'li."
+license: MIT
+metadata:
+  author: isoqovrozimurod
+  source: https://github.com/isoqovrozimurod/animatsiya-skills
 ---
 
 # 3D tushuntirish Reels (foydali.dev)
