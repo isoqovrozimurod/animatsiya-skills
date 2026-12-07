@@ -48,6 +48,30 @@ npx skills update
 Repo'ni yuklab oling va kerakli `skills/<nom>` papkasini agentning skill papkasiga nusxalang.
 Claude Code'da bu `~/.claude/skills/` papkasi.
 
+### Internet sekin bo'lsa
+
+Repo hajmi taxminan 75 MB, `npx skills` esa yuklab olishni 5 daqiqagacha kutadi.
+`Clone timed out` yoki `Connection was reset` xatosi chiqsa, kutish vaqtini 10 daqiqaga oshiring.
+
+Windows (PowerShell):
+
+```
+$env:SKILLS_CLONE_TIMEOUT_MS = "600000"; npx skills add isoqovrozimurod/animatsiya-skills --skill '*' -g -a claude-code -y
+```
+
+macOS / Linux:
+
+```
+SKILLS_CLONE_TIMEOUT_MS=600000 npx skills add isoqovrozimurod/animatsiya-skills --skill '*' -g -a claude-code -y
+```
+
+Shunda ham bo'lmasa, repo'ni bir marta git bilan yuklab oling va mahalliy papkadan o'rnating:
+
+```
+git clone --depth 1 https://github.com/isoqovrozimurod/animatsiya-skills.git
+npx skills add ./animatsiya-skills --skill '*' -g -a claude-code -y
+```
+
 ## claude.ai (Chat) va Claude ilovasi
 
 claude.ai'da skill bittadan, ZIP fayl qilib yuklanadi.
