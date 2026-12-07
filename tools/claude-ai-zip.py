@@ -1,13 +1,14 @@
-"""Har bir skilldan claude.ai (Customize > Skills > Upload) uchun ZIP yasaydi.
+"""Builds a ZIP of every skill for claude.ai (Customize > Skills > Upload).
+Har bir skilldan claude.ai uchun ZIP yasaydi.
 
-Ishlatish:
-    python tools/claude-ai-zip.py                 # hamma skill -> dist/<nom>.zip
+Usage / Ishlatish:
+    python tools/claude-ai-zip.py                 # every skill -> dist/<name>.zip
     python tools/claude-ai-zip.py gsap-core animate
-    python tools/claude-ai-zip.py --max 1024      # tavsif chegarasini o'zgartirish
+    python tools/claude-ai-zip.py --max 1024      # change the description limit
 
-claude.ai talablari: ZIP ichida bitta papka (skill nomi bilan), name <= 64 belgi,
-description <= 200 belgi. Tavsif uzun bo'lsa, faqat ZIP ichidagi nusxada
-so'z chegarasida qisqartiriladi; repodagi asl fayl o'zgarmaydi.
+claude.ai requires one folder inside the ZIP (named after the skill), name <= 64
+characters and description <= 200 characters. A longer description is shortened
+at a word boundary in the ZIP copy only; the file in the repo is not changed.
 """
 import argparse
 import json
@@ -71,13 +72,13 @@ def build(name: str, limit: int, dist: str) -> str:
     raw = open(os.path.join(folder, "SKILL.md"), encoding="utf-8").read().replace("\r\n", "\n")
     m = re.match(r"---\n(.*?)\n---\n?", raw, re.S)
     if not m:
-        return f"{name}: SKILL.md frontmatter topilmadi, o'tkazib yuborildi"
+        return f"{name}: no SKILL.md frontmatter, skipped"
     fm, body = m.group(1), raw[m.end():]
     desc = read_description(fm)
     note = ""
     if len(desc) > limit:
         fm = replace_description(fm, shorten(desc, limit))
-        note = f" (tavsif {len(desc)} -> {limit} belgi)"
+        note = f" (description {len(desc)} -> {limit} characters)"
     skill_md = f"---\n{fm}\n---\n{body}"
     path = os.path.join(dist, f"{name}.zip")
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
@@ -95,8 +96,8 @@ def build(name: str, limit: int, dist: str) -> str:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("names", nargs="*", help="skill nomlari (bo'sh = hammasi)")
-    p.add_argument("--max", type=int, default=200, help="tavsif chegarasi")
+    p.add_argument("names", nargs="*", help="skill names (empty = all)")
+    p.add_argument("--max", type=int, default=200, help="description limit")
     p.add_argument("--out", default=os.path.join(ROOT, "dist"))
     a = p.parse_args()
     names = a.names or sorted(
@@ -105,10 +106,10 @@ def main() -> None:
     os.makedirs(a.out, exist_ok=True)
     for n in names:
         if not os.path.isfile(os.path.join(SKILLS, n, "SKILL.md")):
-            print(f"{n}: bunday skill yo'q", file=sys.stderr)
+            print(f"{n}: no such skill", file=sys.stderr)
             continue
         print(build(n, a.max, a.out))
-    print(f"\nTayyor: {a.out}")
+    print(f"\nDone: {a.out}")
 
 
 if __name__ == "__main__":

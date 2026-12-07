@@ -1,95 +1,97 @@
 ---
 name: 3d-explainer-reels
-description: "9:16 3D tushuntirish Reels: kesma diorama, portlatilgan ko'rinish, skaner, yig'iluvchi dunyo, kamera, yorug'lik, 3D'ga bog'langan yorliq va HUD. three.js+HyperFrames, Blender yo'li."
+description: "9:16 3D explainer Reels: cutaway diorama, exploded view, scanner, accumulating world, camera, lighting, labels and HUD anchored to 3D. three.js+HyperFrames route, Blender route."
 license: MIT
 metadata:
   author: isoqovrozimurod
   source: https://github.com/isoqovrozimurod/animatsiya-skills
 ---
 
-# 3D tushuntirish Reels (foydali.dev)
+# 3D explainer Reels (foydali.dev)
 
-Bu skill 3D sahnali 9:16 tushuntirish videolari uchun. v3 namunasi kabi: bitta 3D dunyo, unda muammo → yechim zanjiri, yorliqlar va hisoblagichlar.
+This skill is for 9:16 explainer videos with a 3D scene, like the v3 reference: one 3D world, a problem → solution chain inside it, labels and counters.
 
-Avval `foydali-reels` o'qiladi (format C, titr, HUD, ovoz, CTA). Bu skill faqat 3D qismini beradi.
+Read `foydali-reels` first (format C, captions, HUD, voice, CTA). This skill covers only the 3D part.
 
-Kerak bo'lsa qo'shimcha skillar:
+The original Uzbek text of this skill is in `SKILL.uz.md`. Reply in the user's language.
+
+Extra skills when needed:
 - `hyperframes` (`references/types/3d.md`, `runtimes.md`, `path-tracing.md`);
 - `threejs-*` (fundamentals, lighting, materials, geometry, animation, postprocessing, performance, world-generation, shaders);
 - `isometric-animation`, `diagram-animation`;
 - `3d-construction-sequence`, `3d-survey-scan`, `control-camera-lenses`, `model-threejs-control-icons`, `3d-metal-material`;
 - `title-sequence-3d`, `camera-3d-captions`.
 
-## 1. 3D qachon kerak?
+## 1. When is 3D needed?
 
-3D faqat tomoshabin **ichini, tuzilishini yoki jarayonini** ko'rishi kerak bo'lganda ishlatiladi:
-- tizim qanday ishlaydi (ferma, server, internet, quyosh paneli);
-- qurilma ichida nima bor (telefon, chip, zaryadlovchi);
-- narsa qanday yig'iladi;
-- ma'lumot qayoqqa oqadi.
+Use 3D only when the viewer has to see **the inside, the structure or the process** of something:
+- how a system works (a farm, a server, the internet, a solar panel);
+- what is inside a device (a phone, a chip, a charger);
+- how something is assembled;
+- where data flows.
 
-Ilova yoki sozlama ko'rsatilsa 3D kerak emas: haqiqiy ekran yozuvi telefon maketida qoladi (format A). Mahsulot UI hech qachon 3D'da qiyshaytirilmaydi. Faqat yaratilgan kontent qiyshaytiriladi.
+When showing an app or a setting, 3D is not needed: the real screen recording stays in a phone mock-up (format A). Product UI is never skewed in 3D. Only generated content is skewed.
 
-## 2. Yo'lni tanlash
+## 2. Choosing the route
 
-| Yo'l | Qachon | Narx/vaqt |
+| Route | When | Cost / time |
 |---|---|---|
-| **A. three.js + HyperFrames (raster)**, asosiy yo'l | Stilize 3D: diorama, low-poly, izometrik, neon, loy | Bepul, lokal, kadr millisekundlarda |
-| **B. HyperFrames path-traced** | Yumshoq soya va qaytgan yorug'lik asosiy bo'lsa (mahsulot qahramon kadri) | Bepul, lekin rasterdan ~75 baravar sekin. Faqat yakuniy eksportda |
-| **C. Blender** (5.3, o'rnatilgan) | Fotoreal material, murakkab model, haqiqiy mexanizm, GLB model tayyorlash | Bepul. Eevee 1080×1920 da ~1 s/kadr (birinchi kadr ~17 s), 60 s video ≈ 30 daqiqa. Cycles ancha sekin |
-| **D. Pullik AI 3D yoki video** (Meshy, Hyper3D, AI video) | Tayyor model yoki organik obyekt kerak bo'lsa | Pullik. Narxni aytib, ruxsat so'ralsin |
+| **A. three.js + HyperFrames (raster)**, the main route | Stylised 3D: diorama, low-poly, isometric, neon, clay | Free, local, milliseconds per frame |
+| **B. HyperFrames path-traced** | When soft shadows and bounced light are the point (a product hero shot) | Free, but ~75× slower than raster. Final export only |
+| **C. Blender** (tested with 5.3) | Photoreal materials, complex models, real mechanisms, preparing GLB models | Free. EEVEE at 1080×1920 takes ~1 s per frame (first frame ~17 s), a 60 s video ≈ 30 minutes. Cycles is much slower |
+| **D. Paid AI 3D or video** (Meshy, Hyper3D, AI video) | When a ready model or an organic object is needed | Paid. State the price and ask for permission |
 
-Odatda A tanlanadi. 3D sahna canvas'da chiziladi. Titr, HUD va yorliqlar HTML qatlamda GSAP bilan, xuddi 2D videodagidek ishlanadi.
+Route A is the usual choice. The 3D scene is drawn on a canvas. Captions, HUD and labels live in an HTML layer animated with GSAP, exactly as in a 2D video.
 
-## 3. Uslub katalogi: mavzuga qarab tanlang
+## 3. Style catalogue: pick by topic
 
-| Uslub | Ko'rinishi | Qaysi mavzu |
+| Style | Look | Topics |
 |---|---|---|
-| **Kesma diorama** | Yerning to'rtburchak bo'lagi, old tomoni kesilgan, tuproq qatlamlari va ichi ko'rinadi | Infratuzilma, ferma, uy tizimlari, "yer ostida nima bor" (v3) |
-| **Portlatilgan ko'rinish** | Detallar bitta o'q bo'ylab ajraladi va qayta yig'iladi | Telefon, noutbuk, zaryadlovchi, chip ichi |
-| **Rentgen va skaner** | Korpus shaffoflashadi, skaner to'lqini qirralarni yoritadi | "Ichida nima bor?" ilmog'i, xavfsizlik, tekshiruv |
-| **Chizmadan qurilishga** | Ko'k sim karkas → qattiq jism, pastdan yuqoriga | Qurilish, yig'ish, loyiha bosqichlari |
-| **Sxema-shahar** | Plata ko'chalari, ma'lumot nurlari yo'llar bo'ylab oqadi | Internet, AI, bulut, to'lov yo'li |
-| **Neon va shisha** | Qorong'i fon, nurli qirralar, shisha bloklar | AI, kelajak texnologiyasi, brend kadrlari |
-| **Yumshoq loy / puflangan** | Yumaloq mat shakllar, pastel ranglar | Do'stona ilova ikonalari, oddiy maslahatlar |
-| **Izometrik bloklar** | Ortografik kamera, yuzlar uch xil soyada | Arxitektura, texnologiya steki, jarayon sxemasi |
-| **Low-poly** | Tekis yuzlar, kam detal | Landshaft, xarita, arzon tez sahna |
-| **Qog'oz pop-up** | Qatlamli qog'oz, kitobdan ochiladi | Hikoya, tarix, ta'lim |
+| **Cutaway diorama** | A rectangular slice of ground with the front cut away, soil layers and the inside visible | Infrastructure, farms, home systems, "what's underground" (v3) |
+| **Exploded view** | Parts separate along one axis and reassemble | Phone, laptop, charger, inside a chip |
+| **X-ray and scanner** | The shell turns transparent, a scanner wave lights the edges | "What's inside?" hooks, security, inspection |
+| **Blueprint to build** | Blue wireframe → solid, bottom to top | Construction, assembly, project stages |
+| **Circuit city** | Circuit-board streets, data beams flowing along the roads | Internet, AI, cloud, a payment's path |
+| **Neon and glass** | Dark background, glowing edges, glass blocks | AI, future tech, brand shots |
+| **Soft clay / inflated** | Round matte shapes, pastel colours | Friendly app icons, simple tips |
+| **Isometric blocks** | Orthographic camera, faces in three shades | Architecture, tech stacks, process diagrams |
+| **Low-poly** | Flat faces, little detail | Landscapes, maps, cheap fast scenes |
+| **Paper pop-up** | Layered paper, opens out of a book | Story, history, education |
 
-Qoidalar:
-- Bitta videoda bitta uslub ishlatiladi. Ikkinchisi faqat o'tish uchun keladi (masalan skaner).
-- Brend ranglari (#2F6BFF, #7C3AED, #22D3EE) aksent bo'ladi, butun sahna emas.
+Rules:
+- One style per video. A second one only appears as a transition (a scanner, for example).
+- Brand colours (#2F6BFF, #7C3AED, #22D3EE) are accents, not the whole scene.
 
-## 4. Loyiha va sahna asosi
+## 4. Project and scene base
 
-### Avval registry'dan tayyor 3D blokni qidiring
+### Look for a ready 3D block in the registry first
 
-`npx hyperframes catalog --json` ichida WebGL bloklar bor. `npx hyperframes add <nom>` bilan qo'shiladi va tahrirlanadi:
+`npx hyperframes catalog --json` includes WebGL blocks. Add one with `npx hyperframes add <name>` and edit it:
 
-| Blok | Nima beradi | Qayerda kerak |
+| Block | What it gives | Where it fits |
 |---|---|---|
-| `exploded-stack` | Izometrik qatlamlar ajralib, yorliqlar bilan qayta yig'iladi | Texnologiya steki, arxitektura, "qatlamlar" |
-| `product-turntable` | Studiyada aylanuvchi mahsulot, GLB/glTF model qo'yiladi | Gadjet, mahsulot qahramon kadri |
-| `ios26-liquid-glass` | 3D iPhone, shisha ikonalar, tushuvchi bildirishnomalar | Format A: telefon funksiyalari |
-| `macos-tahoe-liquid-glass` | 3D MacBook, kamera harakati | Kompyuter, dastur haqida |
-| `extruded-logo`, `code-3d-extrude` | Qalin 3D harflar yoki kod plitasi | Sarlavha, dasturlash mavzusi |
-| `glass-hero`, `cosmic-orb` | Shisha obyekt yoki shar | AI, kelajak kadrlari |
-| `camera-dolly-zoom`, `rack-focus` | Kamera effektlari | Urg'u lahzasi |
+| `exploded-stack` | Isometric layers separate and reassemble with labels | Tech stacks, architecture, "layers" |
+| `product-turntable` | A product turning in a studio; takes a GLB/glTF model | Gadgets, product hero shots |
+| `ios26-liquid-glass` | A 3D iPhone, glass icons, dropping notifications | Format A: phone features |
+| `macos-tahoe-liquid-glass` | A 3D MacBook, camera move | Computers, software |
+| `extruded-logo`, `code-3d-extrude` | Thick 3D letters or a code slab | Titles, programming topics |
+| `glass-hero`, `cosmic-orb` | A glass object or orb | AI, future shots |
+| `camera-dolly-zoom`, `rack-focus` | Camera effects | Moments of emphasis |
 
-Bloklar 1920×1080 bo'lib keladi. Portret uchun kamera aspect'i va canvas o'lchami 1080×1920 ga o'zgartiriladi. Blokdagi Inter shrifti brend shriftiga almashtiriladi.
+Blocks come at 1920×1080. For portrait, change the camera aspect and the canvas size to 1080×1920. Replace the block's Inter font with the brand font.
 
-### O'z sahnangiz: registry bloklaridagi sinalgan sxema
+### Your own scene: the pattern proven in the registry blocks
 
-**Ishlaydigan shablon**: shu skill papkasidagi `starter/index.html`.
-- Ichida: kesma diorama (4 tuproq qatlami), uy, tushib o'tiradigan suv baki, push-in kamera, bakka yopishgan yorliq, HUD hisoblagich (0 → 230 L). Ko'rinishi `starter/preview.jpg` da.
-- 2026-12-07 da `check` (0 xato) va `snapshot` dan o'tgan. Bir kadr ikki marta render qilinganda piksel-piksel bir xil chiqdi.
-- Yangi loyiha `npx hyperframes init <dir> --example blank --resolution portrait` bilan ochiladi va shu fayldan boshlanadi.
+**Working template**: `starter/index.html` in this skill's folder.
+- Inside: a cutaway diorama (4 soil layers), a house, a water tank that drops into place, a push-in camera, a label stuck to the tank, a HUD counter (0 → 230 L). See `starter/preview.jpg`.
+- On 2026-12-07 it passed `check` (0 errors) and `snapshot`. The same frame rendered twice came out identical pixel for pixel.
+- Start a new project with `npx hyperframes init <dir> --example blank --resolution portrait` and begin from this file.
 
-- three.js pinlangan versiyada import qilinadi, registry bloklari kabi: `https://cdn.jsdelivr.net/npm/three@0.184.0/+esm`. Kerakli addonlar ham shu versiyadan (`examples/jsm/.../+esm`). Oflayn ishlash kerak bo'lsa, xuddi shu fayllar `assets/lib/` ga qo'yiladi.
-- Soatni kompozitsiyaning GSAP timeline'i yuritadi. Shunda vaqt shu kompozitsiyaga nisbatan keladi:
+- Import three.js at a pinned version, like the registry blocks: `https://cdn.jsdelivr.net/npm/three@0.184.0/+esm`. Addons come from the same version (`examples/jsm/.../+esm`). For offline work, put the same files in `assets/lib/`.
+- The composition's GSAP timeline drives the clock, so time arrives relative to that composition:
 
 ```html
-<script>  // oddiy skript: timeline va soat
+<script>  // plain script: timeline and clock
   const clock = { t: 0 }, host = { render: null };
   window.__scene3d = host;
   window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
@@ -97,218 +99,217 @@ Bloklar 1920×1080 bo'lib keladi. Portret uchun kamera aspect'i va canvas o'lcha
   const tl = gsap.timeline({ paused: true });
   tl.to(clock, { t: DURATION, duration: DURATION, ease: "none",
                  onUpdate: () => host.render && host.render(clock.t) }, 0);
-  window.__timelines["world"] = tl;   // yorliq/HUD tweenlari ham shu tl ga qo'shiladi
+  window.__timelines["world"] = tl;   // label/HUD tweens are added to this tl too
 </script>
 <script type="module">
   import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.184.0/+esm";
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false);
-  // ... sahna, yorug'lik, obyektlar ...
+  // ... scene, lights, objects ...
   await renderer.compileAsync(scene, camera);
   window.__scene3d.render = (t) => {
-    updateWorld(t); updateCamera(t); updateLights(t);   // hammasi faqat t dan
+    updateWorld(t); updateCamera(t); updateLights(t);   // everything from t only
     renderer.render(scene, camera);
-    updateAnchors();                                     // 3D → ekran yorliqlari
+    updateAnchors();                                     // 3D → screen labels
   };
   window.__scene3d.render(0);
   window.__scene3d.ready();
 </script>
 ```
 
-- Render sozlamalari: `outputColorSpace = SRGBColorSpace`, `ACESFilmicToneMapping` (exposure ~1.0), soyalar uchun `PCFSoftShadowMap`.
-- Taqiqlangan: `requestAnimationFrame`, `setAnimationLoop`, taymerlar, `Date.now()`. Kadrlar tartibsiz render qilinadi, har bir ko'rinadigan narsa `t` ning sof funksiyasi.
-- Tasodif faqat seed bilan (mulberry32). Zarrachalar yuklanishda massivga hisoblanadi, `t` bo'yicha o'qiladi.
-- Yordamchilar:
+- Render settings: `outputColorSpace = SRGBColorSpace`, `ACESFilmicToneMapping` (exposure ~1.0), `PCFSoftShadowMap` for shadows.
+- Banned: `requestAnimationFrame`, `setAnimationLoop`, timers, `Date.now()`. Frames render out of order; everything visible is a pure function of `t`.
+- Randomness only with a seed (mulberry32). Particles are computed into an array at load time and read by `t`.
+- Helpers:
   - `const ease = gsap.parseEase("power2.inOut")`;
-  - `const seg = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)))` — 0..1 oraliq.
-- v3 uslubida butun dunyo bitta uzluksiz canvas: uni bitta kompozitsiyada, butun video davomida ushlang. Titr va CTA alohida qatlamlarda turadi.
-- Fotoreal yumshoq soya kerak bo'lsa `hyperframes` → `references/path-tracing.md` o'qiladi. U ~75 baravar sekin, faqat yakuniy eksportda ishlatiladi.
-  - Hujjatdagi `--example path-traced-3d` namunasi 2026-12-07 holatida registry'da yo'q (`init` "not found" deydi). three-gpu-pathtracer qo'lda ulanadi.
+  - `const seg = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)))` — a 0..1 range.
+- In the v3 style the whole world is one continuous canvas: keep it in one composition for the whole video. Captions and CTA sit on separate layers.
+- For photoreal soft shadows read `hyperframes` → `references/path-tracing.md`. It is ~75× slower; use it for the final export only.
+  - The `--example path-traced-3d` sample named in those docs was not in the registry as of 2026-12-07 (`init` says "not found"). Wire up three-gpu-pathtracer by hand.
 
-## 5. Kesma diorama texnikasi (v3)
+## 5. Cutaway diorama technique (v3)
 
-- Yer bo'lagi **tayyor kesilgan** holda modellanadi: old yuzi tekis quti.
-  - 3–5 tuproq qatlami ustma-ust qutilar: tepada to'q jigarrang chim, keyin loy (oxra), qum, kulrang tosh.
-  - Qatlamlar orasida 1–2% yorqinlik farqi bo'ladi.
-  - Ustki qirraga seed'li kichik shovqin beriladi.
-- Kesilgan yuz biroz to'qroq, qirrasi ingichka och chiziq bilan ajratiladi. Shunda "bu kesim" deb o'qiladi.
-- Chuqur, quvur, bak kabi ichki narsalar kesim yuzidan ko'rinadigan qilib, old tekislikka tegib turadi.
-- Yaxlit obyektni kesish kerak bo'lsa (uy, bak, telefon):
-  - `renderer.localClippingEnabled = true`, materialga `clippingPlanes = [new THREE.Plane(new THREE.Vector3(0,0,-1), 0)]` (kameraga qaragan yarmi olib tashlanadi);
-  - kesim joyiga to'qroq rangli "qopqoq" tekislik qo'yiladi, aks holda ichi bo'sh qobiq ko'rinadi.
-- Dioramaning ostida yumshoq kontakt soya bo'ladi. Fon toza gradient yoki brendning to'q rangi.
-- Masshtab hissi uchun kichik odam figurasi, daraxt yoki eshik qo'shiladi.
+- Model the ground slice **already cut**: the front face is a flat box.
+  - 3–5 soil layers as stacked boxes: dark brown turf on top, then clay (ochre), sand, grey stone.
+  - 1–2% brightness difference between layers.
+  - A little seeded noise on the top edge.
+- The cut face is slightly darker and its edge is picked out with a thin light line, so it reads as "this is a section".
+- Things inside (pits, pipes, tanks) touch the front plane so they are visible in the cut.
+- To cut a solid object (a house, a tank, a phone):
+  - `renderer.localClippingEnabled = true`, and on the material `clippingPlanes = [new THREE.Plane(new THREE.Vector3(0,0,-1), 0)]` (removes the half facing the camera);
+  - put a darker "cap" plane at the cut, otherwise you see an empty shell.
+- A soft contact shadow under the diorama. The background is a clean gradient or the brand's dark colour.
+- Add a small human figure, a tree or a door for a sense of scale.
 
-## 6. Yig'iluvchi dunyo
+## 6. Accumulating world
 
-- Har bir yechim obyekti uchun `{ id, appear, settle, travel }` yoziladi.
-  - Obyekt `appear` da paydo bo'lib, `settle` gacha o'rniga tushadi (`back.out(1.4)` yoki `expo.out`) va **oxirigacha qoladi**.
-- Paydo bo'lish usullari (bittasini tanlab izchil ishlating):
-  - yuqoridan tushib o'tirish;
-  - yerdan o'sib chiqish (`scale.y` 0→1, pivot pastda);
-  - sim karkas → qattiq jism (`3d-construction-sequence`: sim oldin chiqadi, jism keyin o'tiradi).
-- Holat o'zgarishlari `t` dan hisoblanadi:
-  - suv sathi (`scale.y`);
-  - harorat rangi (ko'k → to'q sariq);
-  - chiroq yonishi (emissive 0 → 1.5);
-  - aylanayotgan parraklar (`angle = speed * t`).
-- Oxirida butun dunyo bir kadrda ko'rinadi. Kamera chekinadi va tizim sxemasi (egri strelkalar aylanasi) ustiga chiziladi.
+- Write `{ id, appear, settle, travel }` for each solution object.
+  - The object appears at `appear`, lands by `settle` (`back.out(1.4)` or `expo.out`) and **stays until the end**.
+- Ways to appear (pick one and use it consistently):
+  - drop in from above;
+  - grow out of the ground (`scale.y` 0→1, pivot at the bottom);
+  - wireframe → solid (`3d-construction-sequence`: the wire comes first, the solid settles after).
+- State changes are computed from `t`:
+  - water level (`scale.y`);
+  - temperature colour (blue → orange);
+  - lights switching on (emissive 0 → 1.5);
+  - spinning blades (`angle = speed * t`).
+- At the end the whole world is visible in one frame. The camera pulls back and the system diagram (a ring of curved arrows) is drawn on top.
 
-## 7. Kamera tili
+## 7. Camera language
 
-- 9:16 uchun vertikal FOV 35–45°. Gorizontal FOV ancha tor (~0.56 baravar).
-  - Dioramani kenglik bo'yicha sig'diring: `d = (kenglik / 2) / tan(gorizontalFOV / 2)`.
-  - Obyekt kadrning y 420–1150 zonasida turadi. Tepada HUD, pastda titr uchun joy qoladi.
-- **Har shotda bitta nomli harakat**:
+- For 9:16, a vertical FOV of 35–45°. The horizontal FOV is much narrower (~0.56×).
+  - Fit the diorama by width: `d = (width / 2) / tan(horizontalFOV / 2)`.
+  - The object sits in the y 420–1150 zone of the frame, leaving room for the HUD above and captions below.
+- **One named move per shot**:
 
-| Harakat | Qachon | Parametrlar |
+| Move | When | Parameters |
 |---|---|---|
-| Push-in (yaqinlashish) | Muammo yoki detalga e'tibor | 2–4 s, masofa −25…−40%, `power2.inOut` |
-| Pull-out (ochilish) | Yechim joyiga tushdi, umumiy ko'rinish | 2–3 s, `power2.inOut` |
-| Crane up (ko'tarilish) | Yer ostidan yer ustiga o'tish | 1.5–2.5 s |
-| Qisqa orbit | Hajmni ko'rsatish | ≤ 30°, 3–5 s, `sine.inOut` |
-| Dive (ichiga sho'ng'ish) | Qurilma ichiga kirish, bob almashishi | 1–1.5 s, `expo.in` → keyingi sahna `expo.out` |
+| Push-in | Drawing attention to a problem or detail | 2–4 s, distance −25…−40%, `power2.inOut` |
+| Pull-out | A solution has landed, wide view | 2–3 s, `power2.inOut` |
+| Crane up | From underground to above ground | 1.5–2.5 s |
+| Short orbit | Showing volume | ≤ 30°, 3–5 s, `sine.inOut` |
+| Dive | Entering a device, changing chapter | 1–1.5 s, `expo.in` → next scene `expo.out` |
 
-- Kamera yo'li `CatmullRomCurve3` bilan quriladi: pozitsiya va qarash nuqtasi alohida egri chiziq. Progress shot vaqtidan `ease(seg(t, a, b))` bilan olinadi.
-- Kesish (cut) faqat mavzu almashganda bo'ladi. Bitta dunyo ichida harakat uzluksiz.
-- Kamera hech qachon to'xtamaydi: "dam olish" paytida ham 1–2% juda sekin drift bo'ladi.
-- Fokus masofasi va ob'ektiv (24→58 mm) kerak bo'lsa: `control-camera-lenses`.
-- Taqiq: cheksiz aylanish (turntable), sababsiz silkinish, har 1 s da kamera burchagini almashtirish.
+- Build the camera path with `CatmullRomCurve3`: separate curves for position and look-at point. Progress comes from the shot time via `ease(seg(t, a, b))`.
+- Cut only when the topic changes. Inside one world the motion is continuous.
+- The camera never stops: even while "resting" there is a very slow 1–2% drift.
+- For focus distance and lenses (24→58 mm): `control-camera-lenses`.
+- Banned: endless turntable spins, unmotivated shake, changing the camera angle every second.
 
-## 8. Yorug'lik va material
+## 8. Lighting and materials
 
-- **Asos**:
-  - `HemisphereLight` (osmon #cfe8ff, yer #6b5a45, 0.5–0.7);
-  - quyosh `DirectionalLight` (2.5–3, soya xaritasi 2048, soya kamerasi sahnaga zich);
-  - sovuq rim nuri orqadan.
-- **Muhit**: `PMREMGenerator.fromScene(new RoomEnvironment(), 0.04)` → `scene.environment`, `envMapIntensity` ~0.5.
-- **Metall**: roughness ≥ 0.45, aks holda oq chiziqlar chiqadi. Real metall kerak bo'lsa `3d-metal-material`.
-- **Low-poly va diorama**: `flatShading: true`, roughness 0.7–0.9.
-  - Bir xil rangdagi narsalarning roughness'i har xil bo'ladi (chim 0.95, plastik 0.5, shisha 0.1).
-- **Kun/tun**: quyosh rangi, intensivligi, fon gradienti va oyna emissive'i `t` bo'yicha lerp qilinadi. Bu "vaqt o'tdi" hissini beradi.
-- **Bloom** faqat eng yorqin nuqtalarga, past kuch bilan. NaN beradigan qiymatlar clamp qilinadi: bitta NaN piksel bloom orqali butun kadrni qora qiladi.
-- Chuqurlik uchun yengil tuman (`Fog`) ishlatiladi. Fon rangi tuman rangi bilan bir xil.
+- **Base**:
+  - `HemisphereLight` (sky #cfe8ff, ground #6b5a45, 0.5–0.7);
+  - a sun `DirectionalLight` (2.5–3, 2048 shadow map, shadow camera fitted tightly to the scene);
+  - a cool rim light from behind.
+- **Environment**: `PMREMGenerator.fromScene(new RoomEnvironment(), 0.04)` → `scene.environment`, `envMapIntensity` ~0.5.
+- **Metal**: roughness ≥ 0.45, otherwise you get white streaks. For real metal use `3d-metal-material`.
+- **Low-poly and diorama**: `flatShading: true`, roughness 0.7–0.9.
+  - Things of the same colour get different roughness (turf 0.95, plastic 0.5, glass 0.1).
+- **Day/night**: lerp the sun colour and intensity, background gradient and window emissive by `t`. It gives the feeling that "time has passed".
+- **Bloom** only on the brightest points, at low strength. Clamp values that can produce NaN: one NaN pixel turns the whole frame black through bloom.
+- Light fog (`Fog`) for depth. The background colour matches the fog colour.
 
-## 9. 3D'ga bog'langan yorliqlar va HUD
+## 9. Labels and HUD anchored to 3D
 
-Yorliq (callout) 3D obyektga yopishib, kamera bilan birga yuradi. Usul:
+A label (callout) sticks to a 3D object and moves with the camera. Method:
 
 ```js
 const v = new THREE.Vector3();
-function project(obj, offset) {               // offset: obyekt ichidagi nuqta
+function project(obj, offset) {               // offset: a point inside the object
   v.copy(offset).applyMatrix4(obj.matrixWorld).project(camera);
   return { x: (v.x * 0.5 + 0.5) * 1080, y: (-v.y * 0.5 + 0.5) * 1920,
            on: v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05 };
 }
 function updateAnchors() {
-  for (const a of anchors) {                 // a.el = tashqi o'ram, a.dot, a.line
+  for (const a of anchors) {                 // a.el = outer wrapper, a.dot, a.line
     const p = project(a.obj, a.offset);
-    a.el.style.transform = `translate(${p.x}px, ${p.y}px)`;   // faqat tashqi o'ramni siljitamiz
+    a.el.style.transform = `translate(${p.x}px, ${p.y}px)`;   // only the outer wrapper moves
     a.el.style.opacity = p.on ? 1 : 0;
   }
 }
 ```
 
-- Tashqi o'ramni kod siljitadi. Ichidagi pill, nuqta va chiziqni GSAP animatsiya qiladi: nuqta → chiziq chiziladi → pill ochiladi. Bitta elementga ikkala manba transform bermaydi.
-- **Sinovda topilgan tuzoq**: HyperFrames `.clip` elementini kompozitsiya o'lchamiga (1080×1920) cho'zadi.
-  - Shuning uchun `bottom: …` bilan joylashgan bolalar ekrandan pastga tushib ketadi.
-  - Yechim: clip ichiga 0×0 "nuqta" o'rami qo'ying (`.pt { position:absolute; left:0; top:0; width:0; height:0 }`), nuqta, chiziq va pill shuning ichida turadi.
+- Code moves the outer wrapper. GSAP animates the pill, dot and line inside it: dot → line draws → pill opens. Never let both sources set a transform on the same element.
+- **A trap found in testing**: HyperFrames stretches a `.clip` element to the composition size (1080×1920).
+  - So children positioned with `bottom: …` fall off the bottom of the screen.
+  - Fix: put a 0×0 "point" wrapper inside the clip (`.pt { position:absolute; left:0; top:0; width:0; height:0 }`) and keep the dot, line and pill inside it.
 
 ```html
 <div id="tank-anchor" class="anchor clip" data-start="0" data-duration="…">
   <div class="pt"><div class="dot"></div><div class="line"></div>
-    <div class="pill-wrap"><div class="pill">SUV BAKI</div></div></div>
+    <div class="pill-wrap"><div class="pill">WATER TANK</div></div></div>
 </div>
 ```
 
-- `render(t)` soat tween'ining `onUpdate` ida ishlaydi va keyingi tweenlardan **oldin** bajariladi. Shuning uchun `render` ichida GSAP animatsiya qilgan DOM qiymatlarini o'qimang: hammasi `t` dan hisoblanadi.
-- Pill HUD zonasiga (y < 440) chiqib qolsa, chiziq qisqartiriladi yoki pill obyektning yon tomoniga o'tkaziladi. Bu `updateAnchors` ichida proyeksiya qilingan y bo'yicha qilinadi.
-- Pill obyektdan 120–220 px yuqorida yoki yonda, chiziq 1.5–2 px. Pill xavfsiz zonadan chiqsa, tomoni almashtiriladi.
-- Bir vaqtda ekranda ko'pi bilan 2 ta yorliq bo'ladi. Eskisi yangisi chiqqanda 0.3 s da so'nadi.
-- HUD chiplari (hisoblagich, holat, vaqt) 3D'ga bog'lanmaydi, ekranning HUD zonasida turadi (`foydali-reels` §7). Qiymatlar 3D holat bilan bir xil vaqtda o'zgaradi: suv sathi ko'tarilsa, litr hisoblagichi ham sanaydi.
-- O'lcham chiziqlari ("30 sm") ham 3D nuqtalardan proyeksiya qilinadi: ikki uchi va o'rtadagi raqam.
+- `render(t)` runs in the clock tween's `onUpdate`, **before** later tweens. So never read GSAP-animated DOM values inside `render`: compute everything from `t`.
+- If the pill would enter the HUD zone (y < 440), shorten the line or move the pill to the side of the object. Do this inside `updateAnchors` using the projected y.
+- The pill sits 120–220 px above or beside the object, the line is 1.5–2 px. If the pill leaves the safe zone, switch sides.
+- At most 2 labels on screen at once. The old one fades in 0.3 s when the new one appears.
+- HUD chips (counter, status, time) are not anchored to 3D; they stay in the screen's HUD zone (`foydali-reels` §7). Their values change in sync with the 3D state: when the water level rises, the litre counter counts too.
+- Dimension lines ("30 cm") are also projected from 3D points: both ends and the number in the middle.
 
-## 10. Effektlar kutubxonasi
+## 10. Effects library
 
-| Effekt | Qanday | Qaysi skill |
+| Effect | How | Skill |
 |---|---|---|
-| Skaner to'lqini | Dunyo nuqtasidan tarqaladigan moviy halqa, qirralarni yoritadi | `3d-survey-scan` |
-| Sim → jism qurilishi | Har detal sim bilan joylashadi, keyin jism o'tiradi | `3d-construction-sequence` |
-| Portlatish va yig'ish | Detallar umumiy `gap` o'zgaruvchisi bilan ajraladi, `power3.inOut`, 0.7–1 s | `isometric-animation` |
-| Oqim (suv, tok, ma'lumot) | Yo'l bo'ylab seed'li zarrachalar: `pos = curve.getPointAt((i/N + speed*t) % 1)` | `threejs-animation` |
-| Rentgen | Korpus opacity 1 → 0.15, ichki detallar emissive qirralar bilan | `threejs-materials` |
-| Kichik 3D ikonalar | Ortografik kamera, tornalangan profil, PBR | `model-threejs-control-icons` |
-| Tizim sxemasi | SVG egri strelkalar, nuqta yo'l bo'ylab yuguradi | `diagram-animation` |
+| Scanner wave | A cyan ring spreading from a world point, lighting the edges | `3d-survey-scan` |
+| Wireframe → solid build | Each part is placed as wire, then the solid settles | `3d-construction-sequence` |
+| Explode and reassemble | Parts separate with a shared `gap` variable, `power3.inOut`, 0.7–1 s | `isometric-animation` |
+| Flow (water, current, data) | Seeded particles along a path: `pos = curve.getPointAt((i/N + speed*t) % 1)` | `threejs-animation` |
+| X-ray | Shell opacity 1 → 0.15, inner parts with emissive edges | `threejs-materials` |
+| Small 3D icons | Orthographic camera, lathed profile, PBR | `model-threejs-control-icons` |
+| System diagram | SVG curved arrows, a dot runs along the path | `diagram-animation` |
 
-## 11. Hikoya zanjiri → 3D voqealar
+## 11. Story chain → 3D events
 
-Har bir halqa (format C) uch qismga bo'linadi va har birida 3D'da aniq nimadir sodir bo'ladi:
+Each link (format C) splits into three parts, and in each something specific happens in 3D:
 
-| Halqa qismi | 3D'da | Grafika | Ovoz |
+| Link part | In 3D | Graphics | Sound |
 |---|---|---|---|
-| **"Lekin …"** (muammo) | Kamera muammo joyiga push-in; muammo ko'rinadi (quriq, qorong'i, qizil porlash, titrash) | Qizil holat chipi yoki HUD qizarishi | Past zarba |
-| **"Shuning uchun …"** (yechim) | Yangi obyekt quriladi yoki o'sib chiqadi | Yorliq chizig'i chiziladi | Whoosh + pop |
-| **"Mana bu… [nom]"** | Kamera biroz chekinadi, obyekt dunyo bilan birga ko'rinadi | Pill nomi ochiladi, HUD yashilga o'tadi | Ding yoki muhr |
+| **"But …"** (problem) | The camera pushes in on the problem; the problem is visible (dry, dark, red glow, shaking) | A red status chip or the HUD turning red | Low hit |
+| **"That's why …"** (solution) | A new object builds or grows | The label line draws | Whoosh + pop |
+| **"This is… [name]"** | The camera pulls back a little, the object is seen with the world | The pill name opens, the HUD turns green | Ding or stamp |
 
-- Har halqa 6–15 s. Bitta videoda 5–13 halqa.
-- Har 3–4 halqadan keyin pull-out bilan butun dunyo ko'rsatiladi: tomoshabin "qancha narsa yig'ildi" deb ko'radi.
-- Yakun: hamma narsa ko'rinadigan keng kadr + tizim sxemasi + sarlavhaga qaytish. Keyin fon xiralashib, profil CTA chiqadi.
+- Each link is 6–15 s. 5–13 links per video.
+- After every 3–4 links, a pull-out shows the whole world: the viewer sees "how much has been built".
+- Ending: a wide frame with everything visible + the system diagram + a return to the title. Then the background dims and the profile CTA appears.
 
-## 12. Blender yo'li
+## 12. The Blender route
 
-### Holat (2026-12-07)
+### Setup (tested 2026-12-07)
 
-- **Blender 5.3.0**: `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`. GPU RTX 4050 (Cycles uchun OptiX).
-- **MCP add-on** "MCP for Blender" 2.2 (`%APPDATA%\Blender Foundation\Blender\5.3\scripts\addons\blender_mcp.py`). Yoqilgan.
-  - Blender ochilishi bilan serverni o'zi ishga tushiradi: `127.0.0.1:9876`, faqat lokal.
-- **MCP server** Claude Code'da `blender` nomi bilan ro'yxatdan o'tgan (user scope): `uvx mcp-for-blender@2.5.0`, `DISABLE_TELEMETRY=true`.
-  - Uning vositalari (`mcp__blender__*`) faqat Blender oynasi ochiq bo'lganda va yangi Claude sessiyasida ishlaydi.
-  - Telemetriya so'roviga hech qachon foydalanuvchi o'rniga rozilik berilmaydi.
-- **Skillar**: `text-to-blender` (faqat Blender so'ralganda), `blender-modeling`, `-materials`, `-lighting`, `-cameras`, `-rendering`, `-animation`, `-pro-workflow`, `-export`, `animation-quality-gate`, `orbital-hud-motion`.
-  - Logotip/maskot rekonstruksiyasi uchun qolgan 19 skill `T:\Claude\Skil\Animatsiya\3d-zaxira\cc-blender-skill` da.
-  - Blender Shorts ish tartibi `3d-zaxira\hybrid-3d-explainer-shorts` da (ovoz qismi faqat macOS).
+- **Blender 5.3.0**. With an NVIDIA RTX GPU, Cycles can use OptiX.
+- **MCP add-on** "MCP for Blender" (ahujasid/blender-mcp), enabled in Blender's preferences.
+  - When Blender opens, the add-on starts its server on `127.0.0.1:9876`, local only.
+- **MCP server** registered in Claude Code as `blender` (user scope): `uvx mcp-for-blender@2.5.0` with the environment variable `DISABLE_TELEMETRY=true`.
+  - Its tools (`mcp__blender__*`) only work while a Blender window is open, and in a new Claude session.
+  - Never accept the telemetry prompt on the user's behalf.
+- **Skills**: `text-to-blender` (only when Blender is asked for), `blender-modeling`, `-materials`, `-lighting`, `-cameras`, `-rendering`, `-animation`, `-pro-workflow`, `-export`, `animation-quality-gate`, `orbital-hud-motion`.
+  - The rest of RobLe3/cc-blender-skill (logo and mascot reconstruction) is not included in this collection.
 
-### Ikki usul
+### Two modes
 
-- **Fon rejimi (video uchun asosiy)**: sahna Python skriptda yoziladi va `blender -b --factory-startup --python sahna.py -- <papka>` bilan render qilinadi.
-  - MCP kerak emas, natija takrorlanadi.
-  - Shablon: `starter/blender_diorama.py` — kesma diorama, tushib o'tiradigan bak, push-in kamera, AgX. Har kadr uchun yorliq koordinatalari `anchors.json` ga yoziladi (`world_to_camera_view`).
-  - Sinovda JSON nuqtasi bak qopqog'iga aniq tushdi (`starter/blender_preview.jpg`).
-- **MCP (jonli)**: Blender oynasi ochiq bo'ladi, Claude sahnani qadamma-qadam quradi va skrinshot bilan tekshiradi. Modellash va look-dev uchun qulay.
-  - Tayyor sahna `.blend` qilib saqlanadi, keyin fon rejimida render qilinadi.
+- **Background mode (the main one for video)**: the scene is written as a Python script and rendered with `blender -b --factory-startup --python scene.py -- <folder>`.
+  - No MCP needed, and the result is reproducible.
+  - Template: `starter/blender_diorama.py` — a cutaway diorama, a tank that drops into place, a push-in camera, AgX. For every frame the label coordinates are written to `anchors.json` (`world_to_camera_view`).
+  - In testing the JSON point landed exactly on the tank lid (`starter/blender_preview.jpg`).
+- **MCP (live)**: a Blender window is open, Claude builds the scene step by step and checks it with screenshots. Handy for modelling and look-dev.
+  - Save the finished scene as `.blend`, then render it in background mode.
 
-Sinovdan saboq: faqat quyosh + rim bo'lsa soyalar qop-qora chiqadi. Fill nur qo'shing yoki world kuchini 1.0 atrofida ushlang.
+A lesson from testing: with only a sun and a rim light the shadows come out pitch black. Add a fill light or keep the world strength around 1.0.
 
-### Ish tartibi
-1. Avval ovoz → so'z vaqtlari → kesish kadrlari (`cuts`). Animatsiya ovozga moslanadi, aksincha emas.
-2. Sahna: Eevee (tez) yoki Cycles (fotoreal), 1080×1920, 30 fps.
-3. **Preview darvozasi**: to'liq renderdan oldin har bob uchun 1 ta past sample'li kadr.
-   - Kesilib qolish, ranglarning oqarishi, yorliq va titr joyi tekshiriladi.
-4. Ranglar AgX'da: emissive kuchi 2.0–4.5 oralig'ida. Undan yuqorisi qizilni pushtiga, to'q sariqni oqqa aylantiradi.
-5. Yarim shaffof materiallarda Eevee blend va soya sozlamalari to'g'rilanadi.
-6. Ota Empty'ning ko'rinishini kalitlash bolalarini yashirmaydi. Har bir bolaga alohida beriladi.
-7. PNG ketma-ketlik ffmpeg bilan MP4 (yoki alfa kerak bo'lsa ProRes 4444/WebM) qilinadi va HyperFrames'ga `<video>` sifatida qo'yiladi.
-   - Titr, HUD va yorliqlar ustidan HTML'da qo'shiladi.
-   - Yorliq o'rami har kadrda `anchors.json` dan siljitiladi: `frame = Math.round(t * 30) + 1`.
-8. Muqobil: Blender'da model yasab, `blender-export` bilan GLB qilinadi va three.js sahnasida yoki registry'dagi `product-turntable` blokida ishlatiladi.
+### Workflow
+1. Voice first → word timings → cut frames (`cuts`). The animation follows the voice, not the other way round.
+2. Scene: EEVEE (fast) or Cycles (photoreal), 1080×1920, 30 fps.
+3. **Preview gate**: before the full render, 1 low-sample frame per chapter.
+   - Check for clipping, washed-out colours, and the placement of labels and captions.
+4. Colours under AgX: emissive strength 2.0–4.5. Above that, red turns pink and orange turns white.
+5. For semi-transparent materials, fix EEVEE's blend and shadow settings.
+6. Keying the visibility of a parent Empty does not hide its children. Key each child separately.
+7. Turn the PNG sequence into MP4 with ffmpeg (or ProRes 4444/WebM if you need alpha) and place it in HyperFrames as a `<video>`.
+   - Captions, HUD and labels are added on top in HTML.
+   - The label wrapper is moved every frame from `anchors.json`: `frame = Math.round(t * 30) + 1`.
+8. Alternative: build a model in Blender, export it to GLB with `blender-export`, and use it in a three.js scene or the registry's `product-turntable` block.
 
-## 13. Unumdorlik
+## 13. Performance
 
-- Sahna < 200k uchburchak. Takrorlanuvchi narsalar (daraxt, g'isht, zarracha) `InstancedMesh` bilan.
-- Statik geometriya birlashtiriladi (`mergeGeometries`). Soya faqat kerakli obyektlarda.
-- Kadr chizish 1080×1920 da < 150 ms. Eng og'ir paytni bir marta o'lchang (`hyperframes` review).
-- Shader va geometriya `buildReady` ichida tayyorlanadi, birinchi seek'da kompilyatsiya bo'lmaydi.
+- Scene < 200k triangles. Repeated things (trees, bricks, particles) as `InstancedMesh`.
+- Merge static geometry (`mergeGeometries`). Shadows only on the objects that need them.
+- Frame draw < 150 ms at 1080×1920. Measure the heaviest moment once (`hyperframes` review).
+- Prepare shaders and geometry inside `buildReady`, so nothing compiles on the first seek.
 
-## 14. Tekshirish ro'yxati
+## 14. Checklist
 
-- [ ] 3D mavzuga sabab bilan tanlangan: ichki tuzilish yoki jarayon ko'rinadi
-- [ ] Bitta uslub, brend ranglari faqat aksentda
-- [ ] Hamma narsa `t` dan: bir kadrni ikki marta snapshot qilsa, bir xil chiqadi (`ffmpeg … -lavfi psnr` → `inf`)
-- [ ] Har shotda bitta nomli kamera harakati; kesish faqat mavzu almashganda
-- [ ] Har "Mana bu…" lahzasida yorliq obyektga yopishgan (3 xil kamera holatida tekshirilgan)
-- [ ] HUD qiymatlari 3D holat bilan sinxron
-- [ ] Yig'ilgan obyektlar oxirigacha qoladi; yakunda butun dunyo + sxema
-- [ ] Obyekt y 420–1150 zonasida, titr va HUD uchun joy bor
-- [ ] Z-fighting, soya titrashi, NaN qora kadr yo'q
-- [ ] Kadr < 150 ms, uchburchak < 200k
-- [ ] `foydali-reels` tekshiruv ro'yxati ham o'tdi (ilmoq, titr, ovoz, CTA)
+- [ ] 3D was chosen for a reason: inner structure or a process is visible
+- [ ] One style; brand colours only as accents
+- [ ] Everything from `t`: snapshotting a frame twice gives the same result (`ffmpeg … -lavfi psnr` → `inf`)
+- [ ] One named camera move per shot; cuts only when the topic changes
+- [ ] At every "This is…" moment the label sticks to the object (checked in 3 camera positions)
+- [ ] HUD values in sync with the 3D state
+- [ ] Built objects stay until the end; the ending shows the whole world + diagram
+- [ ] The object is in the y 420–1150 zone, with room for captions and HUD
+- [ ] No z-fighting, shadow flicker or NaN black frames
+- [ ] Frame < 150 ms, triangles < 200k
+- [ ] The `foydali-reels` checklist passed too (hook, captions, voice, CTA)

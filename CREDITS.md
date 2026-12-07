@@ -1,11 +1,13 @@
-# Manbalar
+# Credits
 
-To'plamni jamlagan va tartibga solgan: **isoqovrozimurod** (https://github.com/isoqovrozimurod/animatsiya-skills).
-Quyidagi jadvalda har bir skillning asl manbasi ko'rsatilgan.
+**English** | O'zbekcha below
 
-Har bir skill o'z papkasidagi `LICENSE` (yoki `LICENSE.txt`, `NOTICE.md`) shartlari bilan tarqatiladi.
+This collection was curated and organised by **isoqovrozimurod** (https://github.com/isoqovrozimurod/animatsiya-skills).
+The table lists the original source of every skill.
 
-| Manba | Litsenziya | Skillar |
+Each skill is distributed under the `LICENSE` file in its own folder (or `LICENSE.txt`, `NOTICE.md`).
+
+| Source | Licence | Skills |
 |---|---|---|
 | adithya-s-k/manim_skill | MIT | manim-composer, manimce-best-practices |
 | AgriciDaniel/claude-shorts | MIT | shorts |
@@ -36,12 +38,27 @@ Har bir skill o'z papkasidagi `LICENSE` (yoki `LICENSE.txt`, `NOTICE.md`) shartl
 | Rieranthony/product-film-skill | MIT | product-film |
 | RobLe3/cc-blender-skill | MIT | animation-quality-gate, blender-animation, blender-cameras, blender-export, blender-lighting, blender-materials, blender-modeling, blender-pro-workflow, blender-rendering, orbital-hud-motion, text-to-blender |
 | vercel-labs/skills | MIT | find-skills |
-| (shu repo) | MIT | 3d-explainer-reels, animatsiya-qoidalari, foydali-reels |
+| (this repo) | MIT | 3d-explainer-reels, animatsiya-qoidalari, foydali-reels |
 
-## O'zgartirishlar
+## Changes
 
-- `generative-film`, `character-rigging`, `canvas-procedural-animation`: `SKILL.md` dagi `description` qatori YAML xatosini tuzatish uchun qo'shtirnoqqa olindi (2026-12-07). Boshqa o'zgarish yo'q.
-- `3d-metal-material`: `description` qatori xuddi shu sababdan qo'shtirnoqqa olindi (2026-12-07).
-- `text-to-blender`: `description` dagi "Blender nomi aytilmagan 3D so'rovlarda ham ishlat" jumlasi "faqat Blender, Blender render yoki fotoreal 3D so'ralganda ishlat; three.js/HyperFrames 3D uchun `3d-explainer-reels`" ga almashtirildi, toki u har qanday 3D so'rovni o'ziga tortmasin (2026-12-07).
-- Har bir skill papkasiga `TOPLAM.md` fayli qo'shildi: unda to'plamni jamlovchi va manba ko'rsatilgan. Skillarning o'z fayllari bu bilan o'zgarmadi (2026-12-07).
+- `generative-film`, `character-rigging`, `canvas-procedural-animation`: the `description` line in `SKILL.md` was put in quotes to fix a YAML error (2026-12-07). Nothing else changed.
+- `3d-metal-material`: the `description` line was quoted for the same reason (2026-12-07).
+- `text-to-blender`: in its `description`, the sentence "Also use for 3D requests that do not name Blender." was replaced with "Use only when the user asks for Blender, a Blender render or photoreal 3D; three.js/HyperFrames 3D goes to 3d-explainer-reels.", so that it does not take over every 3D request (2026-12-07).
+- A `CURATED-BY.md` file was added to every skill folder, naming the curator and the source. The skills' own files were not changed by this (2026-12-07).
+- `animatsiya-qoidalari`, `foydali-reels`, `3d-explainer-reels` (written for this collection): `SKILL.md` is in English; the original Uzbek text is kept in `SKILL.uz.md` (2026-12-07).
+- All other skills are as in their source; only cache folders (`__pycache__`, `node_modules`) were removed.
+
+---
+
+## O'zbekcha
+
+To'plamni jamlagan va tartibga solgan: **isoqovrozimurod**. Yuqoridagi jadvalda har bir skillning asl manbasi va litsenziyasi ko'rsatilgan. Har bir skill o'z papkasidagi `LICENSE` (yoki `LICENSE.txt`, `NOTICE.md`) shartlari bilan tarqatiladi.
+
+### O'zgartirishlar
+
+- `generative-film`, `character-rigging`, `canvas-procedural-animation`, `3d-metal-material`: `SKILL.md` dagi `description` qatori YAML xatosini tuzatish uchun qo'shtirnoqqa olindi. Boshqa o'zgarish yo'q.
+- `text-to-blender`: `description` toraytirildi: faqat Blender, Blender render yoki fotoreal 3D so'ralganda ishlaydi; three.js/HyperFrames 3D uchun `3d-explainer-reels`.
+- Har bir skill papkasiga `CURATED-BY.md` qo'shildi: unda to'plamni jamlovchi va manba ko'rsatilgan. Skillarning o'z fayllari o'zgarmadi.
+- `animatsiya-qoidalari`, `foydali-reels`, `3d-explainer-reels`: `SKILL.md` inglizcha, o'zbekcha asl matni `SKILL.uz.md` da.
 - Qolgan skillar manbadagidek, faqat kesh papkalari (`__pycache__`, `node_modules`) olib tashlangan.
