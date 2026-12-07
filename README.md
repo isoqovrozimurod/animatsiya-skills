@@ -4,7 +4,7 @@
 
 **Curated and organised by [isoqovrozimurod](https://github.com/isoqovrozimurod)**
 
-128 agent skills in one place: web animation, motion graphics, 3D (three.js and Blender), video from code, Instagram Reels, editing and voice.
+129 agent skills in one place: web animation, motion graphics, 3D (three.js and Blender), video from code, Instagram Reels, editing and voice.
 They work in Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot and other agents.
 
 A skill is a set of instructions (`SKILL.md`) plus supporting files that an agent reads on its own when the task needs it.
@@ -75,7 +75,7 @@ In ChatGPT, Gemini and others, upload the `SKILL.md` you need (and its `referenc
 | UI animation and motion feel | 13 | `animate`, `choreograph`, `emil-design-eng`, `animation-performance`, `animation-vocabulary`, `find-animation-opportunities`, `improve-animations`, `review-animations`, `gestures`, `apple-design`, `learn-taste`, `prototype`, `motion-design` |
 | Design | 6 | `impeccable`, `frontend-design`, `design-taste-frontend`, `modern-web-guidance`, `theme-factory`, `canvas-design` |
 | GSAP | 8 | `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-utils`, `gsap-performance`, `gsap-react`, `gsap-frameworks` |
-| Three.js and 3D | 20 | `threejs-fundamentals`, `threejs-animation`, `threejs-geometry`, `threejs-materials`, `threejs-lighting`, `threejs-shaders`, `threejs-postprocessing`, `threejs-interaction`, `threejs-performance`, `threejs-react-three-fiber`, `threejs-textures`, `threejs-loaders`, `threejs-world-generation`, `3d-construction-sequence`, `3d-survey-scan`, `3d-metal-material`, `control-camera-lenses`, `model-threejs-control-icons`, `isometric-animation`, `diagram-animation` |
+| Three.js and 3D | 21 | `threejs-fundamentals`, `threejs-animation`, `threejs-geometry`, `threejs-materials`, `threejs-lighting`, `threejs-shaders`, `threejs-postprocessing`, `threejs-interaction`, `threejs-performance`, `threejs-react-three-fiber`, `threejs-textures`, `threejs-loaders`, `threejs-world-generation`, `3d-construction-sequence`, `3d-survey-scan`, `3d-metal-material`, `control-camera-lenses`, `model-threejs-control-icons`, `isometric-animation`, `diagram-animation`, `three-physics-rapier` |
 | Blender | 11 | `text-to-blender`, `blender-pro-workflow`, `blender-modeling`, `blender-materials`, `blender-lighting`, `blender-cameras`, `blender-animation`, `blender-rendering`, `blender-export`, `animation-quality-gate`, `orbital-hud-motion` |
 | Motion graphics | 26 | `motion-art-direction`, `animation-principles`, `shot-composition`, `logo-animation`, `color-motion`, `motion-background`, `beat-sync-editing`, `after-effects`, `kinetic-typography`, `title-kinetic-typography`, `motion-graphics-direction`, `motion-effects`, `title-sequence-3d`, `animated-chart`, `milestone-reveal`, `launch-video`, `apple-launch-film`, `vox-explainer`, `loop-cover`, `reel-export`, `brand-intake`, `motion-brief-writer`, `motion-prompt-writer`, `reference-to-motion`, `motion-graphics`, `visual-style` |
 | Video from code (MP4) | 18 | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `figma`, `remotion-to-hyperframes`, `reverse-any-video`, `slideshow`, `style-sampling`, `remotion-video`, `cinetic`, `product-film`, `motion-studio`, `html-demo`, `camera-3d-captions`, `session-story`, `music-to-video`, `website-to-video` |
@@ -85,7 +85,7 @@ In ChatGPT, Gemini and others, upload the `SKILL.md` you need (and its `referenc
 | Editing and shorts | 7 | `ghost-editor`, `claude-shorts`, `shorts`, `ffmpeg`, `video-edit`, `video-understand`, `video-download` |
 | Voice and tools | 2 | `voicestudio`, `find-skills` |
 
-Total: 128.
+Total: 129.
 
 The three skills written for this collection (`animatsiya-qoidalari`, `foydali-reels`, `3d-explainer-reels`) are in English, with the original Uzbek text next to them in `SKILL.uz.md`.
 
