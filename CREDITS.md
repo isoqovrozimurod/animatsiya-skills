@@ -13,6 +13,7 @@ Each skill is distributed under the `LICENSE` file in its own folder (or `LICENS
 | AgriciDaniel/claude-shorts | MIT | shorts |
 | Ansub/claude-shorts | MIT | claude-shorts |
 | anthropics/skills | Apache-2.0 | algorithmic-art, canvas-design, frontend-design, slack-gif-creator, theme-factory |
+| AvnehSBhatia/UltraUI | MIT | three-physics-rapier |
 | buildfastwithai/buildfast-skills | MIT | generative-film, motion-studio |
 | calesthio/generative-media-skills | MIT | motion-graphics-direction, title-kinetic-typography |
 | charlie947/motion-graphics-skills | MIT | animated-chart, apple-launch-film, brand-intake, launch-video, loop-cover, milestone-reveal, motion-brief-writer, motion-effects, motion-prompt-writer, reel-export, reference-to-motion, title-sequence-3d, vox-explainer |
