@@ -20,20 +20,24 @@ Har bir skill o'z papkasidagi `LICENSE` (yoki `LICENSE.txt`, `NOTICE.md`) shartl
 | greensock/gsap-skills | MIT | gsap-core, gsap-frameworks, gsap-performance, gsap-plugins, gsap-react, gsap-scrolltrigger, gsap-timeline, gsap-utils |
 | heygen-com/hyperframes | Apache-2.0 | figma, hyperframes, hyperframes-cli, hyperframes-registry, media-use, remotion-to-hyperframes, reverse-any-video, slideshow, style-sampling |
 | heygen-com/hyperframes-community-skills | Apache-2.0 | camera-3d-captions, p5-paint-animation, session-story |
+| iart-ai/explainer-video-skills | MIT | diagram-animation, isometric-animation |
 | iart-ai/kinetic-typography-skills | MIT | kinetic-typography |
 | iart-ai/motion-design-skills | MIT | after-effects, animation-principles, beat-sync-editing, color-motion, logo-animation, motion-art-direction, motion-background, remotion-video, shot-composition |
 | kurbaitaev/ghost-editor | MIT | ghost-editor |
 | Leonxlnx/cinetic | MIT | cinetic |
 | Leonxlnx/taste-skill | MIT | design-taste-frontend |
 | LottieFiles/motion-design-skill | MIT | motion-design |
-| MengTo/Skills | MIT | html-demo |
+| MengTo/Skills | MIT | 3d-construction-sequence, 3d-metal-material, 3d-survey-scan, control-camera-lenses, html-demo, model-threejs-control-icons |
 | OpenMontageInc/OpenMontage | AGPL-3.0 | canvas-procedural-animation, character-animation-qa, character-rigging, framer-motion, lottie-bodymovin, motion-graphics, music-to-video, pose-library-design, svg-character-animation, threejs-world-generation, video-download, video-edit, video-understand, visual-style, website-to-video |
 | pbakaus/impeccable | Apache-2.0 | impeccable |
 | Rieranthony/product-film-skill | MIT | product-film |
+| RobLe3/cc-blender-skill | MIT | animation-quality-gate, blender-animation, blender-cameras, blender-export, blender-lighting, blender-materials, blender-modeling, blender-pro-workflow, blender-rendering, orbital-hud-motion, text-to-blender |
 | vercel-labs/skills | MIT | find-skills |
-| (shu repo) | MIT | animatsiya-qoidalari |
+| (shu repo) | MIT | 3d-explainer-reels, animatsiya-qoidalari, foydali-reels |
 
 ## O'zgartirishlar
 
 - `generative-film`, `character-rigging`, `canvas-procedural-animation`: `SKILL.md` dagi `description` qatori YAML xatosini tuzatish uchun qo'shtirnoqqa olindi (2026-12-07). Boshqa o'zgarish yo'q.
+- `3d-metal-material`: `description` qatori xuddi shu sababdan qo'shtirnoqqa olindi (2026-12-07).
+- `text-to-blender`: `description` dagi "Blender nomi aytilmagan 3D so'rovlarda ham ishlat" jumlasi "faqat Blender, Blender render yoki fotoreal 3D so'ralganda ishlat; three.js/HyperFrames 3D uchun `3d-explainer-reels`" ga almashtirildi, toki u har qanday 3D so'rovni o'ziga tortmasin (2026-12-07).
 - Qolgan skillar manbadagidek, faqat kesh papkalari (`__pycache__`, `node_modules`) olib tashlangan.

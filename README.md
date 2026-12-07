@@ -1,6 +1,6 @@
 # Animatsiya skillari
 
-108 ta agent skill bitta joyda: web animatsiya, motion grafika, video yaratish, montaj va ovoz.
+128 ta agent skill bitta joyda: web animatsiya, motion grafika, 3D (three.js va Blender), video yaratish, Reels, montaj va ovoz.
 Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot va boshqa agentlarda ishlaydi.
 
 Skill — bu agent kerakli paytda o'zi o'qiydigan yo'riqnoma (`SKILL.md`) va unga tegishli fayllar.
@@ -71,20 +71,23 @@ ChatGPT, Gemini va boshqalarda kerakli `SKILL.md` faylini (zarur bo'lsa `referen
 | UI animatsiya va harakat hissi | 13 | `animate`, `choreograph`, `emil-design-eng`, `animation-performance`, `animation-vocabulary`, `find-animation-opportunities`, `improve-animations`, `review-animations`, `gestures`, `apple-design`, `learn-taste`, `prototype`, `motion-design` |
 | Dizayn | 6 | `impeccable`, `frontend-design`, `design-taste-frontend`, `modern-web-guidance`, `theme-factory`, `canvas-design` |
 | GSAP | 8 | `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-utils`, `gsap-performance`, `gsap-react`, `gsap-frameworks` |
-| Three.js va 3D | 13 | `threejs-fundamentals`, `threejs-animation`, `threejs-geometry`, `threejs-materials`, `threejs-lighting`, `threejs-shaders`, `threejs-postprocessing`, `threejs-interaction`, `threejs-performance`, `threejs-react-three-fiber`, `threejs-textures`, `threejs-loaders`, `threejs-world-generation` |
+| Three.js va 3D | 20 | `threejs-fundamentals`, `threejs-animation`, `threejs-geometry`, `threejs-materials`, `threejs-lighting`, `threejs-shaders`, `threejs-postprocessing`, `threejs-interaction`, `threejs-performance`, `threejs-react-three-fiber`, `threejs-textures`, `threejs-loaders`, `threejs-world-generation`, `3d-construction-sequence`, `3d-survey-scan`, `3d-metal-material`, `control-camera-lenses`, `model-threejs-control-icons`, `isometric-animation`, `diagram-animation` |
+| Blender | 11 | `text-to-blender`, `blender-pro-workflow`, `blender-modeling`, `blender-materials`, `blender-lighting`, `blender-cameras`, `blender-animation`, `blender-rendering`, `blender-export`, `animation-quality-gate`, `orbital-hud-motion` |
 | Motion grafika | 26 | `motion-art-direction`, `animation-principles`, `shot-composition`, `logo-animation`, `color-motion`, `motion-background`, `beat-sync-editing`, `after-effects`, `kinetic-typography`, `title-kinetic-typography`, `motion-graphics-direction`, `motion-effects`, `title-sequence-3d`, `animated-chart`, `milestone-reveal`, `launch-video`, `apple-launch-film`, `vox-explainer`, `loop-cover`, `reel-export`, `brand-intake`, `motion-brief-writer`, `motion-prompt-writer`, `reference-to-motion`, `motion-graphics`, `visual-style` |
 | Video yaratish (koddan MP4) | 18 | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `figma`, `remotion-to-hyperframes`, `reverse-any-video`, `slideshow`, `style-sampling`, `remotion-video`, `cinetic`, `product-film`, `motion-studio`, `html-demo`, `camera-3d-captions`, `session-story`, `music-to-video`, `website-to-video` |
 | Generativ san'at, Lottie, Manim | 10 | `algorithmic-art`, `generative-film`, `p5-paint-animation`, `slack-gif-creator`, `text-to-lottie`, `lottie-bodymovin`, `framer-motion`, `manim-composer`, `manimce-best-practices`, `canvas-procedural-animation` |
 | Personaj animatsiyasi | 4 | `svg-character-animation`, `character-rigging`, `pose-library-design`, `character-animation-qa` |
+| Instagram Reels va 3D tushuntirish | 2 | `foydali-reels`, `3d-explainer-reels` |
 | Montaj va shorts | 7 | `ghost-editor`, `claude-shorts`, `shorts`, `ffmpeg`, `video-edit`, `video-understand`, `video-download` |
 | Ovoz va asboblar | 2 | `voicestudio`, `find-skills` |
 
-Jami: 108 ta.
+Jami: 128 ta.
 
 ## Talablar
 
 Ko'p skillar faqat matndan iborat va hech narsa o'rnatmaydi.
 Ba'zilari ishlash uchun Node.js, Python yoki ffmpeg talab qiladi, ayrimlari birinchi ishga tushganda katta model yuklab oladi (masalan, `claude-shorts` nutqni tanish modeli uchun ~3 GB).
+Blender bo'limidagi skillar uchun Blender (4.x yoki 5.x) o'rnatilgan bo'lishi kerak. Agent Blender'ni fonda (`blender -b --python skript.py`) yoki Blender MCP orqali boshqaradi.
 Bunday talablar har bir skillning `SKILL.md` faylida yozilgan.
 
 ## Remotion
