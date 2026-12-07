@@ -48,6 +48,30 @@ npx skills update
 Download the repo and copy the `skills/<name>` folder you need into your agent's skills folder.
 In Claude Code that folder is `~/.claude/skills/`.
 
+### Slow internet
+
+The repo is about 75 MB, and by default `npx skills` waits 5 minutes for the download.
+If it stops with `Clone timed out` or `Connection was reset`, raise the limit to 10 minutes.
+
+Windows (PowerShell):
+
+```
+$env:SKILLS_CLONE_TIMEOUT_MS = "600000"; npx skills add isoqovrozimurod/animatsiya-skills --skill '*' -g -a claude-code -y
+```
+
+macOS / Linux:
+
+```
+SKILLS_CLONE_TIMEOUT_MS=600000 npx skills add isoqovrozimurod/animatsiya-skills --skill '*' -g -a claude-code -y
+```
+
+If it still fails, download the repo with git once and install from the local folder:
+
+```
+git clone --depth 1 https://github.com/isoqovrozimurod/animatsiya-skills.git
+npx skills add ./animatsiya-skills --skill '*' -g -a claude-code -y
+```
+
 ## claude.ai (Chat) and the Claude app
 
 On claude.ai skills are uploaded one at a time, as ZIP files.
