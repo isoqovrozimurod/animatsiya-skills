@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this collection, please cite it as below. Bu to'plamdan foydalansangiz, manbani quyidagicha ko'rsating."
+title: "animatsiya-skills"
+type: software
+authors:
+  - alias: isoqovrozimurod
+repository-code: "https://github.com/isoqovrozimurod/animatsiya-skills"
+url: "https://github.com/isoqovrozimurod/animatsiya-skills"
+abstract: "A collection of 128 agent skills curated by isoqovrozimurod: web animation, motion graphics, three.js and Blender 3D, video from code, Instagram Reels, editing and voice."
+keywords:
+  - agent-skills
+  - claude-code
+  - animation
+  - motion-graphics
+  - threejs
+  - blender
+  - video
