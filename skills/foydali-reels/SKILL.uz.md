@@ -1,7 +1,7 @@
 > O'zbekcha asl matn. Agent o'qiydigan asosiy fayl: `SKILL.md` (inglizcha).
 > Original Uzbek text. The file agents read is `SKILL.md` (English).
 >
-> **Tavsif / Description:** foydali.dev Instagram Reels formulasi: 3 soniyalik ilmoq, 7 format (funksiya, qoida, zanjir, AI dialog, UI qadamlar, 3D ishora simulyatsiyasi, slash-buyruq demo), karaoke va dialog titr, HUD, sababli o'tishlar, CTA, ovoz. AI va texnologiya bo'yicha o'zbekcha 9:16 video qilishda o'qing.
+> **Tavsif / Description:** foydali.dev Instagram Reels formulasi: 3 soniyalik ilmoq, 7 format (funksiya, qoida, zanjir, AI dialog, UI qadamlar, 3D ishora simulyatsiyasi, slash-buyruq demo), karaoke va dialog titr, HUD, sababli o'tishlar, mavzuga qarab palitra, CTA, ovoz. AI va texnologiya bo'yicha o'zbekcha 9:16 video qilishda o'qing.
 
 # foydali.dev Reels formulasi
 
@@ -26,7 +26,8 @@ To'liq tahlillar va kadrlar muallif kompyuterida saqlanadi, bu repoga kiritilmag
 - **Profil**: @foydali.dev. Mavzu: AI, texnologiya, digital. Bio g'oyasi: "Bilimni imkoniyatga aylantir!"
 - **Auditoriya**: o'zbek tilida so'zlashuvchi, telefon va AI dan foydalanadigan yoshlar. Ular amaliy narsani qadrlaydi: "buni hozir telefonimda qila olaman".
 - **Til**: o'zbek lotin. Ekrandagi matnda `oʻ`, `gʻ` uchun U+02BB `ʻ`, tutuq belgisi uchun U+02BC `ʼ` ishlatiladi. Shrift bu belgilarni ko'rsatishini tekshiring. Murojaat "siz" bilan.
-- **Brend**: to'q fon (#070B1A atrofida), elektr ko'k (#2F6BFF), binafsha (#7C3AED), moviy aksent (#22D3EE). Logotip: neon halqadagi "F". Har videoda bitta brend chizig'i yetarli (handle yoki yakuniy karta). Logotip bilan intro qilinmaydi.
+- **Brend**: logotip — neon halqadagi "F". Har videoda bitta brend chizig'i yetarli (handle yoki yakuniy karta). Logotip bilan intro qilinmaydi.
+- **Rang brenddan emas, mavzudan**: har Reels palitrasi mavzu, personaj va ssenariydan tanlanadi (§12). Brend ranglari (to'q #070B1A, elektr ko'k #2F6BFF, binafsha #7C3AED, moviy #22D3EE) majburiy emas: ular katalogdagi bitta variant ("Tungi kiber"). Hamma video bitta palitrada bo'lsa, lenta zerikarli bo'ladi.
 - **Taqiqlangan**: namuna mualliflarining nomi, handle'i, futbolka yozuvi, avatarini ko'chirish; to'qima statistika, soxta followers soni, soxta sharhlar. Raqam faqat haqiqiy manbadan olinadi.
 
 ## 2. Yettita format: mavzuga qarab bittasini tanlang
@@ -88,7 +89,7 @@ Ikki qahramon bor: **o'quvchi** (odam) va **AI** (nurli shar yoki boshqa belgi).
 | Challenge | 54–61 s | "Izohga yozing: qanday X kerak?" |
 | CTA va halqa | 61–75 s | Obuna yoki Telegram, oxirgi kadr birinchi sahnaga qaytadi |
 
-- **Yorug'lik kim gapirayotganini ko'rsatadi.** O'quvchi gapirganda sovuq ko'k (#2F6BFF oilasi), AI gapirganda yoki harakat qilganda AI rangidagi yorug'lik yuzga tushadi. Burilish lahzasida binafsha (#7C3AED). AI rangi: binafsha yoki foydalanuvchi tasdiqlagan bitta iliq aksent (v4 da to'q sariq #F09673). Iliq aksent brendga hali qo'shilmagan, avval so'rang.
+- **Yorug'lik kim gapirayotganini ko'rsatadi.** O'quvchi va AI har biri o'z rangida (§12, 3-qadam): ikki tus bir-biridan uzoq, odatda biri sovuq, biri iliq. Gapirayotganning rangidagi yorug'lik yuzga tushadi; burilish lahzasida uchinchi rang. v4 da: odam sovuq ko'k, AI to'q sariq #F09673, burilish binafsha. Ranglar shu videoning palitrasidan olinadi.
 - Titr "Dialog" uslubida (§6).
 - Personaj va AI-shar 3D'da: `3d-explainer-reels` §13.
 - Soxta izoh yoki layk raqamlari ko'rsatilmaydi (v4 dagi to'qima izohlar takrorlanmaydi).
@@ -97,7 +98,7 @@ Ikki qahramon bor: **o'quvchi** (odam) va **AI** (nurli shar yoki boshqa belgi).
 
 | Bo'lak | Vaqt (41 s da) | Nima bo'ladi |
 |---|---|---|
-| Ilmoq | 0–5 s | "X bilan Y" sarlavha (bitta so'z brend rangida) + jarayonning mini-demosi (masalan timeline'da jim qism kesiladi) + katta "7 qadam" |
+| Ilmoq | 0–5 s | "X bilan Y" sarlavha (bitta so'z aksent rangida) + jarayonning mini-demosi (masalan timeline'da jim qism kesiladi) + katta "7 qadam" |
 | Qadamlar | 5–32 s | Har qadam 2,5–6,5 s (o'rtacha 3,9 s): "N-QADAM" yorlig'i, 2 so'zli fe'l sarlavha ("Claude'ni **oching**"), bitta UI maketi |
 | Bonus | 32–35 s | "Yoqmadimi? Qayta so'rang": tuzatish ham oson ekanini ko'rsatadi |
 | Saqlash | 35–36 s | "Saqlab qo'ying", xatcho'p ikonkasi to'ladi |
@@ -107,7 +108,7 @@ Ikki qahramon bor: **o'quvchi** (odam) va **AI** (nurli shar yoki boshqa belgi).
 - Butun video **bitta harakat tilida**: blur-fokus (§8).
 - Tepada N bo'lakli progress chizig'i, har qadamda bittasi to'ladi.
 - Musiqasiz bo'lishi mumkin: o'qituvchi ohangi, diqqat so'zda. Unda qadam almashishi ovozdagi pauzaga qo'yiladi (§9).
-- Rang: v5 ning krem va terrakota palitrasi **ko'chirilmaydi** (begona brendga o'xshaydi). foydali.dev to'q fonida, brend ranglarida yasaladi.
+- Rang mavzuga qarab (§12). v5 ning krem va terrakota palitrasi mavzuga mos kelsa ishlatilishi mumkin; faqat begona ilovaning logotipi va interfeysi ko'chirilmaydi.
 
 ### F. "Ishora / qoida simulyatsiyasi" (v6)
 
@@ -122,7 +123,7 @@ Bitta 3D dunyo (sodda low-poly), kamera uzluksiz suzadi, **har bob = bitta ishor
 | Savol CTA | 4–6 s | Oq savol kartasi ("…qaysi birini ko'p uchratasiz?") + "Kommentariyada yozing" + obuna pill |
 
 - AI mavzusiga moslash: "token yo'li" trassasi, agentlar chorrahasi, API so'rovlari oqimi, model "fara"si = diqqat (attention) konusi.
-- **Rang = ma'no** (o'lchangan v6 qiymatlari): to'q sariq #ED8526 = hodisa/ishora, qizil #B51E17 (banner #D5231A) = xavf, yashil #2E6C49 / ikonka #31B65A = ruxsat, eyebrow oltin #E9C736. Bizda to'q sariq o'rniga brend moviy yoki tasdiqlangan iliq aksent ishlatiladi; qizil/yashil ma'nosi saqlanadi.
+- **Rang = ma'no** (o'lchangan v6 qiymatlari): to'q sariq #ED8526 = hodisa/ishora, qizil #B51E17 (banner #D5231A) = xavf, yashil #2E6C49 / ikonka #31B65A = ruxsat, eyebrow oltin #E9C736. Hodisa rangi shu videoning aksentidan olinadi (§12); qizil = xavf, yashil = ruxsat ma'nosi saqlanadi.
 - Fon monoxrom (tun: osmon #040812, asfalt #2D2D32); to'yingan rang faqat chiroq va HUD'da.
 - Kamera: orqadan kuzatish yoki 60° yuqoridan; bob ichida kesim yo'q.
 - 3D texnikasi (fara konusi, anamorfik chaqnash, dunyoga bog'langan pill): `3d-explainer-reels` §14.
@@ -138,7 +139,7 @@ UI maketi (chat yoki terminal) ichida buyruq yoziladi, natija kartada tug'iladi 
 | Kuchaytirish | o'rtada | Eng ta'sirli natija (okklyuziya kesimi, obyekt ortidagi matn) videoning 45–70% ida |
 | CTA | 3–5 s | Natijalar mozaikasi (hammasi to'r bo'lib pastdan suriladi) + "Izohga **KALIT** deb yozing" |
 
-- UI maketi **o'zimizniki**: foydali.dev to'q interfeysi. Begona ilovaning logotipi, salomlashuv matni, krem palitrasi ko'chirilmaydi.
+- UI maketi **o'zimizniki**, ranglari shu videoning palitrasidan (§12). Begona ilovaning logotipi va salomlashuv matni ko'chirilmaydi.
 - Natijalar haqiqiy bo'lishi kerak (haqiqiy ekran yozuvi yoki haqiqiy render). Soxta "effekt" ko'rsatilmaydi.
 - Siklni musiqaga bog'lang: v7 da ≈144 BPM, sikl ≈ 8 zarb.
 
@@ -190,7 +191,7 @@ Har videoda bitta uslub ishlatiladi:
 | Qachon | Texnologiya, ilova, to'q fon; format E | 3D sahna, yorqin va rang-barang fon | Ikki gapiruvchi (format D) |
 | Shrift | Qalin grotesk, 60–72 px | Juda qalin (800–900), 64–76 px | Juda qalin, katta harflar (Montserrat ExtraBold/Black uslubi), 60–70 px |
 | Fon | Yo'q | Yo'q. 6–8 px qora kontur + yumshoq soya | Yo'q. Yumshoq soya. Ustida kichik to'q pill: "● SIZ" yoki "● AI" (18–20 px, keng harf oralig'i) |
-| Karaoke | Kelayotgan so'z kulrang (40%), aytilgani oq. Format E da so'z 0,15 s blur-in bilan chiqadi | Hammasi oq, aytilayotgan so'z to'q sariq yoki brend rangida | Qolgan so'zlar oq, faol so'z **gapiruvchi rangida**: odam moviy (#22D3EE oilasi, v4 da #88E2F4), AI o'z rangida (v4 da #F09673) |
+| Karaoke | Kelayotgan so'z kulrang (40%), aytilgani oq. Format E da so'z 0,15 s blur-in bilan chiqadi | Hammasi oq, aytilayotgan so'z videoning aksent rangida | Qolgan so'zlar oq, faol so'z **gapiruvchi rangida**: odam moviy (#22D3EE oilasi, v4 da #88E2F4), AI o'z rangida (v4 da #F09673) |
 | Kalit so'z | Bob rangida (moviy, sariq) | — | Gapiruvchi rangida |
 
 Dialog titri v4 da butun video davomida bir joyda turadi: kadr balandligining ~67% ida (1080×1920 da y ≈ 1290, titr zonasi ichida). Gapiruvchi pill undan ~40 px yuqorida. Kamera yuzni titr ustiga joylaydi.
@@ -224,9 +225,9 @@ v4 va v5 dan qo'shilgan komponentlar:
 
 | Komponent | Ko'rinishi | Animatsiya |
 |---|---|---|
-| **Qadam paneli** (v4) | Tepada 3 ta chip qatori: "1 TOKEN", "2 KOD", "3 ISHGA", har birida kichik izoh | Holatlar: kutilmoqda (xira), faol (brend rangi + nur), bajarildi (yashil ✓). Almashish **musiqa zarbida**. Panel 0,2 s blur-in bilan kiradi |
+| **Qadam paneli** (v4) | Tepada 3 ta chip qatori: "1 TOKEN", "2 KOD", "3 ISHGA", har birida kichik izoh | Holatlar: kutilmoqda (xira), faol (aksent + nur), bajarildi (yashil ✓). Almashish **musiqa zarbida**. Panel 0,2 s blur-in bilan kiradi |
 | **Progress segmentlari** (v5) | Eng tepada N ta ingichka bo'lak | Har qadam boshlanganda bittasi to'ladi |
-| **Qadam sarlavhasi** (v5) | "1-QADAM" kichik rangli katta harflar + 2 so'zli fe'l sarlavha, bir so'z brend rangida | Blur-fokus bilan kiradi |
+| **Qadam sarlavhasi** (v5) | "1-QADAM" kichik rangli katta harflar + 2 so'zli fe'l sarlavha, bir so'z aksentda | Blur-fokus bilan kiradi |
 | **Terminal oynasi** (v5) | To'q oyna, 3 nuqta, sarlavhada papka nomi, monospace matn | Belgima-belgi yozish **30 belgi/s** (har kadrda 1), kursor. Javob qatorlari blur-in bilan |
 | **Qoidalar kartasi** (v5) | Rangli shapka + ✓ qatorlar | Qatorlar ovozga mos ketma-ket (~0,3 s oraliq) |
 | **Referens kartalari** (v5) | 3 ta qiyshiq video karta yelpig'ich bo'lib turadi | O'ngdan siljib, burilib kiradi, har biri 0,2–0,27 s, **0,27 s** oraliq bilan |
@@ -295,7 +296,7 @@ Bitta videoda 3–5 xil o'tish ishlatiladi. Bir xil o'tish ketma-ket ikki marta 
 - 4–8-kadr: nuqtalar zichlashadi (~100%);
 - 10-kadr: natija nuqtalar orasidan ko'rina boshlaydi;
 - 12–14-kadr: nuqtalar so'nadi, toza natija. Jami **≈14 kadr (0,47 s)**.
-- v7 da nuqta rangi #F18E6F–#F68657 (krem ustida). Bizda nuqta = brend aksenti, to'q fon ustida.
+- v7 da nuqta rangi #F18E6F–#F68657 (krem ustida). Bizda nuqta = shu videoning aksent rangi.
 - Canvas'da: nuqta ko'rinishi `hash(i,j) < progress` bilan deterministik tanlanadi (seedli), `Math.random()` emas.
 
 **Okklyuziya kesimi** (v7 clap-cut): yopuvchi obyekt 2–3 kadrda kadrni to'liq yopadi, 1–2 kadr to'liq yopiq turadi, yangi sahnada 3–4 kadrda ochiladi. Yopilish va ochilish harakat yo'nalishi bir xil bo'lsa, ko'z kesimni sezmaydi.
@@ -327,7 +328,7 @@ Bitta videoda 3–5 xil o'tish ishlatiladi. Bir xil o'tish ketma-ket ikki marta 
 
 1. **Mavzu va format** (A–G). Bitta jumlada va'da: "Tomoshabin oxirida nimani biladi yoki qila oladi?"
 2. **Ssenariy** o'zbekcha, bo'lakma-bo'lak: har bo'lakda ovoz matni, ekranda nima, kalit so'z, o'tish. Ilmoq va yakunni alohida tekshiring.
-3. **Brief**: `animatsiya-qoidalari` dagi 6 tegli qolip, taqiqlar ro'yxati bilan.
+3. **Palitra va brief**: palitra §12 bo'yicha tanlanadi (nomi, 4 hex, rang ssenariysi) va jurnalga yoziladi. Keyin `animatsiya-qoidalari` dagi 6 tegli brief, taqiqlar ro'yxati bilan; palitra briefga kiradi.
 4. **Dalil materiali**: haqiqiy ekran yozuvlari (foydalanuvchidan so'raladi yoki birga yoziladi), haqiqiy raqam va manbalar.
 5. **Ovoz**: ruxsat bilan NeuronAI'da yaratiladi → so'z vaqtlari.
 6. **Qurish**: HyperFrames, 1080×1920, 30 fps. Har bob alohida kompozitsiya. Komponentlar o'zgaruvchi bilan beriladi.
@@ -347,8 +348,55 @@ Bitta videoda 3–5 xil o'tish ishlatiladi. Bir xil o'tish ketma-ket ikki marta 
 - [ ] −14 LUFS, TP ≤ −1 dBTP; musiqa fon uzluksiz; SFX harakatlarda
 - [ ] Ovozsiz ko'rilganda ham tushunarli
 - [ ] Namuna mualliflarining brendi yoki nomi hech qayerda yo'q
+- [ ] Palitra mavzu, personaj va ssenariydan tanlangan (§12); oldingi Reels palitrasidan farq qiladi; jurnalga yozilgan
+- [ ] Kontrast: titr / fon ≥ 7:1, aksent / fon ≥ 3:1; aksent 10% atrofida, faqat kalit joylarda
 - [ ] Format D: titr va yorug'lik rangi gapiruvchiga mos; natija lahzasi aniq ko'rinadi; chaqnash ≤ 4 marta va faqat akt chegarasida
 - [ ] Format E: bitta harakat tili (blur-fokus); qadam almashishi pauza yoki zarbga tushadi; progress segmentlari qadamlar soniga teng
 - [ ] Izoh kartalari va layk raqamlari haqiqiy (yoki raqamsiz "namuna" deb belgilangan)
 - [ ] Format F: har bobda hodisa → (2 kadr) → nom → oqibat tartibi; rang ma'noga mos (qizil = xavf, yashil = ruxsat); yorliqlar obyekt bilan birga yuradi
 - [ ] Format G: UI maketi o'zimizniki (begona ilova logotipi yo'q); natijalar haqiqiy; nuqtali eritish deterministik (seedli)
+
+## 12. Rang: har Reels o'z palitrasida
+
+Palitra **mavzu, personaj va ssenariydan** olinadi. Brend ranglari bitta variant xolos. Har video boshqa rang dunyosida bo'lsa, lentada har Reels yangi ko'rinadi.
+
+### Seriyani rang emas, boshqa narsalar bog'laydi
+- shrift oilasi, titr joyi va uslubi, kadr tuzilishi (§5), harakat tili, ovoz va temp;
+- handle va yakuniy profil CTA kartasi (haqiqiy IG ko'rinishida, o'zgarmaydi);
+- **ma'no ranglari**: qizil = xavf yoki xarajat, yashil = ruxsat yoki foyda. Palitra qizil yoki yashil bo'lsa ham bu ma'no saqlanadi: kerak bo'lsa ma'no rangining tusi yoki yorqinligi siljitiladi;
+- davom video: oldingi videodagi obyekt (masalan klaviatura) o'z ranglarini saqlaydi, atrofdagi dunyo yangi palitrada bo'lishi mumkin.
+
+### Tanlash tartibi (ssenariydan keyin, briefdan oldin)
+1. **Mavzu dunyosi.** Voqea qayerda bo'ladi: oshxona, trassa, server xonasi, bank, kosmos, maktab? Shu joyning haqiqiy yorug'ligi va materiallaridan 3–4 rang oling (natriy chiroq to'q sariq, monitor moviy, qog'oz krem, oltin, zang).
+2. **Kayfiyat.** Tahdid → to'q, sovuq yoki qizil; foyda → iliq va yorqin; o'rgatish → och va tinch; sir → to'q va kam rangli.
+3. **Personajlar.** Har personajga bitta tus, tuslar orasi ≥ 60°. Personaj rangi = uning yorug'ligi, titr pill'i va karaoke so'zi (format D tizimi). AI personaji har videoda boshqa rangda bo'lishi mumkin.
+4. **Rang ssenariysi** (colour script). Har akt o'z haroratida: muammo sovuq va xira → burilish kontrastli → yechim iliq va to'yingan. Palitraning eng yorqin rangi birinchi marta **natija lahzasida** to'liq chiqadi.
+5. **60/30/10.** Fon 60%, ikkinchi rang 30%, aksent 10%. Aksent faqat kalit so'z, harakat va natijada.
+6. **Tekshirish.** Titr matni / fon ≥ 7:1, aksent / fon ≥ 3:1. Kadrni kulrangga o'tkazganda ham nima muhimligi o'qiladi. Telefonda, ovozsiz ko'rib chiqiladi.
+7. **Jurnal.** Palitra loyihaning palitra jurnaliga yoziladi: sana, mavzu, palitra nomi, 4 hex. **Ketma-ket ikki Reels bir xil palitra oilasida bo'lmaydi.** Brend palitrasi ham shu qoidaga bo'ysunadi.
+
+3D'da palitra faqat materialda emas: `HemisphereLight`, fon gradienti, `Fog` va bloom rangi ham shu palitradan olinadi.
+
+### Boshlang'ich katalog
+
+Kontrast hisoblangan (matn/fon, aksent/fon). Bu boshlang'ich nuqta: mavzuga aniqroq palitra kerak bo'lsa yangisini yasang va jurnalga qo'shing.
+
+| Palitra | Qachon | Fon (60%) | Ikkinchi (30%) | Aksent (10%) | Matn | Kontrast |
+|---|---|---|---|---|---|---|
+| **Tungi kiber** (brend) | AI, kod, kelajak, sir | #070B1A | #1B2A6B | #22D3EE | #F2F5FF | 18.0 / 10.8 |
+| **Iliq uy** | Oila, oshxona, kundalik hayot | #24160F | #7A4326 | #FFB347 | #FFF3E6 | 16.1 / 9.9 |
+| **Pul va biznes** | Daromad, savdo, tejash | #0B1F17 | #1F5C45 | #F5C542 | #F1FFF7 | 16.7 / 10.6 |
+| **Salomatlik** | Tibbiyot, sport, uyqu | #EAF6F4 | #9ED3CA | #D9363E | #0F2A2E | 13.7 / 4.2 |
+| **Qog'oz va ta'lim** | O'qish, maktab, ofis, hujjat | #F4EFE6 | #D9CBB3 | #2952CC | #1E1B16 | 15.0 / 5.8 |
+| **Xavf** | Firibgarlik, xavfsizlik, jarima | #140808 | #4A1414 | #FF4D3D | #FFECE9 | 17.3 / 6.0 |
+| **Retro o'yin** | O'yinlar, 8-bit, nostalgiya | #1A1033 | #5B2A86 | #3CFFDC | #FFF6CC | 16.6 / 14.2 |
+| **Tabiat** | Ferma, qishloq, ekologiya | #10200F | #3F6B28 | #E8B04A | #F7F3E8 | 15.3 / 8.7 |
+| **Kosmos va fan** | Koinot, fizika, kashfiyot | #05060F | #2E2470 | #FF8A3D | #EDEBFF | 17.2 / 8.6 |
+| **Yorqin pop** | Trend, ijtimoiy tarmoq, qiziqarli fakt | #FFE14D | #FF8FB1 | #E0115F | #141414 | 14.1 / 3.7 |
+| **Terminal** | Dasturlash, server, buyruqlar | #0D1117 | #263040 | #3FB950 | #E6EDF3 | 16.0 / 7.4 |
+| **Sovuq minimal** | Gadjet, mahsulot, sharh | #F5F5F7 | #D2D2D7 | #0071E3 | #1D1D1F | 15.5 / 4.3 |
+
+Namunalardan o'lchangan palitralar ham ishlatilishi mumkin (faqat rang, muallifning brendi emas):
+- v4 tungi xona: #02040F, #2F4BAB, #88E2F4, iliq #F09673;
+- v5 krem va terrakota: #EEEDE4, #C05D38;
+- v6 tungi trassa: #040812, #2D2D32, to'q sariq #ED8526, oltin #E9C736.

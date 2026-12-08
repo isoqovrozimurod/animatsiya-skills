@@ -1,6 +1,6 @@
 ---
 name: foydali-reels
-description: "The foydali.dev Instagram Reels formula: 3-second hook, 7 formats (features, rule, chain, AI dialogue, UI steps, 3D signal simulation, slash-command demo), karaoke and dialogue captions, HUD, motivated transitions, CTA, voice. Read when making a 9:16 Uzbek-language video about AI and technology."
+description: "The foydali.dev Instagram Reels formula: 3-second hook, 7 formats (features, rule, chain, AI dialogue, UI steps, 3D signal simulation, slash-command demo), karaoke and dialogue captions, HUD, motivated transitions, a palette per topic, CTA, voice. Read when making a 9:16 Uzbek-language video about AI and technology."
 license: MIT
 metadata:
   author: isoqovrozimurod
@@ -32,7 +32,8 @@ The original Uzbek text of this skill is in `SKILL.uz.md`. Reply in the user's l
 - **Profile**: @foydali.dev. Topics: AI, technology, digital. The bio's idea: "Turn knowledge into opportunity!" (Uzbek: "Bilimni imkoniyatga aylantir!")
 - **Audience**: Uzbek-speaking young people who use phones and AI. They value practical things: "I can do this on my phone right now".
 - **Language**: Uzbek in the Latin script. In on-screen text use U+02BB `ʻ` for `oʻ`, `gʻ` and U+02BC `ʼ` for the glottal stop. Check that the font renders these characters. Address the viewer politely ("siz").
-- **Brand**: dark background (around #070B1A), electric blue (#2F6BFF), violet (#7C3AED), cyan accent (#22D3EE). Logo: an "F" in a neon ring. One brand line per video is enough (the handle or an end card). No logo intro.
+- **Brand**: logo — an "F" in a neon ring. One brand line per video is enough (the handle or an end card). No logo intro.
+- **Colour comes from the topic, not the brand**: each Reel's palette is picked from its topic, characters and story (§12). The brand colours (dark #070B1A, electric blue #2F6BFF, violet #7C3AED, cyan #22D3EE) are not required: they are one option in the catalogue ("Night cyber"). If every video uses one palette, the feed gets boring.
 - **Banned**: copying the reference creators' names, handles, T-shirt text or avatars; made-up statistics, fake follower counts, fake comments. Numbers come only from a real source.
 
 ## 2. Seven formats: pick one by topic
@@ -94,7 +95,7 @@ There are two characters: the **learner** (a person) and the **AI** (a glowing o
 | Challenge | 54–61 s | "Write in the comments: what X do you need?" |
 | CTA and loop | 61–75 s | Follow or Telegram; the last frame returns to the first scene |
 
-- **The light shows who is speaking.** When the learner speaks the light is cool blue (the #2F6BFF family). When the AI speaks or acts, light in the AI's colour falls on the face. At the twist it turns violet (#7C3AED). The AI's colour is violet, or one warm accent the user has approved (orange #F09673 in v4). The warm accent is not part of the brand yet, so ask first.
+- **The light shows who is speaking.** The learner and the AI each have their own colour (§12, step 3): two hues far apart, usually one cool and one warm. Light in the speaker's colour falls on the face; the twist gets a third colour. In v4: the person cool blue, the AI orange #F09673, the twist violet. The colours come from this video's palette.
 - Captions use the "Dialogue" style (§6).
 - The character and the AI orb in 3D: `3d-explainer-reels` §13.
 - No fake comments or like counts (do not repeat v4's made-up comments).
@@ -103,7 +104,7 @@ There are two characters: the **learner** (a person) and the **AI** (a glowing o
 
 | Part | Time (in 41 s) | What happens |
 |---|---|---|
-| Hook | 0–5 s | A "Y with X" title (one word in the brand colour) + a mini demo of the process (e.g. a silent part is cut on a timeline) + a big "7 steps" |
+| Hook | 0–5 s | A "Y with X" title (one word in the accent colour) + a mini demo of the process (e.g. a silent part is cut on a timeline) + a big "7 steps" |
 | Steps | 5–32 s | Each step 2.5–6.5 s (3.9 s on average): a "STEP N" label, a 2-word verb title ("**Open** Claude"), one UI mock-up |
 | Bonus | 32–35 s | "Don't like it? Ask again": shows that fixing it is easy too |
 | Save | 35–36 s | "Save this", the bookmark icon fills |
@@ -113,7 +114,7 @@ There are two characters: the **learner** (a person) and the **AI** (a glowing o
 - The whole video uses **one motion language**: blur-focus (§8).
 - An N-segment progress bar at the top; one segment fills per step.
 - It can have no music: a teacher's tone, the attention stays on the words. Step changes then go into the pauses in the voice (§9).
-- Colour: v5's cream and terracotta palette is **not copied** (it looks like another brand). Build it on the foydali.dev dark background in the brand colours.
+- Colour by topic (§12). v5's cream and terracotta palette may be used when the topic fits; only another app's logo and interface are not copied.
 
 ### F. "Signal / rule simulation" (v6)
 
@@ -128,7 +129,7 @@ One 3D world (simple low-poly), a camera that glides without cuts, and **one sig
 | Question CTA | 4–6 s | A white question card ("…which one do you see most?") + "Write it in the comments" + a follow pill |
 
 - Adapting it to AI topics: a "token road" highway, a crossroads of agents, a stream of API requests, the model's "headlight" = the attention cone.
-- **Colour = meaning** (measured v6 values): orange #ED8526 = event/signal, red #B51E17 (banner #D5231A) = danger, green #2E6C49 / icon #31B65A = allowed, gold eyebrow #E9C736. We use the brand blue or an approved warm accent instead of orange; the red/green meaning stays.
+- **Colour = meaning** (measured v6 values): orange #ED8526 = event/signal, red #B51E17 (banner #D5231A) = danger, green #2E6C49 / icon #31B65A = allowed, gold eyebrow #E9C736. The event colour comes from this video's accent (§12); red = danger and green = allowed keep their meaning.
 - The background is monochrome (night: sky #040812, asphalt #2D2D32); saturated colour lives only in the lights and the HUD.
 - Camera: a chase cam or a 60° top-down; no cuts inside a chapter.
 - 3D technique (headlight cone, anamorphic flash, world-anchored pill): `3d-explainer-reels` §14.
@@ -144,7 +145,7 @@ Inside a UI mock-up (chat or terminal) a command is typed, the result is born in
 | Escalation | middle | The strongest result (occlusion cut, text behind an object) at 45–70% of the video |
 | CTA | 3–5 s | A mosaic of all results (a grid slides up from below) + "Comment **KEYWORD**" |
 
-- The UI mock-up is **our own**: the foydali.dev dark interface. Another app's logo, greeting text or cream palette is not copied.
+- The UI mock-up is **our own**, coloured from this video's palette (§12). Another app's logo and greeting text are not copied.
 - The results must be real (a real screen recording or a real render). No fake "effects".
 - Tie the loop to the music: in v7 ≈144 BPM, one loop ≈ 8 beats.
 
@@ -196,7 +197,7 @@ Each video uses one style:
 | When | Technology, apps, dark background; format E | 3D scene, bright and colourful background | Two speakers (format D) |
 | Font | Bold grotesque, 60–72 px | Extra bold (800–900), 64–76 px | Extra bold capitals (Montserrat ExtraBold/Black style), 60–70 px |
 | Background | None | None. 6–8 px black outline + soft shadow | None. Soft shadow. Above it a small dark pill: "● YOU" or "● AI" (18–20 px, wide tracking) |
-| Karaoke | Upcoming word grey (40%), spoken word white. In format E each word enters with a 0.15 s blur-in | All white, the word being spoken orange or the brand colour | The other words white, the active word **in the speaker's colour**: the person cyan (the #22D3EE family, #88E2F4 in v4), the AI its own colour (#F09673 in v4) |
+| Karaoke | Upcoming word grey (40%), spoken word white. In format E each word enters with a 0.15 s blur-in | All white, the word being spoken in the video's accent colour | The other words white, the active word **in the speaker's colour**: the person cyan (the #22D3EE family, #88E2F4 in v4), the AI its own colour (#F09673 in v4) |
 | Keyword | In the chapter colour (cyan, yellow) | — | In the speaker's colour |
 
 In v4 the dialogue caption stays in one place for the whole video: at ~67% of the frame height (y ≈ 1290 at 1080×1920, inside the caption zone). The speaker pill sits ~40 px above it. The camera places the face above the caption.
@@ -230,9 +231,9 @@ Components added from v4 and v5:
 
 | Component | Look | Animation |
 |---|---|---|
-| **Step bar** (v4) | A row of 3 chips at the top: "1 TOKEN", "2 CODE", "3 LAUNCH", each with a small note | States: waiting (dim), active (brand colour + glow), done (green ✓). It changes **on a music beat**. The bar enters with a 0.2 s blur-in |
+| **Step bar** (v4) | A row of 3 chips at the top: "1 TOKEN", "2 CODE", "3 LAUNCH", each with a small note | States: waiting (dim), active (accent + glow), done (green ✓). It changes **on a music beat**. The bar enters with a 0.2 s blur-in |
 | **Progress segments** (v5) | N thin segments at the very top | One fills as each step starts |
-| **Step title** (v5) | "STEP 1" in small coloured capitals + a 2-word verb title, one word in the brand colour | Enters with blur-focus |
+| **Step title** (v5) | "STEP 1" in small coloured capitals + a 2-word verb title, one word in the accent | Enters with blur-focus |
 | **Terminal window** (v5) | Dark window, 3 dots, the folder name in the title bar, monospace text | Typed character by character at **30 characters/s** (1 per frame), with a cursor. Reply lines blur in |
 | **Rules card** (v5) | Coloured header + ✓ rows | Rows appear one after another with the voice (~0.3 s apart) |
 | **Reference cards** (v5) | 3 tilted video cards fanned out | Each slides in from the right and rotates into place in 0.2–0.27 s, **0.27 s** apart |
@@ -301,7 +302,7 @@ Use 3–5 kinds of transition in one video. The same transition never comes twic
 - frames 4–8: the dots fill in (~100%);
 - frame 10: the result starts to show between the dots;
 - frames 12–14: the dots fade, a clean result. **≈14 frames (0.47 s)** in all.
-- In v7 the dot colour is #F18E6F–#F68657 (on cream). For us the dots are the brand accent on a dark background.
+- In v7 the dot colour is #F18E6F–#F68657 (on cream). For us the dots are this video's accent colour.
 - In a canvas: pick each dot's visibility deterministically with `hash(i,j) < progress` (seeded), not `Math.random()`.
 
 **Occlusion cut** (v7 clap-cut): the covering object closes the frame in 2–3 frames, stays fully closed for 1–2 frames, and opens on the new scene in 3–4 frames. If the closing and opening move the same way, the eye does not notice the cut.
@@ -333,7 +334,7 @@ Use 3–5 kinds of transition in one video. The same transition never comes twic
 
 1. **Topic and format** (A–G). The promise in one sentence: "What will the viewer know or be able to do at the end?"
 2. **Script** in Uzbek, part by part: for each part the voice text, what is on screen, the keyword, the transition. Check the hook and the ending separately.
-3. **Brief**: the 6-tag template from `animatsiya-qoidalari`, with the banned list.
+3. **Palette and brief**: pick the palette by §12 (name, 4 hex values, colour script) and log it. Then the 6-tag brief from `animatsiya-qoidalari`, with the banned list; the palette goes into the brief.
 4. **Evidence material**: real screen recordings (ask the user or record them together), real numbers and sources.
 5. **Voice**: generated in NeuronAI with permission → word timings.
 6. **Build**: HyperFrames, 1080×1920, 30 fps. Each chapter is its own composition. Components take variables.
@@ -353,8 +354,55 @@ Use 3–5 kinds of transition in one video. The same transition never comes twic
 - [ ] −14 LUFS, TP ≤ −1 dBTP; continuous background music; SFX on actions
 - [ ] Understandable with the sound off
 - [ ] No brand or name of the reference creators anywhere
+- [ ] The palette comes from the topic, characters and story (§12); it differs from the previous Reel's; it is logged
+- [ ] Contrast: caption / background ≥ 7:1, accent / background ≥ 3:1; the accent is about 10%, only in key places
 - [ ] Format D: caption and light colours match the speaker; the payoff is clearly visible; ≤ 4 flashes, only at act boundaries
 - [ ] Format E: one motion language (blur-focus); step changes land on a pause or a beat; the number of progress segments equals the number of steps
 - [ ] Comment cards and like counts are real (or have no numbers and are marked as examples)
 - [ ] Format F: every chapter runs event → (2 frames) → name → consequence; colours match their meaning (red = danger, green = allowed); labels move with their objects
 - [ ] Format G: the UI mock-up is our own (no other app's logo); the results are real; the dot-matrix dissolve is deterministic (seeded)
+
+## 12. Colour: every Reel has its own palette
+
+The palette comes from **the topic, the characters and the story**. The brand colours are just one option. When each video lives in a different colour world, every Reel looks new in the feed.
+
+### The series is tied together by other things, not colour
+- the font family, caption placement and style, the frame layout (§5), the motion language, the voice and pace;
+- the handle and the closing profile CTA card (it copies the real IG look and does not change);
+- **meaning colours**: red = danger or cost, green = allowed or gain. Even when the palette itself is red or green this meaning stays: shift the meaning colour's hue or lightness if needed;
+- a continuation video: the object carried over from the earlier video (a keyboard, for example) keeps its colours, while the world around it may take the new palette.
+
+### How to pick (after the script, before the brief)
+1. **The topic's world.** Where does it happen: a kitchen, a highway, a server room, a bank, space, a school? Take 3–4 colours from that place's real light and materials (sodium-lamp orange, monitor blue, paper cream, gold, rust).
+2. **Mood.** Threat → dark, cold or red; gain → warm and bright; teaching → light and calm; mystery → dark and low-saturation.
+3. **Characters.** One hue per character, at least 60° apart. A character's colour = its light, its caption pill and its karaoke word (the format D system). The AI character may have a different colour in every video.
+4. **Colour script.** Each act has its own temperature: the problem cold and muted → the twist high-contrast → the solution warm and saturated. The palette's brightest colour first appears in full **at the payoff moment**.
+5. **60/30/10.** Background 60%, second colour 30%, accent 10%. The accent only on the key word, the action and the result.
+6. **Check.** Caption text / background ≥ 7:1, accent / background ≥ 3:1. Turned to greyscale, the frame still reads in the right order. Watch it on a phone, muted.
+7. **Log.** Write the palette into the project's palette log: date, topic, palette name, 4 hex values. **Two Reels in a row never share a palette family.** The brand palette follows the same rule.
+
+In 3D the palette is not only in the materials: the `HemisphereLight`, the background gradient, the `Fog` and the bloom colour come from it too.
+
+### Starter catalogue
+
+Contrast computed (text/background, accent/background). It is a starting point: if a topic needs a more exact palette, make a new one and add it to the log.
+
+| Palette | When | Background (60%) | Second (30%) | Accent (10%) | Text | Contrast |
+|---|---|---|---|---|---|---|
+| **Night cyber** (brand) | AI, code, the future, mystery | #070B1A | #1B2A6B | #22D3EE | #F2F5FF | 18.0 / 10.8 |
+| **Warm home** | Family, kitchen, everyday life | #24160F | #7A4326 | #FFB347 | #FFF3E6 | 16.1 / 9.9 |
+| **Money and business** | Income, sales, saving | #0B1F17 | #1F5C45 | #F5C542 | #F1FFF7 | 16.7 / 10.6 |
+| **Health** | Medicine, sport, sleep | #EAF6F4 | #9ED3CA | #D9363E | #0F2A2E | 13.7 / 4.2 |
+| **Paper and learning** | Study, school, office, documents | #F4EFE6 | #D9CBB3 | #2952CC | #1E1B16 | 15.0 / 5.8 |
+| **Danger** | Scams, security, fines | #140808 | #4A1414 | #FF4D3D | #FFECE9 | 17.3 / 6.0 |
+| **Retro game** | Games, 8-bit, nostalgia | #1A1033 | #5B2A86 | #3CFFDC | #FFF6CC | 16.6 / 14.2 |
+| **Nature** | Farm, village, ecology | #10200F | #3F6B28 | #E8B04A | #F7F3E8 | 15.3 / 8.7 |
+| **Space and science** | The universe, physics, discovery | #05060F | #2E2470 | #FF8A3D | #EDEBFF | 17.2 / 8.6 |
+| **Bright pop** | Trends, social media, fun facts | #FFE14D | #FF8FB1 | #E0115F | #141414 | 14.1 / 3.7 |
+| **Terminal** | Programming, servers, commands | #0D1117 | #263040 | #3FB950 | #E6EDF3 | 16.0 / 7.4 |
+| **Cool minimal** | Gadgets, products, reviews | #F5F5F7 | #D2D2D7 | #0071E3 | #1D1D1F | 15.5 / 4.3 |
+
+Palettes measured from the references may be used too (colour only, never the creator's brand):
+- v4 night room: #02040F, #2F4BAB, #88E2F4, warm #F09673;
+- v5 cream and terracotta: #EEEDE4, #C05D38;
+- v6 night highway: #040812, #2D2D32, orange #ED8526, gold #E9C736.

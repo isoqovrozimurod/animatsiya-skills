@@ -65,7 +65,7 @@ Route A is the usual choice. The 3D scene is drawn on a canvas. Captions, HUD an
 
 Rules:
 - One style per video. A second one only appears as a transition (a scanner, for example).
-- Brand colours (#2F6BFF, #7C3AED, #22D3EE) are accents, not the whole scene.
+- The palette is picked from the topic (`foydali-reels` §12); the brand colours are not required. The scene is 60/30/10: background and materials in the palette's dark colours, the accent only in light, the key object and the HUD. The `HemisphereLight`, background gradient, `Fog` and bloom come from the same palette.
 
 ## 4. Project and scene base
 
@@ -143,7 +143,7 @@ Blocks come at 1920×1080. For portrait, change the camera aspect and the canvas
 - To cut a solid object (a house, a tank, a phone):
   - `renderer.localClippingEnabled = true`, and on the material `clippingPlanes = [new THREE.Plane(new THREE.Vector3(0,0,-1), 0)]` (removes the half facing the camera);
   - put a darker "cap" plane at the cut, otherwise you see an empty shell.
-- A soft contact shadow under the diorama. The background is a clean gradient or the brand's dark colour.
+- A soft contact shadow under the diorama. The background is a clean gradient or the palette's dark colour.
 - Add a small human figure, a tree or a door for a sense of scale.
 
 ## 6. Accumulating world
@@ -323,13 +323,13 @@ The reference frames and the analysis are kept on the author's machine and are n
 const speakers = [{ t0: 0, t1: 3.2, who: "human" }, { t0: 3.5, t1: 4.6, who: "ai" } /* … */];
 function lightRig(t) {
   const ai = speakerWeight(t, "ai", 0.3);        // 0..1, a 0.3 s lerp at each switch
-  coolKey.intensity = lerp(1.0, 0.4, ai);       // blue: laptop + window rim (the #2F6BFF family)
+  coolKey.intensity = lerp(1.0, 0.4, ai);       // the person's colour (cool): laptop + window rim
   orbLight.intensity = lerp(1.5, 5.0, ai);      // the AI colour
 }
 ```
 
 - The caption colour comes from the same `speakers` list, so captions and light never drift apart.
-- At the twist (format D, "we don't choose"), lerp the `HemisphereLight` and the background to violet #7C3AED; the orb moves to the centre of the frame and grows.
+- At the twist (format D, "we don't choose"), lerp the `HemisphereLight` and the background to the twist colour (violet #7C3AED in v4); the orb moves to the centre of the frame and grows.
 
 ### Character (procedural, three.js)
 
@@ -341,7 +341,7 @@ function lightRig(t) {
   - cheeks: flat pink `CircleGeometry`;
   - mouth: 3–4 shapes (closed, smile, open, "O"), switched with `visible`.
 - **Material**: matte (roughness 0.6–0.8) for a "vinyl toy" look. The glasses are glossy, which gives the highlights.
-- **Signature detail**: one emissive element (the hoodie drawstrings in v4). For foydali.dev, brand cyan #22D3EE.
+- **Signature detail**: one emissive element (the hoodie drawstrings in v4). In the character's own colour (`foydali-reels` §12).
 - **Motion**:
   - breathing: `scale.y = 1 + 0.01 * sin(2π t / 4)`;
   - small head tilts;
@@ -352,7 +352,7 @@ function lightRig(t) {
 
 ### Cyber-space
 
-- **Grid floor**: `GridHelper(40, 40)` or a shader grid that fades with distance. Line colours: #22D3EE at ~35% and #2F6BFF at ~15%. `Fog` in the background colour.
+- **Grid floor**: `GridHelper(40, 40)` or a shader grid that fades with distance. Line colours: the palette's accent at ~35% and its second colour at ~15% (in "Night cyber", #22D3EE and #1B2A6B). `Fog` in the background colour.
 - **Orbit arcs**: 2–4 `EllipseCurve`s drawn as `Line`, at different tilts, turning slowly.
 - **Stars**: ~2000 seeded `Points`, size 0.02–0.05.
 - **Floating code**:
@@ -422,7 +422,7 @@ No simulation needed: speed, braking and overtaking are kinematic functions. The
 ## 16. Checklist
 
 - [ ] 3D was chosen for a reason: inner structure or a process is visible
-- [ ] One style; brand colours only as accents
+- [ ] One style; the palette comes from the topic (60/30/10), the accent only in key places
 - [ ] Everything from `t`: snapshotting a frame twice gives the same result (`ffmpeg … -lavfi psnr` → `inf`)
 - [ ] One named camera move per shot; cuts only when the topic changes
 - [ ] At every "This is…" moment the label sticks to the object (checked in 3 camera positions)

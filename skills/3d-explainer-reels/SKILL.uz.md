@@ -59,7 +59,7 @@ Odatda A tanlanadi. 3D sahna canvas'da chiziladi. Titr, HUD va yorliqlar HTML qa
 
 Qoidalar:
 - Bitta videoda bitta uslub ishlatiladi. Ikkinchisi faqat o'tish uchun keladi (masalan skaner).
-- Brend ranglari (#2F6BFF, #7C3AED, #22D3EE) aksent bo'ladi, butun sahna emas.
+- Palitra mavzudan tanlanadi (`foydali-reels` §12), brend ranglari majburiy emas. Sahna 60/30/10: fon va materiallar palitraning to'q ranglarida, aksent faqat yorug'lik, kalit obyekt va HUD'da. `HemisphereLight`, fon gradienti, `Fog` va bloom ham shu palitradan.
 
 ## 4. Loyiha va sahna asosi
 
@@ -137,7 +137,7 @@ Bloklar 1920×1080 bo'lib keladi. Portret uchun kamera aspect'i va canvas o'lcha
 - Yaxlit obyektni kesish kerak bo'lsa (uy, bak, telefon):
   - `renderer.localClippingEnabled = true`, materialga `clippingPlanes = [new THREE.Plane(new THREE.Vector3(0,0,-1), 0)]` (kameraga qaragan yarmi olib tashlanadi);
   - kesim joyiga to'qroq rangli "qopqoq" tekislik qo'yiladi, aks holda ichi bo'sh qobiq ko'rinadi.
-- Dioramaning ostida yumshoq kontakt soya bo'ladi. Fon toza gradient yoki brendning to'q rangi.
+- Dioramaning ostida yumshoq kontakt soya bo'ladi. Fon toza gradient yoki palitraning to'q rangi.
 - Masshtab hissi uchun kichik odam figurasi, daraxt yoki eshik qo'shiladi.
 
 ## 6. Yig'iluvchi dunyo
@@ -317,13 +317,13 @@ Namuna kadrlari va tahlil muallif kompyuterida saqlanadi, bu repoga kiritilmagan
 const speakers = [{ t0: 0, t1: 3.2, who: "odam" }, { t0: 3.5, t1: 4.6, who: "ai" } /* … */];
 function lightRig(t) {
   const ai = speakerWeight(t, "ai", 0.3);        // 0..1, almashishda 0,3 s lerp
-  coolKey.intensity = lerp(1.0, 0.4, ai);       // ko'k: noutbuk + deraza konturi (#2F6BFF oilasi)
+  coolKey.intensity = lerp(1.0, 0.4, ai);       // odam rangi (sovuq): noutbuk + deraza konturi
   orbLight.intensity = lerp(1.5, 5.0, ai);      // AI rangi
 }
 ```
 
 - Titr rangi ham shu `speakers` ro'yxatidan olinadi. Titr va yorug'lik hech qachon ajralmaydi.
-- Burilish lahzasida (format D, "biz tanlamaymiz") `HemisphereLight` va fon binafsha #7C3AED ga lerp qilinadi, shar kadr markaziga o'tib kattalashadi.
+- Burilish lahzasida (format D, "biz tanlamaymiz") `HemisphereLight` va fon burilish rangiga lerp qilinadi (v4 da binafsha #7C3AED), shar kadr markaziga o'tib kattalashadi.
 
 ### Personaj (protsedural, three.js)
 
@@ -335,7 +335,7 @@ function lightRig(t) {
   - yonoqlar: tekis pushti `CircleGeometry`;
   - og'iz: 3–4 shakl (yopiq, tabassum, ochiq, "O"), `visible` almashtiriladi.
 - **Material**: "vinil o'yinchoq" ko'rinishi uchun mat (roughness 0.6–0.8). Ko'zoynak esa yaltiroq: blik shundan keladi.
-- **Imzo detal**: bitta emissive element (v4 da kapyushon bog'ichlari). Bizda brend moviy #22D3EE.
+- **Imzo detal**: bitta emissive element (v4 da kapyushon bog'ichlari). Rangi personajning o'z rangida (`foydali-reels` §12).
 - **Harakat**:
   - nafas: `scale.y = 1 + 0.01 * sin(2π t / 4)`;
   - bosh biroz egiladi;
@@ -346,7 +346,7 @@ function lightRig(t) {
 
 ### Kiber-makon
 
-- **To'r pol**: `GridHelper(40, 40)` yoki masofaga qarab so'nadigan shader to'r. Chiziq ranglari: #22D3EE ~35% va #2F6BFF ~15%. `Fog` fon rangida.
+- **To'r pol**: `GridHelper(40, 40)` yoki masofaga qarab so'nadigan shader to'r. Chiziq ranglari: palitraning aksenti ~35% va ikkinchi rangi ~15% (masalan "Tungi kiber"da #22D3EE va #1B2A6B). `Fog` fon rangida.
 - **Orbital yoylar**: 2–4 ta `EllipseCurve`, `Line` qilib chiziladi, har xil qiyalikda, sekin aylanadi.
 - **Yulduzlar**: ~2000 ta seed'li `Points`, o'lchami 0.02–0.05.
 - **Suzuvchi kod**:
@@ -416,7 +416,7 @@ Simulyatsiya kerak emas: tezlik, tormoz va quvib o'tish kinematik funksiyalar. S
 ## 16. Tekshirish ro'yxati
 
 - [ ] 3D mavzuga sabab bilan tanlangan: ichki tuzilish yoki jarayon ko'rinadi
-- [ ] Bitta uslub, brend ranglari faqat aksentda
+- [ ] Bitta uslub; palitra mavzudan (60/30/10), aksent faqat kalit joylarda
 - [ ] Hamma narsa `t` dan: bir kadrni ikki marta snapshot qilsa, bir xil chiqadi (`ffmpeg … -lavfi psnr` → `inf`)
 - [ ] Har shotda bitta nomli kamera harakati; kesish faqat mavzu almashganda
 - [ ] Har "Mana bu…" lahzasida yorliq obyektga yopishgan (3 xil kamera holatida tekshirilgan)
