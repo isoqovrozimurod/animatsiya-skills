@@ -1,6 +1,6 @@
 ---
 name: foydali-reels
-description: "The foydali.dev Instagram Reels formula: 3-second hook, 5 formats (features, rule, chain, AI dialogue, UI steps), karaoke and dialogue captions, HUD, motivated transitions, CTA, voice. Read when making a 9:16 Uzbek-language video about AI and technology."
+description: "The foydali.dev Instagram Reels formula: 3-second hook, 7 formats (features, rule, chain, AI dialogue, UI steps, 3D signal simulation, slash-command demo), karaoke and dialogue captions, HUD, motivated transitions, CTA, voice. Read when making a 9:16 Uzbek-language video about AI and technology."
 license: MIT
 metadata:
   author: isoqovrozimurod
@@ -9,12 +9,14 @@ metadata:
 
 # The foydali.dev Reels formula
 
-This skill holds the rules for making short videos (Reels) for the foydali.dev Instagram blog. It comes from a frame-by-frame analysis of five reference videos:
+This skill holds the rules for making short videos (Reels) for the foydali.dev Instagram blog. It comes from a frame-by-frame analysis of seven reference videos:
 - **v1**: 2.5D motion graphics, 11 chapters × 4 s (a rule, a risk);
 - **v2**: showing phone and app features, 2 chapters;
 - **v3**: a 3D cutaway diorama, a "problem → solution" chain;
 - **v4**: a 3D character in dialogue with an AI orb mentor; the light shows who is speaking; a payoff moment; a looping ending;
-- **v5**: a light UI tutorial in 7 steps; one blur-focus motion language; no music; a keyword CTA.
+- **v5**: a light UI tutorial in 7 steps; one blur-focus motion language; no music; a keyword CTA;
+- **v6**: a low-poly 3D night-highway simulation, one signal per chapter, meaning-coloured labels riding on the cars, a question-card CTA;
+- **v7**: a slash-command demo inside a chat UI, a dot-matrix dissolve, a card snapping to full screen, an occlusion cut.
 
 Read this skill first for every new Reel. Then:
 - `animatsiya-qoidalari` (motion rules);
@@ -33,7 +35,7 @@ The original Uzbek text of this skill is in `SKILL.uz.md`. Reply in the user's l
 - **Brand**: dark background (around #070B1A), electric blue (#2F6BFF), violet (#7C3AED), cyan accent (#22D3EE). Logo: an "F" in a neon ring. One brand line per video is enough (the handle or an end card). No logo intro.
 - **Banned**: copying the reference creators' names, handles, T-shirt text or avatars; made-up statistics, fake follower counts, fake comments. Numbers come only from a real source.
 
-## 2. Five formats: pick one by topic
+## 2. Seven formats: pick one by topic
 
 | Format | When | Length | Based on |
 |---|---|---|---|
@@ -42,6 +44,8 @@ The original Uzbek text of this skill is in `SKILL.uz.md`. Reply in the user's l
 | **C. "Problem → solution chain"** | A process, a system, "how it works", building something | 60–150 s | v3 (3D) |
 | **D. "AI mentor dialogue"** | "Doing X with AI": a bot, a site, automation; a topic that scares beginners | 60–75 s | v4 (3D or 2.5D) |
 | **E. "Guide in N steps"** | An exact workflow in an app, a terminal or an AI tool; a fast, cheap video | 35–45 s | v5 (UI mock-ups) |
+| **F. "Signal / rule simulation"** | The "language" or rules of a system: signals, states, allowed and forbidden; each rule is one visible event | 40–60 s | v6 (3D low-poly sim) |
+| **G. "Slash-command demo"** | One tool, many results: a catalogue of commands, effects or prompts | 25–35 s | v7 (UI mock-up + result) |
 
 ### A. "N hidden features" (v2)
 
@@ -110,6 +114,39 @@ There are two characters: the **learner** (a person) and the **AI** (a glowing o
 - An N-segment progress bar at the top; one segment fills per step.
 - It can have no music: a teacher's tone, the attention stays on the words. Step changes then go into the pauses in the voice (§9).
 - Colour: v5's cream and terracotta palette is **not copied** (it looks like another brand). Build it on the foydali.dev dark background in the brand colours.
+
+### F. "Signal / rule simulation" (v6)
+
+One 3D world (simple low-poly), a camera that glides without cuts, and **one signal or rule per chapter**. The viewer sees the event, then reads its name, then sees the consequence.
+
+| Part | Time (in 60 s) | What happens |
+|---|---|---|
+| Hook | 0–3 s | The event repeats 3 times (in v6 the headlights flash 3 times, 0.6 s apart) + a title card: an eyebrow ("HIGHWAY SECRETS") + a line with one coloured word |
+| Chapter | 6–10 s | Eyebrow + icon ("→ RIGHT SIGNAL") → the event in 3D → a pulse ring → **2 frames later** its name (pill) → the consequence (lane paint, count chip, banner) |
+| Escalation | inside a chapter | A counter: "1 car / 2 cars / 3 cars …" — the same event multiplies and its meaning changes |
+| Legend | 3–4 s | Chips for all signals: "x2 = thanks", "x1 = no worries" |
+| Question CTA | 4–6 s | A white question card ("…which one do you see most?") + "Write it in the comments" + a follow pill |
+
+- Adapting it to AI topics: a "token road" highway, a crossroads of agents, a stream of API requests, the model's "headlight" = the attention cone.
+- **Colour = meaning** (measured v6 values): orange #ED8526 = event/signal, red #B51E17 (banner #D5231A) = danger, green #2E6C49 / icon #31B65A = allowed, gold eyebrow #E9C736. We use the brand blue or an approved warm accent instead of orange; the red/green meaning stays.
+- The background is monochrome (night: sky #040812, asphalt #2D2D32); saturated colour lives only in the lights and the HUD.
+- Camera: a chase cam or a 60° top-down; no cuts inside a chapter.
+- 3D technique (headlight cone, anamorphic flash, world-anchored pill): `3d-explainer-reels` §14.
+
+### G. "Slash-command demo" (v7)
+
+Inside a UI mock-up (chat or terminal) a command is typed, the result is born in a card and "pops" to full screen. **Each loop ≈3.2 s**, 6–8 loops.
+
+| Part | Time | What happens |
+|---|---|---|
+| Hook | 0–2 s | An empty UI + the first command being typed (the keyboard is visible) |
+| Loop | ≈3.2 s | `/command name` → bubble → "Working: name…" line → **dot-matrix dissolve** in the card (0.47 s) → the finished result in the card → **snap to full screen in 1–2 frames** → the result plays for 1–1.5 s |
+| Escalation | middle | The strongest result (occlusion cut, text behind an object) at 45–70% of the video |
+| CTA | 3–5 s | A mosaic of all results (a grid slides up from below) + "Comment **KEYWORD**" |
+
+- The UI mock-up is **our own**: the foydali.dev dark interface. Another app's logo, greeting text or cream palette is not copied.
+- The results must be real (a real screen recording or a real render). No fake "effects".
+- Tie the loop to the music: in v7 ≈144 BPM, one loop ≈ 8 beats.
 
 ## 3. The first 3 seconds
 
@@ -204,6 +241,24 @@ Components added from v4 and v5:
 | **Keyword CTA** (v5) | "Comment" + a big coloured button (KEYWORD) + 2 chips (what will be sent) + a note line | The button blurs in over 0.2 s with a slight scale and a soft coloured shadow; the chips follow 0.4 s later. It links to the Telegram lead magnet |
 | **Bookmark** (v5) | "Save this" + icon | Empty outline → filled colour (0.2 s) |
 
+Components added from v6 and v7:
+
+| Component | Look | Animation |
+|---|---|---|
+| **Title card + eyebrow** (v6) | A dark glass card at the top: a small gold CAPS eyebrow + a white bold line, one word in the accent; a signal icon on the left (circle + arrow) | When the chapter changes only the text changes; the card stays put |
+| **World-anchored pill** (v6) | A pill above a 3D object: "HIGH BEAM", "ROAD CLEAR ✓"; colour by meaning | Projected with the object every frame; ~60% → 100% in 2 frames |
+| **Pulse ring** (v6) | An accent-coloured ring at the event | Appears on the same frame as the event, holds 3–8 frames; the label comes 2 frames later |
+| **Allowed lane** (v6) | A green semi-transparent lane + a dashed arrow (the path) | Lane in 2 frames, label 2 frames later, 6 frames in all; the arrow draws with `stroke-dashoffset` |
+| **Forbidden lane** (v6) | A red lane + an ✕ in a circle | **A hard 2-frame stamp**, no overshoot |
+| **Count chip** (v6) | A dark square, an accent arc, a big number + a unit (MPH, tokens, ms) | 4-frame fade-in, then the number changes by 1 unit every 2 frames |
+| **Warning banner** (v6) | A red rectangle, white CAPS on 2 lines ("SLOW DOWN") | 4-frame fade-in together with the count chip |
+| **Counter pill** (v6) | "1 car / 2 cars / 3 cars …" | The pill stays put when the number changes; only the number updates |
+| **Legend chips** (v6) | "x2 = thanks", "x1 = no worries" | 80 ms stagger |
+| **Question card** (v6) | A white card (#FBF9F6), black bold text, one keyword in red or the accent; "Write it in the comments" below | The card holds while the 3D scene keeps moving behind it |
+| **Command bubble** (v7) | A pill on the right: `/command name`, monospace | Rises after it is typed on the keyboard |
+| **"Working" line** (v7) | A small logo + "Working: name…" + a small CAPS tag on the right | Right after the bubble, then the dot-matrix dissolve |
+| **Result mosaic** (v7) | A 6×N grid of small video cards | Slides up from below (~0.25 s), under the CTA |
+
 Colours carry meaning: red = danger or cost, green = benefit or free, blue = water or information, orange = heat or warning, grey = time.
 
 ## 8. Transitions: the topic is the cause
@@ -223,6 +278,10 @@ Use 3–5 kinds of transition in one video. The same transition never comes twic
 | 3D world | Continuous camera move (no cuts), flying inside, rising up |
 | Act boundary, "the world changes" (format D) | **Coloured flash** (below), with a particle burst if needed |
 | Steps in the same style (format E) | **Blur-focus swap** (below), one for the whole video |
+| AI is working, a result is being born (format G) | **Dot-matrix dissolve** (below) |
+| From a card to full screen (format G) | **Snap grow**: 1–2 frames, the in-between frame at ~110% size |
+| The place or world changes, hiding a cut | **Occlusion cut**: an object (a hand, a card, a 3D object) fully covers the camera for 2–4 frames and the scene changes while it is covered |
+| Allowed / forbidden (format F) | Lane paint: allowed is soft (6 frames), forbidden is hard (2 frames) |
 
 **Coloured flash** (measured from v4). Not white: a colour that matches the scene light. In v4 it is peach #C5A595, `screen` blend, 70–90%, with the image visible through it. At most 3–4 times per video, only at act boundaries:
 - small (hides a cut): 0→1 in 2 frames, hold 3 frames, 1→0 in 2 frames (0.23 s in total);
@@ -236,6 +295,17 @@ Use 3–5 kinds of transition in one video. The same transition never comes twic
 - cards and list rows enter with the same motion, 0.27–0.3 s apart.
 - A GSAP `filter: blur()` tween is deterministic and safe to render.
 
+**Dot-matrix dissolve** (measured from v7, 30 fps). A grid of evenly spaced dots in the card (halftone):
+- frame 0: the card is empty (background colour);
+- frame 2: sparse dots (~15%);
+- frames 4–8: the dots fill in (~100%);
+- frame 10: the result starts to show between the dots;
+- frames 12–14: the dots fade, a clean result. **≈14 frames (0.47 s)** in all.
+- In v7 the dot colour is #F18E6F–#F68657 (on cream). For us the dots are the brand accent on a dark background.
+- In a canvas: pick each dot's visibility deterministically with `hash(i,j) < progress` (seeded), not `Math.random()`.
+
+**Occlusion cut** (v7 clap-cut): the covering object closes the frame in 2–3 frames, stays fully closed for 1–2 frames, and opens on the new scene in 3–4 frames. If the closing and opening move the same way, the eye does not notice the cut.
+
 **Placement**:
 - With music, step or chapter changes land on a music beat. In v4 the music is 120 BPM and the steps land at 25.02 / 27.02 / 31.02 s.
 - Without music (format E), the swap comes 0.2–0.4 s after a pause in the voice begins. Find the pauses with `silencedetect=n=-40dB:d=0.25`.
@@ -248,6 +318,8 @@ Use 3–5 kinds of transition in one video. The same transition never comes twic
 - **Background music** 18–22 dB below the voice, continuous for the whole video. Fade out over 1–2 s at the end.
   - Format D: the music follows the acts: a calm opening, a rhythmic "build" during the steps (120 BPM in v4), a 2–3 s **riser** before the payoff, silence and a notification "ding" at the payoff, then a celebration part, and a low, mysterious sound at the twist.
   - Format E: it can have no music (v5). The voice is clear and quick, with 0.3–0.6 s pauses.
+  - Format F: the voice leads, the music is very low (v6: bass −28 dB, mids −21 dB); the edit follows the speech, not a beat.
+  - Format G: music and voice are equal (v7: bass −22 dB), a fast pulse (≈144 BPM); each loop lands on a musical phrase, and the high end lifts at the result.
 - **SFX** (+3…6 dB over the voice, louder than the music):
   - whoosh on transitions;
   - pop on chips;
@@ -259,7 +331,7 @@ Use 3–5 kinds of transition in one video. The same transition never comes twic
 
 ## 10. Workflow
 
-1. **Topic and format** (A, B, C, D or E). The promise in one sentence: "What will the viewer know or be able to do at the end?"
+1. **Topic and format** (A–G). The promise in one sentence: "What will the viewer know or be able to do at the end?"
 2. **Script** in Uzbek, part by part: for each part the voice text, what is on screen, the keyword, the transition. Check the hook and the ending separately.
 3. **Brief**: the 6-tag template from `animatsiya-qoidalari`, with the banned list.
 4. **Evidence material**: real screen recordings (ask the user or record them together), real numbers and sources.
@@ -284,3 +356,5 @@ Use 3–5 kinds of transition in one video. The same transition never comes twic
 - [ ] Format D: caption and light colours match the speaker; the payoff is clearly visible; ≤ 4 flashes, only at act boundaries
 - [ ] Format E: one motion language (blur-focus); step changes land on a pause or a beat; the number of progress segments equals the number of steps
 - [ ] Comment cards and like counts are real (or have no numbers and are marked as examples)
+- [ ] Format F: every chapter runs event → (2 frames) → name → consequence; colours match their meaning (red = danger, green = allowed); labels move with their objects
+- [ ] Format G: the UI mock-up is our own (no other app's logo); the results are real; the dot-matrix dissolve is deterministic (seeded)

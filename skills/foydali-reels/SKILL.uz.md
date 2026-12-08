@@ -1,16 +1,18 @@
 > O'zbekcha asl matn. Agent o'qiydigan asosiy fayl: `SKILL.md` (inglizcha).
 > Original Uzbek text. The file agents read is `SKILL.md` (English).
 >
-> **Tavsif / Description:** foydali.dev Instagram Reels formulasi: 3 soniyalik ilmoq, 5 format (funksiya, qoida, zanjir, AI dialog, UI qadamlar), karaoke va dialog titr, HUD, sababli o'tishlar, CTA, ovoz. AI va texnologiya bo'yicha o'zbekcha 9:16 video qilishda o'qing.
+> **Tavsif / Description:** foydali.dev Instagram Reels formulasi: 3 soniyalik ilmoq, 7 format (funksiya, qoida, zanjir, AI dialog, UI qadamlar, 3D ishora simulyatsiyasi, slash-buyruq demo), karaoke va dialog titr, HUD, sababli o'tishlar, CTA, ovoz. AI va texnologiya bo'yicha o'zbekcha 9:16 video qilishda o'qing.
 
 # foydali.dev Reels formulasi
 
-Bu skill foydali.dev Instagram blogi uchun qisqa video (Reels) tayyorlash qoidalari. U beshta namuna videoning kadrma-kadr tahlilidan olingan:
+Bu skill foydali.dev Instagram blogi uchun qisqa video (Reels) tayyorlash qoidalari. U yettita namuna videoning kadrma-kadr tahlilidan olingan:
 - **v1**: 2.5D motion grafika, 11 bob × 4 s (qoida, xavf);
 - **v2**: telefon va ilova funksiyalarini ko'rsatish, 2 bob;
 - **v3**: 3D kesma diorama, "muammo → yechim" zanjiri;
 - **v4**: 3D personaj va AI-shar murabbiy dialogi, yorug'lik kim gapirayotganini bildiradi, natija lahzasi, halqa yakun;
-- **v5**: och rangli UI qo'llanma, 7 qadam, bitta blur-fokus harakat tili, musiqasiz, kalit so'zli CTA.
+- **v5**: och rangli UI qo'llanma, 7 qadam, bitta blur-fokus harakat tili, musiqasiz, kalit so'zli CTA;
+- **v6**: low-poly 3D tungi trassa simulyatsiyasi, har bob bitta ishora, dunyoga bog'langan rangli yorliqlar, savol kartasi CTA;
+- **v7**: chat UI ichida slash-buyruq demo, nuqtali eritish, kartadan to'liq ekranga snap, okklyuziya kesimi.
 
 Har yangi Reels'da avval shu skillni o'qing. Keyin:
 - `animatsiya-qoidalari` (harakat qoidalari);
@@ -27,7 +29,7 @@ To'liq tahlillar va kadrlar muallif kompyuterida saqlanadi, bu repoga kiritilmag
 - **Brend**: to'q fon (#070B1A atrofida), elektr ko'k (#2F6BFF), binafsha (#7C3AED), moviy aksent (#22D3EE). Logotip: neon halqadagi "F". Har videoda bitta brend chizig'i yetarli (handle yoki yakuniy karta). Logotip bilan intro qilinmaydi.
 - **Taqiqlangan**: namuna mualliflarining nomi, handle'i, futbolka yozuvi, avatarini ko'chirish; to'qima statistika, soxta followers soni, soxta sharhlar. Raqam faqat haqiqiy manbadan olinadi.
 
-## 2. Beshta format: mavzuga qarab bittasini tanlang
+## 2. Yettita format: mavzuga qarab bittasini tanlang
 
 | Format | Qachon | Davomiylik | Asosi |
 |---|---|---|---|
@@ -36,6 +38,8 @@ To'liq tahlillar va kadrlar muallif kompyuterida saqlanadi, bu repoga kiritilmag
 | **C. "Muammo → yechim zanjiri"** | Jarayon, tizim, "qanday ishlaydi", qurilish | 60–150 s | v3 (3D) |
 | **D. "AI murabbiy dialogi"** | "AI bilan X qilish": bot, sayt, avtomatlashtirish; boshlovchi uchun qo'rqinchli mavzu | 60–75 s | v4 (3D yoki 2.5D) |
 | **E. "N qadamda qo'llanma"** | Ilova, terminal yoki AI vositada aniq ish tartibi; tez va arzon video | 35–45 s | v5 (UI maketlar) |
+| **F. "Ishora / qoida simulyatsiyasi"** | Bir tizimning "tili" yoki qoidalari: signal, holat, ruxsat va taqiq; har qoida bitta ko'rinadigan hodisa | 40–60 s | v6 (3D low-poly sim) |
+| **G. "Slash-buyruq demo"** | Bitta vosita ko'p natija beradi: buyruqlar, effektlar, promptlar katalogi | 25–35 s | v7 (UI maket + natija) |
 
 ### A. "N ta yashirin funksiya" (v2)
 
@@ -104,6 +108,39 @@ Ikki qahramon bor: **o'quvchi** (odam) va **AI** (nurli shar yoki boshqa belgi).
 - Tepada N bo'lakli progress chizig'i, har qadamda bittasi to'ladi.
 - Musiqasiz bo'lishi mumkin: o'qituvchi ohangi, diqqat so'zda. Unda qadam almashishi ovozdagi pauzaga qo'yiladi (§9).
 - Rang: v5 ning krem va terrakota palitrasi **ko'chirilmaydi** (begona brendga o'xshaydi). foydali.dev to'q fonida, brend ranglarida yasaladi.
+
+### F. "Ishora / qoida simulyatsiyasi" (v6)
+
+Bitta 3D dunyo (sodda low-poly), kamera uzluksiz suzadi, **har bob = bitta ishora yoki qoida**. Tomoshabin hodisani ko'radi, keyin uning nomini o'qiydi, keyin oqibatini ko'radi.
+
+| Bo'lak | Vaqt (60 s da) | Nima bo'ladi |
+|---|---|---|
+| Ilmoq | 0–3 s | Hodisa 3 marta takrorlanadi (v6 da fara 0,6 s oraliqda 3 marta chaqnaydi) + sarlavha kartasi: eyebrow ("TRASSA SIRLARI") + bir so'zi rangli satr |
+| Bob | 6–10 s | Eyebrow + ikonka ("→ O'NGGA SIGNAL") → hodisa 3D'da → puls halqa → **2 kadrdan keyin** nomi (pill) → oqibat (yo'lak bo'yog'i, sanovchi chip, banner) |
+| Kuchaytirish | bob ichida | Hisoblagich: "1 ta / 2 ta / 3 ta …" — bir xil hodisa ko'payib, ma'nosi o'zgaradi |
+| Legend | 3–4 s | Barcha ishoralar chiplari: "x2 = rahmat", "x1 = arzimaydi" |
+| Savol CTA | 4–6 s | Oq savol kartasi ("…qaysi birini ko'p uchratasiz?") + "Kommentariyada yozing" + obuna pill |
+
+- AI mavzusiga moslash: "token yo'li" trassasi, agentlar chorrahasi, API so'rovlari oqimi, model "fara"si = diqqat (attention) konusi.
+- **Rang = ma'no** (o'lchangan v6 qiymatlari): to'q sariq #ED8526 = hodisa/ishora, qizil #B51E17 (banner #D5231A) = xavf, yashil #2E6C49 / ikonka #31B65A = ruxsat, eyebrow oltin #E9C736. Bizda to'q sariq o'rniga brend moviy yoki tasdiqlangan iliq aksent ishlatiladi; qizil/yashil ma'nosi saqlanadi.
+- Fon monoxrom (tun: osmon #040812, asfalt #2D2D32); to'yingan rang faqat chiroq va HUD'da.
+- Kamera: orqadan kuzatish yoki 60° yuqoridan; bob ichida kesim yo'q.
+- 3D texnikasi (fara konusi, anamorfik chaqnash, dunyoga bog'langan pill): `3d-explainer-reels` §14.
+
+### G. "Slash-buyruq demo" (v7)
+
+UI maketi (chat yoki terminal) ichida buyruq yoziladi, natija kartada tug'iladi va to'liq ekranga "otilib" chiqadi. **Har sikl ≈3,2 s**, 6–8 sikl.
+
+| Bo'lak | Vaqt | Nima bo'ladi |
+|---|---|---|
+| Ilmoq | 0–2 s | Bo'sh UI + birinchi buyruq yozilyapti (klaviatura ko'rinadi) |
+| Sikl | ≈3,2 s | `/buyruq nomi` → bubble → "Ishlanmoqda: nomi…" qatori → kartada **nuqtali eritish** (0,47 s) → tayyor natija kartada → **1–2 kadrda to'liq ekranga snap** → natija 1–1,5 s ijro etiladi |
+| Kuchaytirish | o'rtada | Eng ta'sirli natija (okklyuziya kesimi, obyekt ortidagi matn) videoning 45–70% ida |
+| CTA | 3–5 s | Natijalar mozaikasi (hammasi to'r bo'lib pastdan suriladi) + "Izohga **KALIT** deb yozing" |
+
+- UI maketi **o'zimizniki**: foydali.dev to'q interfeysi. Begona ilovaning logotipi, salomlashuv matni, krem palitrasi ko'chirilmaydi.
+- Natijalar haqiqiy bo'lishi kerak (haqiqiy ekran yozuvi yoki haqiqiy render). Soxta "effekt" ko'rsatilmaydi.
+- Siklni musiqaga bog'lang: v7 da ≈144 BPM, sikl ≈ 8 zarb.
 
 ## 3. Birinchi 3 soniya
 
@@ -198,6 +235,24 @@ v4 va v5 dan qo'shilgan komponentlar:
 | **Kalit so'z CTA** (v5) | "Izohga yozing" + katta rangli tugma (KALIT) + 2 ta chip (nima yuboriladi) + izoh qatori | Tugma 0,2 s blur-in va kichik masshtab, rangli yumshoq soya; chiplar 0,4 s keyin. Telegram lead-magnetiga ulanadi |
 | **Xatcho'p** (v5) | "Saqlab qo'ying" + ikonka | Bo'sh kontur → to'la rang (0,2 s) |
 
+v6 va v7 dan qo'shilgan komponentlar:
+
+| Komponent | Ko'rinishi | Animatsiya |
+|---|---|---|
+| **Sarlavha kartasi + eyebrow** (v6) | Tepada to'q shisha karta: kichik CAPS eyebrow (oltin) + oq qalin satr, bitta so'z aksentda; chapda ishora ikonkasi (doira + strelka) | Bob almashganda faqat matn almashadi, karta joyida qoladi |
+| **Dunyoga bog'langan pill** (v6) | 3D obyekt ustidagi pill: "UZOQ FARA", "YO'L OCHIQ ✓"; rangi ma'noga qarab | Obyekt bilan birga har kadrda proyeksiya qilinadi; ~60% → 100% 2 kadrda |
+| **Puls halqa** (v6) | Hodisa joyida aksent rangli halqa | Hodisa bilan bir kadrda chiqadi, 3–8 kadr turadi; yorliq undan 2 kadr kech |
+| **Ruxsat yo'lagi** (v6) | Yashil yarim shaffof yo'lak + punktir strelka (yo'l chizig'i) | Yo'lak 2 kadrda, yorliq 2 kadr keyin, jami 6 kadr; strelka `stroke-dashoffset` bilan chiziladi |
+| **Taqiq yo'lagi** (v6) | Qizil yo'lak + doira ichida ✕ | **2 kadrda qattiq muhr**, overshoot yo'q |
+| **Sanovchi chip** (v6) | To'q kvadrat, aksent yoy, katta raqam + birlik (MPH, token, ms) | 4 kadrli fade-in, keyin raqam har 2 kadrda 1 birlik o'zgaradi |
+| **Ogohlantirish banneri** (v6) | Qizil to'g'ri burchak, oq CAPS 2 qator ("TEZLIKNI KAMAYTIRING") | 4 kadrli fade-in sanovchi chip bilan birga |
+| **Hisoblagich pill** (v6) | "1 ta / 2 ta / 3 ta …" | Raqam almashganda pill o'rnida qoladi, faqat raqam yangilanadi |
+| **Legend chiplari** (v6) | "x2 = rahmat", "x1 = arzimaydi" | Stagger 80 ms |
+| **Savol kartasi** (v6) | Oq karta (#FBF9F6), qora qalin matn, bitta kalit so'z qizil yoki aksentda; ostida "Kommentariyada yozing" | Karta turadi, orqada 3D sahna harakatda davom etadi |
+| **Buyruq bubble'i** (v7) | O'ng tomonda pill: `/buyruq nomi`, monospace | Klaviaturada yozilgach yuqoriga ko'tariladi |
+| **"Ishlanmoqda" qatori** (v7) | Kichik logotip + "Ishlanmoqda: nomi…" + o'ngda kichik CAPS yorliq | Bubble'dan keyin darhol, keyin nuqtali eritish |
+| **Natijalar mozaikasi** (v7) | 6×N kichik video kartalar to'ri | Pastdan yuqoriga suriladi (~0,25 s), CTA ostida |
+
 Ranglar ma'no beradi: qizil = xavf yoki xarajat, yashil = foyda yoki bepul, ko'k = suv yoki ma'lumot, to'q sariq = issiqlik yoki ogohlantirish, kulrang = vaqt.
 
 ## 8. O'tishlar: mavzu sabab bo'ladi
@@ -217,6 +272,10 @@ Bitta videoda 3–5 xil o'tish ishlatiladi. Bir xil o'tish ketma-ket ikki marta 
 | 3D dunyo | Uzluksiz kamera harakati (kesishsiz), ichiga kirish, yuqoriga ko'tarilish |
 | Akt chegarasi, "dunyo almashadi" (format D) | **Rangli chaqnash** (pastda), kerak bo'lsa zarracha portlashi bilan |
 | Bir xil uslubdagi qadamlar (format E) | **Blur-fokus almashish** (pastda), butun videoda bitta |
+| AI ishlayapti, natija tug'ilyapti (format G) | **Nuqtali eritish** (pastda) |
+| Kartadan to'liq ekranga (format G) | **Snap o'sish**: 1–2 kadr, oraliq kadr ~110% kattalikda |
+| Joy yoki dunyo almashadi, kesimni yashirish | **Okklyuziya kesimi**: obyekt (qo'l, karta, 3D obyekt) kamerani 2–4 kadr to'liq yopadi, yopiq kadrda sahna almashadi |
+| Ruxsat / taqiq (format F) | Yo'lak bo'yog'i: ruxsat yumshoq (6 kadr), taqiq qattiq (2 kadr) |
 
 **Rangli chaqnash** (v4 dan o'lchangan). Oq emas, sahna yorug'ligiga mos rang. v4 da shaftoli #C5A595, `screen` aralashma, 70–90%, rasm ostidan ko'rinib turadi. Videoda ko'pi bilan 3–4 marta, faqat aktlar chegarasida:
 - kichik (kesimni yashiradi): 0→1 2 kadr, ushlab turish 3 kadr, 1→0 2 kadr (jami 0,23 s);
@@ -230,6 +289,17 @@ Bitta videoda 3–5 xil o'tish ishlatiladi. Bir xil o'tish ketma-ket ikki marta 
 - kartalar va ro'yxat qatorlari shu harakatda 0,27–0,3 s oraliq bilan kiradi.
 - GSAP `filter: blur()` tween'i deterministik, render uchun xavfsiz.
 
+**Nuqtali eritish** (v7 dan o'lchangan, 30 fps). Kartada bir xil qadamli nuqtalar to'ri (halftone):
+- 0-kadr: karta bo'sh (fon rangida);
+- 2-kadr: siyrak nuqtalar (~15%);
+- 4–8-kadr: nuqtalar zichlashadi (~100%);
+- 10-kadr: natija nuqtalar orasidan ko'rina boshlaydi;
+- 12–14-kadr: nuqtalar so'nadi, toza natija. Jami **≈14 kadr (0,47 s)**.
+- v7 da nuqta rangi #F18E6F–#F68657 (krem ustida). Bizda nuqta = brend aksenti, to'q fon ustida.
+- Canvas'da: nuqta ko'rinishi `hash(i,j) < progress` bilan deterministik tanlanadi (seedli), `Math.random()` emas.
+
+**Okklyuziya kesimi** (v7 clap-cut): yopuvchi obyekt 2–3 kadrda kadrni to'liq yopadi, 1–2 kadr to'liq yopiq turadi, yangi sahnada 3–4 kadrda ochiladi. Yopilish va ochilish harakat yo'nalishi bir xil bo'lsa, ko'z kesimni sezmaydi.
+
 **Joylash**:
 - Musiqa bo'lsa, qadam yoki bob almashishi musiqa zarbiga tushadi. v4 da 120 BPM, qadamlar 25,02 / 27,02 / 31,02 s da.
 - Musiqasiz (format E) almashish ovozdagi pauza boshlanganidan 0,2–0,4 s keyin bo'ladi. Pauzalar `silencedetect=n=-40dB:d=0.25` bilan topiladi.
@@ -242,6 +312,8 @@ Bitta videoda 3–5 xil o'tish ishlatiladi. Bir xil o'tish ketma-ket ikki marta 
 - **Musiqa foni** ovozdan 18–22 dB past, butun video bo'yi uzluksiz. Oxirida 1–2 s da fade.
   - Format D: musiqa aktlarga bo'linadi: tinch kirish, qadamlarda ritmli "build" (v4 da 120 BPM), natijadan oldin 2–3 s **riser**, natijada jimlik va bildirishnoma "ding"i, keyin bayram qismi, burilishda past va sirli tovush.
   - Format E: musiqasiz bo'lishi mumkin (v5). Ovoz aniq va tez, pauzalar 0,3–0,6 s.
+  - Format F: ovoz yetakchi, musiqa juda past (v6: bas −28 dB, o'rta −21 dB); montaj bitga emas, gapga bog'lanadi.
+  - Format G: musiqa va ovoz teng (v7: bas −22 dB), tez ritm (≈144 BPM); har sikl musiqa iborasiga tushadi, natija lahzasida yuqori chastota ko'tariladi.
 - **SFX** (ovoz ustida +3…6 dB, fondan baland):
   - o'tishda whoosh;
   - chipga pop;
@@ -253,7 +325,7 @@ Bitta videoda 3–5 xil o'tish ishlatiladi. Bir xil o'tish ketma-ket ikki marta 
 
 ## 10. Ish tartibi
 
-1. **Mavzu va format** (A, B, C, D yoki E). Bitta jumlada va'da: "Tomoshabin oxirida nimani biladi yoki qila oladi?"
+1. **Mavzu va format** (A–G). Bitta jumlada va'da: "Tomoshabin oxirida nimani biladi yoki qila oladi?"
 2. **Ssenariy** o'zbekcha, bo'lakma-bo'lak: har bo'lakda ovoz matni, ekranda nima, kalit so'z, o'tish. Ilmoq va yakunni alohida tekshiring.
 3. **Brief**: `animatsiya-qoidalari` dagi 6 tegli qolip, taqiqlar ro'yxati bilan.
 4. **Dalil materiali**: haqiqiy ekran yozuvlari (foydalanuvchidan so'raladi yoki birga yoziladi), haqiqiy raqam va manbalar.
@@ -278,3 +350,5 @@ Bitta videoda 3–5 xil o'tish ishlatiladi. Bir xil o'tish ketma-ket ikki marta 
 - [ ] Format D: titr va yorug'lik rangi gapiruvchiga mos; natija lahzasi aniq ko'rinadi; chaqnash ≤ 4 marta va faqat akt chegarasida
 - [ ] Format E: bitta harakat tili (blur-fokus); qadam almashishi pauza yoki zarbga tushadi; progress segmentlari qadamlar soniga teng
 - [ ] Izoh kartalari va layk raqamlari haqiqiy (yoki raqamsiz "namuna" deb belgilangan)
+- [ ] Format F: har bobda hodisa → (2 kadr) → nom → oqibat tartibi; rang ma'noga mos (qizil = xavf, yashil = ruxsat); yorliqlar obyekt bilan birga yuradi
+- [ ] Format G: UI maketi o'zimizniki (begona ilova logotipi yo'q); natijalar haqiqiy; nuqtali eritish deterministik (seedli)

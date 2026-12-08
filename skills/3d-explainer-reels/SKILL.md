@@ -1,6 +1,6 @@
 ---
 name: 3d-explainer-reels
-description: "9:16 3D explainer Reels: cutaway diorama, exploded view, scanner, accumulating world, AI orb mentor and character, speaker lighting, cyber-space, camera, labels and HUD anchored to 3D. three.js+HyperFrames route, Blender route."
+description: "9:16 3D explainer Reels: cutaway diorama, exploded view, scanner, accumulating world, AI orb mentor and character, speaker lighting, cyber-space, low-poly highway simulation (headlight cone, anamorphic flash, lane paint), camera, labels and HUD anchored to 3D. three.js+HyperFrames route, Blender route."
 license: MIT
 metadata:
   author: isoqovrozimurod
@@ -11,9 +11,10 @@ metadata:
 
 This skill is for 9:16 explainer videos with a 3D scene:
 - like the v3 reference: one 3D world, a problem → solution chain inside it, labels and counters (format C);
-- like the v4 reference: a character in dialogue with an AI orb mentor, with the light showing who is speaking (format D, §13).
+- like the v4 reference: a character in dialogue with an AI orb mentor, with the light showing who is speaking (format D, §13);
+- like the v6 reference: a low-poly night-highway simulation, one signal per chapter, labels riding on the cars (format F, §14).
 
-Read `foydali-reels` first (format C or D, captions, HUD, voice, CTA). This skill covers only the 3D part.
+Read `foydali-reels` first (format C, D or F, captions, HUD, voice, CTA). This skill covers only the 3D part.
 
 The original Uzbek text of this skill is in `SKILL.uz.md`. Reply in the user's language.
 
@@ -60,6 +61,7 @@ Route A is the usual choice. The 3D scene is drawn on a canvas. Captions, HUD an
 | **Low-poly** | Flat faces, little detail | Landscapes, maps, cheap fast scenes |
 | **Paper pop-up** | Layered paper, opens out of a book | Story, history, education |
 | **Night room → cyber-space** (v4) | A rainy window, laptop light; then a grid floor, orbit arcs, stars, floating code | Coding with AI, bots, automation (format D, §13) |
+| **Night highway simulation** (v6) | A low-poly road, cars, volumetric headlight cones, a monochrome night, HUD colour = meaning | Signals, protocols, rules, "the language of a system": a token stream, agents, API requests (format F, §14) |
 
 Rules:
 - One style per video. A second one only appears as a transition (a scanner, for example).
@@ -376,14 +378,48 @@ v4 has no physics simulation: it is all keyframes and light. Use `three-physics-
 
 Method: a 1/60 step, baked in Node into `assets/physics-bake.js`, read at `seek(t)`.
 
-## 14. Performance
+## 14. Low-poly highway simulation (v6, format F)
+
+Goal: one continuous 3D world in which **event → name → consequence** is visible. Readability, not realism.
+
+### The world
+- **Road**: a long `PlaneGeometry` (for example 12×400), asphalt #2D2D32 (roughness 0.9). The lines are separate thin meshes: a yellow dashed centre line as an `InstancedMesh` (3 m every 6 m), a white edge line. Roadside dirt #2E2B2D.
+- **Surroundings**: mountain silhouettes (low-poly `ConeGeometry` or an extruded silhouette, very dark), power poles and road posts as `InstancedMesh`, sky #040812 with a few seeded stars.
+- **Cars**: built from primitives (body `BoxGeometry` + bevel, cabin, wheels `CylinderGeometry`), 300–2000 triangles. The hero car is one saturated colour (blue #375291 in v6); the rest are white/grey, or one red truck.
+- **Motion**: the road does not move — the cars do, with `z(t) = z0 + v·t`; an overtake is a `smoothstep` lane change in `x(t)` (1–1.5 s). Everything from `t`.
+
+### Headlight cone (the key 3D effect)
+- A `SpotLight` (angle 0.35–0.45, penumbra 0.6, decay 2) lights the road, plus a visible **volume cone**: an open-ended `ConeGeometry`, additive `MeshBasicMaterial`, opacity 0.08–0.15, with a gradient along its length (shader or alpha texture: 1 at the lamp, 0 at the tip).
+- Tail lights: small emissive red meshes that the bloom picks up.
+- **High beam**: cone length ×1.6, angle ×1.2, intensity ×2, over 6–8 frames.
+
+### Headlight flash (measured in v6)
+- Pulse: rise **2 frames**, half-height width **8 frames**, decay ~6 frames; 3 pulses in a row **0.6 s** apart. Frame luma rises by Y ≈ +19 (55 → 75).
+- Look: bloom at the lamp (UnrealBloomPass threshold 0.8, strength 1.2–1.8 during the pulse) + an **anamorphic horizontal streak**: a very thin, wide `PlaneGeometry` stuck to the lamp (width ≈ frame width, height 2–4 px), additive white-blue, opacity following the pulse, facing the camera (billboard).
+- An accent-coloured **pulse ring** on the same frame as the flash (in the HTML layer, projected onto the car); the label 2 frames later.
+
+### World-anchored labels and lane paint
+- Pill position every frame: `obj.getWorldPosition(v).add(offsetY).project(camera)` → pixels → HTML `transform`. The label rules of §9 apply; the pill sits 40–80 px above the car.
+- **Lane paint** in 3D: a thin `PlaneGeometry` 2 cm above the lane, green/red `MeshBasicMaterial`, opacity 0.35–0.5, `depthWrite: false`, alpha fading towards the far end.
+  - Allowed: opacity 0 → 0.45 in 2 frames; the label 2 frames later; an orange dashed arrow drawn with a dashed `Line2` or a projected HTML SVG.
+  - Forbidden: full in 2 frames; an ✕ in a circle above the lane (HTML, projected), no overshoot.
+- **Camera**: a chase cam (6–8 m behind, 2–3 m high, FOV 40–50) or 60° top-down. The camera moves at the car's speed with a slight lag (not a `lerp` — an offset computed from `t`: `camZ = carZ(t - 0.15) - 7`).
+
+### Colours
+- A monochrome blue-grey background; saturated colour only in the lights and the HUD.
+- The HUD meaning colours are in `foydali-reels` §2-F and §7.
+
+### Physics
+No simulation needed: speed, braking and overtaking are kinematic functions. The speedometer is computed from `v(t)` (the number changes by 1 unit every 2 frames), so the HUD and the 3D always stay in sync.
+
+## 15. Performance
 
 - Scene < 200k triangles. Repeated things (trees, bricks, particles) as `InstancedMesh`.
 - Merge static geometry (`mergeGeometries`). Shadows only on the objects that need them.
 - Frame draw < 150 ms at 1080×1920. Measure the heaviest moment once (`hyperframes` review).
 - Prepare shaders and geometry inside `buildReady`, so nothing compiles on the first seek.
 
-## 15. Checklist
+## 16. Checklist
 
 - [ ] 3D was chosen for a reason: inner structure or a process is visible
 - [ ] One style; brand colours only as accents
@@ -397,5 +433,6 @@ Method: a 1/60 step, baked in Node into `assets/physics-bake.js`, read at `seek(
 - [ ] Frame < 150 ms, triangles < 200k
 - [ ] Format D: light and caption colours come from one `speakers` list; the AI orb really lights the scene (PointLight)
 - [ ] World swaps happen in the flash's brightest frames; the camera path never passes through geometry
+- [ ] Format F: the flash rises in 2 frames; ring → label is 2 frames; labels move with the cars (checked in 3 camera positions); the speedometer comes from `v(t)`
 - [ ] `renderer.compile` is used (not `compileAsync`); heavy 3D gets long timeouts
 - [ ] The `foydali-reels` checklist passed too (hook, captions, voice, CTA)

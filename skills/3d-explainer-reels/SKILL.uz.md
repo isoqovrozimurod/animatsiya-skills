@@ -1,15 +1,16 @@
 > O'zbekcha asl matn. Agent o'qiydigan asosiy fayl: `SKILL.md` (inglizcha).
 > Original Uzbek text. The file agents read is `SKILL.md` (English).
 >
-> **Tavsif / Description:** 9:16 3D tushuntirish Reels: kesma diorama, portlatilgan ko'rinish, skaner, yig'iluvchi dunyo, AI-shar murabbiy va personaj, yorug'lik dramaturgiyasi, kiber-makon, kamera, 3D'ga bog'langan yorliq va HUD. three.js+HyperFrames, Blender yo'li.
+> **Tavsif / Description:** 9:16 3D tushuntirish Reels: kesma diorama, portlatilgan ko'rinish, skaner, yig'iluvchi dunyo, AI-shar murabbiy va personaj, yorug'lik dramaturgiyasi, kiber-makon, low-poly trassa simulyatsiyasi (fara konusi, anamorfik chaqnash, yo'lak bo'yog'i), kamera, 3D'ga bog'langan yorliq va HUD. three.js+HyperFrames, Blender yo'li.
 
 # 3D tushuntirish Reels (foydali.dev)
 
 Bu skill 3D sahnali 9:16 tushuntirish videolari uchun:
 - v3 namunasi kabi: bitta 3D dunyo, unda muammo → yechim zanjiri, yorliqlar va hisoblagichlar (format C);
-- v4 namunasi kabi: personaj va AI-shar murabbiy dialogi, yorug'lik kim gapirayotganini bildiradi (format D, §13).
+- v4 namunasi kabi: personaj va AI-shar murabbiy dialogi, yorug'lik kim gapirayotganini bildiradi (format D, §13);
+- v6 namunasi kabi: low-poly tungi trassa simulyatsiyasi, har bob bitta ishora, yorliqlar mashinalar ustida yuradi (format F, §14).
 
-Avval `foydali-reels` o'qiladi (format C yoki D, titr, HUD, ovoz, CTA). Bu skill faqat 3D qismini beradi.
+Avval `foydali-reels` o'qiladi (format C, D yoki F, titr, HUD, ovoz, CTA). Bu skill faqat 3D qismini beradi.
 
 Kerak bo'lsa qo'shimcha skillar:
 - `hyperframes` (`references/types/3d.md`, `runtimes.md`, `path-tracing.md`);
@@ -54,6 +55,7 @@ Odatda A tanlanadi. 3D sahna canvas'da chiziladi. Titr, HUD va yorliqlar HTML qa
 | **Low-poly** | Tekis yuzlar, kam detal | Landshaft, xarita, arzon tez sahna |
 | **Qog'oz pop-up** | Qatlamli qog'oz, kitobdan ochiladi | Hikoya, tarix, ta'lim |
 | **Tungi xona → kiber-makon** (v4) | Yomg'irli deraza, noutbuk nuri; keyin to'r pol, orbital yoylar, yulduzlar, suzuvchi kod | AI bilan dasturlash, bot, avtomatlashtirish (format D, §13) |
+| **Tungi trassa simulyatsiyasi** (v6) | Low-poly yo'l, mashinalar, hajmli fara konuslari, monoxrom tun, HUD rangi = ma'no | Signal, protokol, qoida, "tizim tili": token oqimi, agentlar, API so'rovlari (format F, §14) |
 
 Qoidalar:
 - Bitta videoda bitta uslub ishlatiladi. Ikkinchisi faqat o'tish uchun keladi (masalan skaner).
@@ -370,14 +372,48 @@ v4 da fizika simulyatsiyasi yo'q: hammasi kalit kadr va yorug'lik. `three-physic
 
 Usul: 1/60 qadam, Node'da `assets/physics-bake.js` ga yoziladi, `seek(t)` da o'qiladi.
 
-## 14. Unumdorlik
+## 14. Low-poly trassa simulyatsiyasi (v6, format F)
+
+Maqsad: bitta uzluksiz 3D dunyo, unda **hodisa → nom → oqibat** ko'rinadi. Realizm emas, o'qiluvchanlik.
+
+### Dunyo
+- **Yo'l**: uzun `PlaneGeometry` (masalan 12×400), asfalt #2D2D32 (roughness 0.9). Chiziqlar alohida yupqa mesh: sariq uzuq o'q chiziq `InstancedMesh` (har 6 m da 3 m), oq chekka chiziq. Yo'l bo'yi tuproq #2E2B2D.
+- **Atrof**: tog' siluetlari (past poligonli `ConeGeometry` yoki ekstruziya qilingan siluet, juda to'q), elektr ustunlari va yo'l ustunchalari `InstancedMesh`, osmon #040812 va bir nechta seedli yulduz.
+- **Mashinalar**: primitivlardan yig'iladi (korpus `BoxGeometry` + bevel, kabina, g'ildirak `CylinderGeometry`), 300–2000 uchburchak. Qahramon mashina bitta to'yingan rangda (v6 da ko'k #375291), qolganlari oq/kulrang yoki bitta qizil yuk mashinasi.
+- **Harakat**: yo'l harakatlanmaydi — mashinalar `z(t) = z0 + v·t` bilan, quvib o'tish `x(t)` bo'yicha `smoothstep` yo'lak almashish (1–1,5 s). Hammasi `t` dan.
+
+### Fara konusi (asosiy 3D effekt)
+- `SpotLight` (angle 0.35–0.45, penumbra 0.6, decay 2) yo'lni yoritadi + ko'rinadigan **hajm konusi**: ochiq uchli `ConeGeometry`, `MeshBasicMaterial` additive, opacity 0.08–0.15, uzunlik bo'ylab gradient (shader yoki alpha texture: farada 1, uchida 0).
+- Orqa chiroqlar: kichik emissive qizil mesh, bloom ushlaydi.
+- **Uzoq fara**: konus uzunligi ×1.6, burchak ×1.2, intensivlik ×2, 6–8 kadrda.
+
+### Fara chaqnashi (o'lchangan v6)
+- Puls: ko'tarilish **2 kadr**, yarim kenglik **8 kadr**, so'nish ~6 kadr; ketma-ket 3 ta puls **0,6 s** oraliqda. Kadr yorqinligi Y ≈ +19 (55 → 75).
+- Ko'rinishi: fara joyida bloom (UnrealBloomPass threshold 0.8, strength 1.2–1.8 puls paytida) + **anamorfik gorizontal chiziq**: faraga yopishgan juda ingichka, keng `PlaneGeometry` (en ≈ kadr kengligi, bo'yi 2–4 px), additive oq-moviy, opacity pulsga ergashadi. Kameraga qaratilgan (billboard).
+- Chaqnash bilan bir kadrda aksent rangli **puls halqa** (HTML qatlamda, mashinaga proyeksiya qilingan); yorliq undan 2 kadr keyin.
+
+### Dunyoga bog'langan yorliqlar va yo'lak bo'yog'i
+- Pill joyi har kadrda: `obj.getWorldPosition(v).add(offsetY).project(camera)` → piksel → HTML `transform`. §9 dagi yorliq qoidalari amal qiladi; pill mashina ustida 40–80 px yuqorida.
+- **Yo'lak bo'yog'i** 3D'da: yo'lak ustida 2 sm balandlikda yupqa `PlaneGeometry`, `MeshBasicMaterial` yashil/qizil, opacity 0.35–0.5, `depthWrite: false`, oldi tomonga qarab alpha so'nadi.
+  - Ruxsat: opacity 0 → 0.45, 2 kadr; yorliq 2 kadr keyin; to'q sariq punktir strelka `Line2` (dashed) bilan yoki HTML SVG proyeksiyada chiziladi.
+  - Taqiq: 2 kadrda to'liq; yo'lak ustida doira ✕ (HTML, proyeksiya qilingan), overshoot yo'q.
+- **Kamera**: orqadan kuzatish (masofa 6–8 m, balandlik 2–3 m, FOV 40–50) yoki 60° yuqoridan. Kamera mashina bilan bir xil tezlikda yuradi, ozgina kechikadi (`lerp` emas — `t` dan hisoblangan siljish: `camZ = carZ(t - 0.15) - 7`).
+
+### Ranglar
+- Fon monoxrom ko'k-kulrang; to'yingan rang faqat chiroqlar va HUD'da.
+- HUD ma'no ranglari `foydali-reels` §2-F va §7 da.
+
+### Fizika
+Simulyatsiya kerak emas: tezlik, tormoz va quvib o'tish kinematik funksiyalar. Spidometr = `v(t)` dan hisoblanadi (raqam har 2 kadrda 1 birlik o'zgaradi), shuning uchun HUD va 3D doim sinxron.
+
+## 15. Unumdorlik
 
 - Sahna < 200k uchburchak. Takrorlanuvchi narsalar (daraxt, g'isht, zarracha) `InstancedMesh` bilan.
 - Statik geometriya birlashtiriladi (`mergeGeometries`). Soya faqat kerakli obyektlarda.
 - Kadr chizish 1080×1920 da < 150 ms. Eng og'ir paytni bir marta o'lchang (`hyperframes` review).
 - Shader va geometriya `buildReady` ichida tayyorlanadi, birinchi seek'da kompilyatsiya bo'lmaydi.
 
-## 15. Tekshirish ro'yxati
+## 16. Tekshirish ro'yxati
 
 - [ ] 3D mavzuga sabab bilan tanlangan: ichki tuzilish yoki jarayon ko'rinadi
 - [ ] Bitta uslub, brend ranglari faqat aksentda
@@ -391,5 +427,6 @@ Usul: 1/60 qadam, Node'da `assets/physics-bake.js` ga yoziladi, `seek(t)` da o'q
 - [ ] Kadr < 150 ms, uchburchak < 200k
 - [ ] Format D: yorug'lik va titr rangi bitta `speakers` ro'yxatidan; AI-shar haqiqatan sahnani yoritadi (PointLight)
 - [ ] Dunyo almashishi chaqnashning eng yorqin kadrlarida; kamera yo'li geometriya ichidan o'tmaydi
+- [ ] Format F: chaqnash 2 kadrda ko'tariladi; halqa → yorliq 2 kadr; yorliqlar mashina bilan yuradi (3 kamera holatida tekshirilgan); spidometr `v(t)` dan
 - [ ] `renderer.compile` ishlatilgan (`compileAsync` emas); og'ir 3D uchun uzun timeout'lar berilgan
 - [ ] `foydali-reels` tekshiruv ro'yxati ham o'tdi (ilmoq, titr, ovoz, CTA)
