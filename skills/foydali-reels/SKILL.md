@@ -1,6 +1,6 @@
 ---
 name: foydali-reels
-description: "The foydali.dev Instagram Reels formula: 3-second hook, chapters, karaoke captions, HUD, motivated transitions, CTA, voice. Read when making a 9:16 Uzbek-language video about AI and technology."
+description: "The foydali.dev Instagram Reels formula: 3-second hook, 5 formats (features, rule, chain, AI dialogue, UI steps), karaoke and dialogue captions, HUD, motivated transitions, CTA, voice. Read when making a 9:16 Uzbek-language video about AI and technology."
 license: MIT
 metadata:
   author: isoqovrozimurod
@@ -9,10 +9,12 @@ metadata:
 
 # The foydali.dev Reels formula
 
-This skill holds the rules for making short videos (Reels) for the foydali.dev Instagram blog. It comes from a frame-by-frame analysis of three reference videos:
+This skill holds the rules for making short videos (Reels) for the foydali.dev Instagram blog. It comes from a frame-by-frame analysis of five reference videos:
 - **v1**: 2.5D motion graphics, 11 chapters × 4 s (a rule, a risk);
 - **v2**: showing phone and app features, 2 chapters;
-- **v3**: a 3D cutaway diorama, a "problem → solution" chain.
+- **v3**: a 3D cutaway diorama, a "problem → solution" chain;
+- **v4**: a 3D character in dialogue with an AI orb mentor; the light shows who is speaking; a payoff moment; a looping ending;
+- **v5**: a light UI tutorial in 7 steps; one blur-focus motion language; no music; a keyword CTA.
 
 Read this skill first for every new Reel. Then:
 - `animatsiya-qoidalari` (motion rules);
@@ -31,13 +33,15 @@ The original Uzbek text of this skill is in `SKILL.uz.md`. Reply in the user's l
 - **Brand**: dark background (around #070B1A), electric blue (#2F6BFF), violet (#7C3AED), cyan accent (#22D3EE). Logo: an "F" in a neon ring. One brand line per video is enough (the handle or an end card). No logo intro.
 - **Banned**: copying the reference creators' names, handles, T-shirt text or avatars; made-up statistics, fake follower counts, fake comments. Numbers come only from a real source.
 
-## 2. Three formats: pick one by topic
+## 2. Five formats: pick one by topic
 
 | Format | When | Length | Based on |
 |---|---|---|---|
 | **A. "N hidden features"** | Phone, app, AI tool, setting, life hack | 45–70 s | v2 |
 | **B. "Rule / risk / myth"** | A rule, a fine, a mistake, busting a myth, statistics | 35–50 s | v1 |
 | **C. "Problem → solution chain"** | A process, a system, "how it works", building something | 60–150 s | v3 (3D) |
+| **D. "AI mentor dialogue"** | "Doing X with AI": a bot, a site, automation; a topic that scares beginners | 60–75 s | v4 (3D or 2.5D) |
+| **E. "Guide in N steps"** | An exact workflow in an app, a terminal or an AI tool; a fast, cheap video | 35–45 s | v5 (UI mock-ups) |
 
 ### A. "N hidden features" (v2)
 
@@ -67,6 +71,46 @@ The original Uzbek text of this skill is in `SKILL.uz.md`. Reply in the user's l
 - At the end, a system diagram (a ring of curved arrows) and a return to the title: "All of this… [the hook's promise]" (Uzbek: "Bularning hammasi…").
 - 3D technique: `3d-explainer-reels`.
 
+### D. "AI mentor dialogue" (v4)
+
+There are two characters: the **learner** (a person) and the **AI** (a glowing orb or another symbol). They talk, the AI shows the way, and the learner does the work.
+
+| Act | Time (in 75 s) | What happens |
+|---|---|---|
+| Hook | 0–3 s | A 3-line question title ("Don't know how to …?") and the learner's objection ("This isn't for me!") |
+| ⚡ | ~3 s | A small flash; the AI appears |
+| Mentor | 3–12 s | The AI: "Take it easy." The learner names the problem |
+| Solution and reason | 12–23 s | "You don't need to know it, I'll help" + a **personal reason** (someone close, a shop, a job) |
+| ⚡ | ~23 s | A flash and a particle burst; the world changes |
+| Steps | 23–35 s | 3 steps with a step bar at the top; each step changes on a music beat |
+| ⚡ → black | ~35 s | The biggest action (pressing a button), then 0.5 s of black and silence |
+| **Payoff** | 36–38 s | A clear, visible result: a notification, an incoming order, a working file |
+| Meaning | 38–48 s | "It worked?!" and "This is your work; I only showed the way" |
+| Twist | 48–54 s | The light colour changes and the fourth wall breaks: "They pick the next one" (the viewers) |
+| Challenge | 54–61 s | "Write in the comments: what X do you need?" |
+| CTA and loop | 61–75 s | Follow or Telegram; the last frame returns to the first scene |
+
+- **The light shows who is speaking.** When the learner speaks the light is cool blue (the #2F6BFF family). When the AI speaks or acts, light in the AI's colour falls on the face. At the twist it turns violet (#7C3AED). The AI's colour is violet, or one warm accent the user has approved (orange #F09673 in v4). The warm accent is not part of the brand yet, so ask first.
+- Captions use the "Dialogue" style (§6).
+- The character and the AI orb in 3D: `3d-explainer-reels` §13.
+- No fake comments or like counts (do not repeat v4's made-up comments).
+
+### E. "Guide in N steps" (v5)
+
+| Part | Time (in 41 s) | What happens |
+|---|---|---|
+| Hook | 0–5 s | A "Y with X" title (one word in the brand colour) + a mini demo of the process (e.g. a silent part is cut on a timeline) + a big "7 steps" |
+| Steps | 5–32 s | Each step 2.5–6.5 s (3.9 s on average): a "STEP N" label, a 2-word verb title ("**Open** Claude"), one UI mock-up |
+| Bonus | 32–35 s | "Don't like it? Ask again": shows that fixing it is easy too |
+| Save | 35–36 s | "Save this", the bookmark icon fills |
+| CTA | 36–41 s | "Comment **KEYWORD**": a big button + chips with what will be sent ("I'll DM you both") |
+
+- UI mock-ups: a terminal window, a rules card, file cards, a folder list, a progress ring, a phone, a chat bubble (§7).
+- The whole video uses **one motion language**: blur-focus (§8).
+- An N-segment progress bar at the top; one segment fills per step.
+- It can have no music: a teacher's tone, the attention stays on the words. Step changes then go into the pauses in the voice (§9).
+- Colour: v5's cream and terracotta palette is **not copied** (it looks like another brand). Build it on the foydali.dev dark background in the brand colours.
+
 ## 3. The first 3 seconds
 
 - No logo, no greeting, no "today we'll talk about". The main object and a question or promise are there from the very first frame.
@@ -84,8 +128,12 @@ The original Uzbek text of this skill is in `SKILL.uz.md`. Reply in the user's l
 - **Rhythm**: something on screen changes every 0.5–1 s (a word, a chip, a number, the camera). A new idea every 3–8 s.
 - **Open loops**: "and the second one…", "But…", "that's only half". Every answer opens a new question.
 - **Show where we are**: a chapter tag ("● 01 · NAME"), a progress bar or path chips.
-- **No silence**: the narration is continuous, no pause longer than 0.3 s.
-- **The ending returns to the start** (callback); the last frame invites a rewatch.
+- **No silence**: the narration is continuous, no pause longer than 0.3 s. There are two exceptions:
+  - format E: there are 0.3–0.6 s pauses between steps, and the transition lands in that pause;
+  - a deliberate 0.5 s of black and silence before the payoff (format D).
+- **The payoff moment**: the promised thing really shows on screen (a notification arrives, a file opens, a number changes). Before it, a 2–3 s riser; at the peak, a flash; then silence and the result.
+- **The ending returns to the start** (callback); the last frame invites a rewatch. In v4 the last flash takes the video back to its first scene, so the video loops.
+- **Prompting comments**: break the fourth wall ("the people watching us right now"), then ask an exact question ("what bot do you need?") or a keyword ("comment KEYWORD"). Comment cards show only real comments, or cards with no numbers that are clearly marked as examples.
 - **A reason to send it**: "Send this to a friend", a useful list and steps worth saving.
 
 ## 5. Frame layout (1080×1920)
@@ -104,15 +152,17 @@ All text stays inside the 80% title-safe area. Viewfinder corners in the four co
 
 ## 6. Captions
 
-Each video uses one of two styles:
+Each video uses one style:
 
-| | "Clean" (v2) | "Bold" (v3) |
-|---|---|---|
-| When | Technology, apps, dark background | 3D scene, bright and colourful background |
-| Font | Bold grotesque, 60–72 px | Extra bold (800–900), 64–76 px |
-| Background | None | None. 6–8 px black outline + soft shadow |
-| Karaoke | Upcoming word grey (40%), spoken word white | All white, the word being spoken orange or the brand colour |
-| Keyword | In the chapter colour (cyan, yellow) | — |
+| | "Clean" (v2) | "Bold" (v3) | "Dialogue" (v4) |
+|---|---|---|---|
+| When | Technology, apps, dark background; format E | 3D scene, bright and colourful background | Two speakers (format D) |
+| Font | Bold grotesque, 60–72 px | Extra bold (800–900), 64–76 px | Extra bold capitals (Montserrat ExtraBold/Black style), 60–70 px |
+| Background | None | None. 6–8 px black outline + soft shadow | None. Soft shadow. Above it a small dark pill: "● YOU" or "● AI" (18–20 px, wide tracking) |
+| Karaoke | Upcoming word grey (40%), spoken word white. In format E each word enters with a 0.15 s blur-in | All white, the word being spoken orange or the brand colour | The other words white, the active word **in the speaker's colour**: the person cyan (the #22D3EE family, #88E2F4 in v4), the AI its own colour (#F09673 in v4) |
+| Keyword | In the chapter colour (cyan, yellow) | — | In the speaker's colour |
+
+In v4 the dialogue caption stays in one place for the whole video: at ~67% of the frame height (y ≈ 1290 at 1080×1920, inside the caption zone). The speaker pill sits ~40 px above it. The camera places the face above the caption.
 
 Rules:
 - Chunks of 1–3 words, at most 2 lines, 20–26 characters per line.
@@ -139,6 +189,21 @@ Each one is built as a separate, reusable block in HyperFrames.
 | **Dimension lines** | "30 cm" technical drawing | The line draws, the number appears |
 | **Profile CTA** | Avatar, @foydali.dev, Follow button | Morphs into a card → elements in sequence → Follow → Following + ring |
 
+Components added from v4 and v5:
+
+| Component | Look | Animation |
+|---|---|---|
+| **Step bar** (v4) | A row of 3 chips at the top: "1 TOKEN", "2 CODE", "3 LAUNCH", each with a small note | States: waiting (dim), active (brand colour + glow), done (green ✓). It changes **on a music beat**. The bar enters with a 0.2 s blur-in |
+| **Progress segments** (v5) | N thin segments at the very top | One fills as each step starts |
+| **Step title** (v5) | "STEP 1" in small coloured capitals + a 2-word verb title, one word in the brand colour | Enters with blur-focus |
+| **Terminal window** (v5) | Dark window, 3 dots, the folder name in the title bar, monospace text | Typed character by character at **30 characters/s** (1 per frame), with a cursor. Reply lines blur in |
+| **Rules card** (v5) | Coloured header + ✓ rows | Rows appear one after another with the voice (~0.3 s apart) |
+| **Reference cards** (v5) | 3 tilted video cards fanned out | Each slides in from the right and rotates into place in 0.2–0.27 s, **0.27 s** apart |
+| **Progress ring** (v5) | A big percentage + ring, a ✓ list below | 0 → 100% in ~1.5 s `power2.inOut`, then the number turns into a ✓; list rows tick in step with the percentage |
+| **Comment cards** (v4) | Dark glass card: avatar letter, name, text, likes | 0.2 s blur-in, 0.4 s apart. **Real comments only**; any number shown is real |
+| **Keyword CTA** (v5) | "Comment" + a big coloured button (KEYWORD) + 2 chips (what will be sent) + a note line | The button blurs in over 0.2 s with a slight scale and a soft coloured shadow; the chips follow 0.4 s later. It links to the Telegram lead magnet |
+| **Bookmark** (v5) | "Save this" + icon | Empty outline → filled colour (0.2 s) |
+
 Colours carry meaning: red = danger or cost, green = benefit or free, blue = water or information, orange = heat or warning, grey = time.
 
 ## 8. Transitions: the topic is the cause
@@ -156,6 +221,24 @@ Use 3–5 kinds of transition in one video. The same transition never comes twic
 | Time | Clock-hand wipe, day → night light |
 | Notification, card | The card separates and morphs into the next scene's card |
 | 3D world | Continuous camera move (no cuts), flying inside, rising up |
+| Act boundary, "the world changes" (format D) | **Coloured flash** (below), with a particle burst if needed |
+| Steps in the same style (format E) | **Blur-focus swap** (below), one for the whole video |
+
+**Coloured flash** (measured from v4). Not white: a colour that matches the scene light. In v4 it is peach #C5A595, `screen` blend, 70–90%, with the image visible through it. At most 3–4 times per video, only at act boundaries:
+- small (hides a cut): 0→1 in 2 frames, hold 3 frames, 1→0 in 2 frames (0.23 s in total);
+- the world changes: a 0.4 s flash + a 0.4 s particle burst (light strands spread from the centre and fade);
+- the biggest moment: 0→1 in 1 frame, hold 8 frames, to black in 6 frames, then 0.5 s of black and silence, then the payoff.
+
+**Blur-focus swap** (measured from v5). No overshoot and no bounce:
+- out: `blur 0→8px`, `opacity 1→0`, 0.27 s;
+- in: `blur 12px→0`, `opacity 0→1`, `y 10→0`, 0.2 s, `power2.out`;
+- the two overlap by ~0.13 s, ~0.4 s in total;
+- cards and list rows enter with the same motion, 0.27–0.3 s apart.
+- A GSAP `filter: blur()` tween is deterministic and safe to render.
+
+**Placement**:
+- With music, step or chapter changes land on a music beat. In v4 the music is 120 BPM and the steps land at 25.02 / 27.02 / 31.02 s.
+- Without music (format E), the swap comes 0.2–0.4 s after a pause in the voice begins. Find the pauses with `silencedetect=n=-40dB:d=0.25`.
 
 ## 9. Voice
 
@@ -163,6 +246,8 @@ Use 3–5 kinds of transition in one video. The same transition never comes twic
 - **Pace**: 140–170 words per 60 s. Short sentences, one idea per sentence.
 - **Loudness**: final mix −14 LUFS, true peak ≤ −1 dBTP.
 - **Background music** 18–22 dB below the voice, continuous for the whole video. Fade out over 1–2 s at the end.
+  - Format D: the music follows the acts: a calm opening, a rhythmic "build" during the steps (120 BPM in v4), a 2–3 s **riser** before the payoff, silence and a notification "ding" at the payoff, then a celebration part, and a low, mysterious sound at the twist.
+  - Format E: it can have no music (v5). The voice is clear and quick, with 0.3–0.6 s pauses.
 - **SFX** (+3…6 dB over the voice, louder than the music):
   - whoosh on transitions;
   - pop on chips;
@@ -174,7 +259,7 @@ Use 3–5 kinds of transition in one video. The same transition never comes twic
 
 ## 10. Workflow
 
-1. **Topic and format** (A, B or C). The promise in one sentence: "What will the viewer know or be able to do at the end?"
+1. **Topic and format** (A, B, C, D or E). The promise in one sentence: "What will the viewer know or be able to do at the end?"
 2. **Script** in Uzbek, part by part: for each part the voice text, what is on screen, the keyword, the transition. Check the hook and the ending separately.
 3. **Brief**: the 6-tag template from `animatsiya-qoidalari`, with the banned list.
 4. **Evidence material**: real screen recordings (ask the user or record them together), real numbers and sources.
@@ -196,3 +281,6 @@ Use 3–5 kinds of transition in one video. The same transition never comes twic
 - [ ] −14 LUFS, TP ≤ −1 dBTP; continuous background music; SFX on actions
 - [ ] Understandable with the sound off
 - [ ] No brand or name of the reference creators anywhere
+- [ ] Format D: caption and light colours match the speaker; the payoff is clearly visible; ≤ 4 flashes, only at act boundaries
+- [ ] Format E: one motion language (blur-focus); step changes land on a pause or a beat; the number of progress segments equals the number of steps
+- [ ] Comment cards and like counts are real (or have no numbers and are marked as examples)

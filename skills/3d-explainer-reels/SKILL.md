@@ -1,6 +1,6 @@
 ---
 name: 3d-explainer-reels
-description: "9:16 3D explainer Reels: cutaway diorama, exploded view, scanner, accumulating world, camera, lighting, labels and HUD anchored to 3D. three.js+HyperFrames route, Blender route."
+description: "9:16 3D explainer Reels: cutaway diorama, exploded view, scanner, accumulating world, AI orb mentor and character, speaker lighting, cyber-space, camera, labels and HUD anchored to 3D. three.js+HyperFrames route, Blender route."
 license: MIT
 metadata:
   author: isoqovrozimurod
@@ -9,9 +9,11 @@ metadata:
 
 # 3D explainer Reels (foydali.dev)
 
-This skill is for 9:16 explainer videos with a 3D scene, like the v3 reference: one 3D world, a problem → solution chain inside it, labels and counters.
+This skill is for 9:16 explainer videos with a 3D scene:
+- like the v3 reference: one 3D world, a problem → solution chain inside it, labels and counters (format C);
+- like the v4 reference: a character in dialogue with an AI orb mentor, with the light showing who is speaking (format D, §13).
 
-Read `foydali-reels` first (format C, captions, HUD, voice, CTA). This skill covers only the 3D part.
+Read `foydali-reels` first (format C or D, captions, HUD, voice, CTA). This skill covers only the 3D part.
 
 The original Uzbek text of this skill is in `SKILL.uz.md`. Reply in the user's language.
 
@@ -57,6 +59,7 @@ Route A is the usual choice. The 3D scene is drawn on a canvas. Captions, HUD an
 | **Isometric blocks** | Orthographic camera, faces in three shades | Architecture, tech stacks, process diagrams |
 | **Low-poly** | Flat faces, little detail | Landscapes, maps, cheap fast scenes |
 | **Paper pop-up** | Layered paper, opens out of a book | Story, history, education |
+| **Night room → cyber-space** (v4) | A rainy window, laptop light; then a grid floor, orbit arcs, stars, floating code | Coding with AI, bots, automation (format D, §13) |
 
 Rules:
 - One style per video. A second one only appears as a transition (a scanner, for example).
@@ -106,7 +109,7 @@ Blocks come at 1920×1080. For portrait, change the camera aspect and the canvas
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false);
   // ... scene, lights, objects ...
-  await renderer.compileAsync(scene, camera);
+  renderer.compile(scene, camera);   // not compileAsync: it never resolves inside snapshot and render
   window.__scene3d.render = (t) => {
     updateWorld(t); updateCamera(t); updateLights(t);   // everything from t only
     renderer.render(scene, camera);
@@ -293,14 +296,94 @@ A lesson from testing: with only a sun and a rim light the shadows come out pitc
    - The label wrapper is moved every frame from `anchors.json`: `frame = Math.round(t * 30) + 1`.
 8. Alternative: build a model in Blender, export it to GLB with `blender-export`, and use it in a three.js scene or the registry's `product-turntable` block.
 
-## 13. Performance
+## 13. AI orb mentor, character and cyber-space (v4, format D)
+
+The reference frames and the analysis are kept on the author's machine and are not part of this repo.
+
+### The AI orb
+
+- **Core**: a small sphere (~1/3 of the character's head), `MeshBasicMaterial({ color: 0xffffff, toneMapped: false })`, with `UnrealBloomPass`: strength 1.2–1.8, radius 0.5–0.7, threshold 0.85.
+- **Tangled aura**: 20–40 seeded curves.
+  - Each is a `CatmullRomCurve3` through 6–10 random points around the sphere, at 1.5–2.5 times the core's radius.
+  - `THREE.Line` with `LineBasicMaterial`: opacity 0.25–0.5, `AdditiveBlending`, `depthWrite: false`.
+  - The whole aura turns slowly with `t`: `rotation.y = 0.2 * t`.
+- **Sparks**: 150–300 `Points` at seeded positions. They twinkle from `t`: `size = base * (0.6 + 0.4 * sin(7.3 * t + phase))`.
+- **Light source**: attach a `PointLight` to the orb (the AI colour, intensity 2–6, distance ~3, decay 2). When the orb comes close, the face takes on its colour by itself. The light drama comes from this.
+- **Motion**:
+  - idle float: `y += 0.02 * sin(1.6 * t)`;
+  - a fly-across in 0.2 s, `power3.inOut`;
+  - 4–6 fading "ghost" copies (positions from earlier frames) trail behind it.
+
+### Light drama: whoever speaks lights the scene
+
+```js
+// speakers: from the voice timings, the same source as the captions
+const speakers = [{ t0: 0, t1: 3.2, who: "human" }, { t0: 3.5, t1: 4.6, who: "ai" } /* … */];
+function lightRig(t) {
+  const ai = speakerWeight(t, "ai", 0.3);        // 0..1, a 0.3 s lerp at each switch
+  coolKey.intensity = lerp(1.0, 0.4, ai);       // blue: laptop + window rim (the #2F6BFF family)
+  orbLight.intensity = lerp(1.5, 5.0, ai);      // the AI colour
+}
+```
+
+- The caption colour comes from the same `speakers` list, so captions and light never drift apart.
+- At the twist (format D, "we don't choose"), lerp the `HemisphereLight` and the background to violet #7C3AED; the orb moves to the centre of the frame and grows.
+
+### Character (procedural, three.js)
+
+- **Shapes**:
+  - head `SphereGeometry`, body `CapsuleGeometry`;
+  - arms are two-segment capsules with an elbow pivot;
+  - hair: 30–60 seeded spheres on the upper half of the head, `InstancedMesh`;
+  - glasses: two `TorusGeometry` rings and a bridge, `MeshPhysicalMaterial` (roughness 0.1, clearcoat 1);
+  - cheeks: flat pink `CircleGeometry`;
+  - mouth: 3–4 shapes (closed, smile, open, "O"), switched with `visible`.
+- **Material**: matte (roughness 0.6–0.8) for a "vinyl toy" look. The glasses are glossy, which gives the highlights.
+- **Signature detail**: one emissive element (the hoodie drawstrings in v4). For foydali.dev, brand cyan #22D3EE.
+- **Motion**:
+  - breathing: `scale.y = 1 + 0.01 * sin(2π t / 4)`;
+  - small head tilts;
+  - arms up for the celebration, 0.4 s `back.out(1.2)`.
+- **Simplified mouth sync**: within the word timings the mouth shape changes every ~0.1 s (seeded); closed during pauses. It matches the captions.
+- For real lip sync or a complex character: Blender with shape keys (`blender-animation`), then GLB (§12).
+- Camera: close and low, shallow depth of field (bokeh). The character's face sits above the caption (caption y ≈ 1290).
+
+### Cyber-space
+
+- **Grid floor**: `GridHelper(40, 40)` or a shader grid that fades with distance. Line colours: #22D3EE at ~35% and #2F6BFF at ~15%. `Fog` in the background colour.
+- **Orbit arcs**: 2–4 `EllipseCurve`s drawn as `Line`, at different tilts, turning slowly.
+- **Stars**: ~2000 seeded `Points`, size 0.02–0.05.
+- **Floating code**:
+  - each line is its own `PlaneGeometry`, its text drawn in monospace on a `CanvasTexture`;
+  - the lines stand on a half circle around the camera, additive, opacity ~0.6;
+  - each line reveals with `t`: `scale.x` or a UV mask `seg(t, a, b)`.
+- **Holo panels**: a semi-transparent plane with cyan `EdgesGeometry` edges.
+- **World swap**: swap the room for the cyber-space inside the flash (in its 3–6 brightest frames). The viewer never sees the cut.
+
+### Flash and particle burst
+
+- **Flash** on the HTML layer: a full-screen `div` in a colour that matches the scene light, `mix-blend-mode: screen`. Timings are in `foydali-reels` §8.
+- **Particle burst** in 3D:
+  - 40–80 seeded short light "strokes" (small curves) leave the centre;
+  - position: `dir * R * expoOut(seg(t, t0, t0 + 0.4))`;
+  - opacity 1 → 0, additive, caught by the bloom.
+
+### Physics
+
+v4 has no physics simulation: it is all keyframes and light. Use `three-physics-rapier` only for a moment **with meaning**:
+- order cards or tokens raining onto a desk and piling up;
+- "old way" blocks collapsing.
+
+Method: a 1/60 step, baked in Node into `assets/physics-bake.js`, read at `seek(t)`.
+
+## 14. Performance
 
 - Scene < 200k triangles. Repeated things (trees, bricks, particles) as `InstancedMesh`.
 - Merge static geometry (`mergeGeometries`). Shadows only on the objects that need them.
 - Frame draw < 150 ms at 1080×1920. Measure the heaviest moment once (`hyperframes` review).
 - Prepare shaders and geometry inside `buildReady`, so nothing compiles on the first seek.
 
-## 14. Checklist
+## 15. Checklist
 
 - [ ] 3D was chosen for a reason: inner structure or a process is visible
 - [ ] One style; brand colours only as accents
@@ -312,4 +395,7 @@ A lesson from testing: with only a sun and a rim light the shadows come out pitc
 - [ ] The object is in the y 420–1150 zone, with room for captions and HUD
 - [ ] No z-fighting, shadow flicker or NaN black frames
 - [ ] Frame < 150 ms, triangles < 200k
+- [ ] Format D: light and caption colours come from one `speakers` list; the AI orb really lights the scene (PointLight)
+- [ ] World swaps happen in the flash's brightest frames; the camera path never passes through geometry
+- [ ] `renderer.compile` is used (not `compileAsync`); heavy 3D gets long timeouts
 - [ ] The `foydali-reels` checklist passed too (hook, captions, voice, CTA)

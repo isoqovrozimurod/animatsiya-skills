@@ -140,7 +140,7 @@
         anchorEl.style.transform = `translate(${(v.x * 0.5 + 0.5) * 1080}px, ${(-v.y * 0.5 + 0.5) * 1920}px)`;
         anchorEl.style.opacity = on ? 1 : 0;
       };
-      await renderer.compileAsync(scene, camera);
+      renderer.compile(scene, camera);   // not compileAsync: it never resolves inside snapshot and render
       window.__scene3d.render(clock.t);
       window.__scene3d.ready();
     </script>
