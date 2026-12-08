@@ -1,13 +1,16 @@
 > O'zbekcha asl matn. Agent o'qiydigan asosiy fayl: `SKILL.md` (inglizcha).
 > Original Uzbek text. The file agents read is `SKILL.md` (English).
 >
-> **Tavsif / Description:** 9:16 3D tushuntirish Reels: kesma diorama, portlatilgan ko'rinish, skaner, yig'iluvchi dunyo, kamera, yorug'lik, 3D'ga bog'langan yorliq va HUD. three.js+HyperFrames, Blender yo'li.
+> **Tavsif / Description:** 9:16 3D tushuntirish Reels: kesma diorama, portlatilgan ko'rinish, skaner, yig'iluvchi dunyo, AI-shar murabbiy va personaj, yorug'lik dramaturgiyasi, kiber-makon, low-poly trassa simulyatsiyasi (fara konusi, anamorfik chaqnash, yo'lak bo'yog'i), kamera, 3D'ga bog'langan yorliq va HUD. three.js+HyperFrames, Blender yo'li.
 
 # 3D tushuntirish Reels (foydali.dev)
 
-Bu skill 3D sahnali 9:16 tushuntirish videolari uchun. v3 namunasi kabi: bitta 3D dunyo, unda muammo → yechim zanjiri, yorliqlar va hisoblagichlar.
+Bu skill 3D sahnali 9:16 tushuntirish videolari uchun:
+- v3 namunasi kabi: bitta 3D dunyo, unda muammo → yechim zanjiri, yorliqlar va hisoblagichlar (format C);
+- v4 namunasi kabi: personaj va AI-shar murabbiy dialogi, yorug'lik kim gapirayotganini bildiradi (format D, §13);
+- v6 namunasi kabi: low-poly tungi trassa simulyatsiyasi, har bob bitta ishora, yorliqlar mashinalar ustida yuradi (format F, §14).
 
-Avval `foydali-reels` o'qiladi (format C, titr, HUD, ovoz, CTA). Bu skill faqat 3D qismini beradi.
+Avval `foydali-reels` o'qiladi (format C, D yoki F, titr, HUD, ovoz, CTA). Bu skill faqat 3D qismini beradi.
 
 Kerak bo'lsa qo'shimcha skillar:
 - `hyperframes` (`references/types/3d.md`, `runtimes.md`, `path-tracing.md`);
@@ -51,10 +54,12 @@ Odatda A tanlanadi. 3D sahna canvas'da chiziladi. Titr, HUD va yorliqlar HTML qa
 | **Izometrik bloklar** | Ortografik kamera, yuzlar uch xil soyada | Arxitektura, texnologiya steki, jarayon sxemasi |
 | **Low-poly** | Tekis yuzlar, kam detal | Landshaft, xarita, arzon tez sahna |
 | **Qog'oz pop-up** | Qatlamli qog'oz, kitobdan ochiladi | Hikoya, tarix, ta'lim |
+| **Tungi xona → kiber-makon** (v4) | Yomg'irli deraza, noutbuk nuri; keyin to'r pol, orbital yoylar, yulduzlar, suzuvchi kod | AI bilan dasturlash, bot, avtomatlashtirish (format D, §13) |
+| **Tungi trassa simulyatsiyasi** (v6) | Low-poly yo'l, mashinalar, hajmli fara konuslari, monoxrom tun, HUD rangi = ma'no | Signal, protokol, qoida, "tizim tili": token oqimi, agentlar, API so'rovlari (format F, §14) |
 
 Qoidalar:
 - Bitta videoda bitta uslub ishlatiladi. Ikkinchisi faqat o'tish uchun keladi (masalan skaner).
-- Brend ranglari (#2F6BFF, #7C3AED, #22D3EE) aksent bo'ladi, butun sahna emas.
+- Palitra mavzudan tanlanadi (`foydali-reels` §12), brend ranglari majburiy emas. Sahna 60/30/10: fon va materiallar palitraning to'q ranglarida, aksent faqat yorug'lik, kalit obyekt va HUD'da. `HemisphereLight`, fon gradienti, `Fog` va bloom ham shu palitradan.
 
 ## 4. Loyiha va sahna asosi
 
@@ -100,7 +105,7 @@ Bloklar 1920×1080 bo'lib keladi. Portret uchun kamera aspect'i va canvas o'lcha
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false);
   // ... sahna, yorug'lik, obyektlar ...
-  await renderer.compileAsync(scene, camera);
+  renderer.compile(scene, camera);   // compileAsync emas: snapshot va render ichida u hech qachon tugamaydi
   window.__scene3d.render = (t) => {
     updateWorld(t); updateCamera(t); updateLights(t);   // hammasi faqat t dan
     renderer.render(scene, camera);
@@ -132,7 +137,7 @@ Bloklar 1920×1080 bo'lib keladi. Portret uchun kamera aspect'i va canvas o'lcha
 - Yaxlit obyektni kesish kerak bo'lsa (uy, bak, telefon):
   - `renderer.localClippingEnabled = true`, materialga `clippingPlanes = [new THREE.Plane(new THREE.Vector3(0,0,-1), 0)]` (kameraga qaragan yarmi olib tashlanadi);
   - kesim joyiga to'qroq rangli "qopqoq" tekislik qo'yiladi, aks holda ichi bo'sh qobiq ko'rinadi.
-- Dioramaning ostida yumshoq kontakt soya bo'ladi. Fon toza gradient yoki brendning to'q rangi.
+- Dioramaning ostida yumshoq kontakt soya bo'ladi. Fon toza gradient yoki palitraning to'q rangi.
 - Masshtab hissi uchun kichik odam figurasi, daraxt yoki eshik qo'shiladi.
 
 ## 6. Yig'iluvchi dunyo
@@ -287,17 +292,131 @@ Sinovdan saboq: faqat quyosh + rim bo'lsa soyalar qop-qora chiqadi. Fill nur qo'
    - Yorliq o'rami har kadrda `anchors.json` dan siljitiladi: `frame = Math.round(t * 30) + 1`.
 8. Muqobil: Blender'da model yasab, `blender-export` bilan GLB qilinadi va three.js sahnasida yoki registry'dagi `product-turntable` blokida ishlatiladi.
 
-## 13. Unumdorlik
+## 13. AI-shar murabbiy, personaj va kiber-makon (v4, format D)
+
+Namuna kadrlari va tahlil muallif kompyuterida saqlanadi, bu repoga kiritilmagan.
+
+### AI-shar
+
+- **Yadro**: kichik sfera (personaj boshining ~1/3 i), `MeshBasicMaterial({ color: 0xffffff, toneMapped: false })`. Unga `UnrealBloomPass` beriladi: strength 1.2–1.8, radius 0.5–0.7, threshold 0.85.
+- **Chigal aura**: 20–40 ta seed'li egri chiziq.
+  - Har biri `CatmullRomCurve3`: sfera atrofida, radiusi yadroning 1,5–2,5 barobari bo'lgan 6–10 ta tasodifiy nuqtadan o'tadi.
+  - `THREE.Line` va `LineBasicMaterial`: opacity 0.25–0.5, `AdditiveBlending`, `depthWrite: false`.
+  - Butun aura `t` bo'yicha sekin aylanadi: `rotation.y = 0.2 * t`.
+- **Uchqunlar**: 150–300 ta `Points`, joylari seed bilan. Miltillashi `t` dan: `size = base * (0.6 + 0.4 * sin(7.3 * t + phase))`.
+- **Yorug'lik manbai**: sharga `PointLight` biriktiriladi (AI rangi, intensity 2–6, distance ~3, decay 2). Shar yaqinlashganda yuz o'z-o'zidan shu rangga bo'yaladi. Yorug'lik dramaturgiyasi shundan chiqadi.
+- **Harakat**:
+  - tinch turganda suzadi: `y += 0.02 * sin(1.6 * t)`;
+  - kadr bo'ylab uchib o'tish 0,2 s, `power3.inOut`;
+  - orqasida 4–6 ta xiralashib boruvchi "arvoh" nusxa (avvalgi kadrlardagi pozitsiyalar) qoladi.
+
+### Yorug'lik dramaturgiyasi: kim gapirsa, o'sha yoritadi
+
+```js
+// speakers: ovoz vaqtlaridan, titr bilan bir manba
+const speakers = [{ t0: 0, t1: 3.2, who: "odam" }, { t0: 3.5, t1: 4.6, who: "ai" } /* … */];
+function lightRig(t) {
+  const ai = speakerWeight(t, "ai", 0.3);        // 0..1, almashishda 0,3 s lerp
+  coolKey.intensity = lerp(1.0, 0.4, ai);       // odam rangi (sovuq): noutbuk + deraza konturi
+  orbLight.intensity = lerp(1.5, 5.0, ai);      // AI rangi
+}
+```
+
+- Titr rangi ham shu `speakers` ro'yxatidan olinadi. Titr va yorug'lik hech qachon ajralmaydi.
+- Burilish lahzasida (format D, "biz tanlamaymiz") `HemisphereLight` va fon burilish rangiga lerp qilinadi (v4 da binafsha #7C3AED), shar kadr markaziga o'tib kattalashadi.
+
+### Personaj (protsedural, three.js)
+
+- **Shakllar**:
+  - bosh `SphereGeometry`, tana `CapsuleGeometry`;
+  - qo'llar ikki bo'g'imli capsule, tirsakda pivot;
+  - soch: bosh yuqori yarmida seed bilan 30–60 ta sfera, `InstancedMesh`;
+  - ko'zoynak: ikkita `TorusGeometry` va ko'prik, `MeshPhysicalMaterial` (roughness 0.1, clearcoat 1);
+  - yonoqlar: tekis pushti `CircleGeometry`;
+  - og'iz: 3–4 shakl (yopiq, tabassum, ochiq, "O"), `visible` almashtiriladi.
+- **Material**: "vinil o'yinchoq" ko'rinishi uchun mat (roughness 0.6–0.8). Ko'zoynak esa yaltiroq: blik shundan keladi.
+- **Imzo detal**: bitta emissive element (v4 da kapyushon bog'ichlari). Rangi personajning o'z rangida (`foydali-reels` §12).
+- **Harakat**:
+  - nafas: `scale.y = 1 + 0.01 * sin(2π t / 4)`;
+  - bosh biroz egiladi;
+  - bayramda qo'llar ko'tariladi, 0,4 s `back.out(1.2)`.
+- **Og'iz sinxroni (soddalashtirilgan)**: so'z vaqtlari ichida og'iz shakli har ~0,1 s da seed bilan almashadi, pauzada yopiq. Titr bilan mos tushadi.
+- Haqiqiy lab sinxroni yoki murakkab personaj kerak bo'lsa: Blender, shape key'lar (`blender-animation`), keyin GLB (§12).
+- Kamera: yaqin va pastdan, sayoz DOF (bokeh). Personajning yuzi titr ustida turadi (titr y ≈ 1290).
+
+### Kiber-makon
+
+- **To'r pol**: `GridHelper(40, 40)` yoki masofaga qarab so'nadigan shader to'r. Chiziq ranglari: palitraning aksenti ~35% va ikkinchi rangi ~15% (masalan "Tungi kiber"da #22D3EE va #1B2A6B). `Fog` fon rangida.
+- **Orbital yoylar**: 2–4 ta `EllipseCurve`, `Line` qilib chiziladi, har xil qiyalikda, sekin aylanadi.
+- **Yulduzlar**: ~2000 ta seed'li `Points`, o'lchami 0.02–0.05.
+- **Suzuvchi kod**:
+  - har qator alohida `PlaneGeometry`, matni `CanvasTexture` da monospace bilan chiziladi;
+  - qatorlar kamera atrofida yarim aylana bo'ylab turadi, additive, opacity ~0.6;
+  - qator `t` ga qarab ochiladi: `scale.x` yoki UV mask `seg(t, a, b)`.
+- **Golopanellar**: yarim shaffof tekislik va `EdgesGeometry` moviy qirralar.
+- **Dunyo almashishi**: xona elementlari chaqnash ichida (eng yorqin 3–6 kadrda) almashtiriladi. Tomoshabin kesimni ko'rmaydi.
+
+### Chaqnash va zarracha portlashi
+
+- **Chaqnash** HTML qatlamda: to'liq ekran `div`, sahna yorug'ligiga mos rang, `mix-blend-mode: screen`. Vaqtlari `foydali-reels` §8 da.
+- **Zarracha portlashi** 3D'da:
+  - 40–80 ta seed'li qisqa yorug' "chiziq" (kichik egri chiziqlar) markazdan chiqadi;
+  - joyi: `dir * R * expoOut(seg(t, t0, t0 + 0.4))`;
+  - opacity 1 → 0, additive, bloom ularni ushlaydi.
+
+### Fizika
+
+v4 da fizika simulyatsiyasi yo'q: hammasi kalit kadr va yorug'lik. `three-physics-rapier` faqat **mazmuni bor** lahzada ishlatiladi:
+- buyurtma kartalari yoki tokenlar stolga yog'ilib, uyum bo'ladi;
+- "eski usul" bloklari qulaydi.
+
+Usul: 1/60 qadam, Node'da `assets/physics-bake.js` ga yoziladi, `seek(t)` da o'qiladi.
+
+## 14. Low-poly trassa simulyatsiyasi (v6, format F)
+
+Maqsad: bitta uzluksiz 3D dunyo, unda **hodisa → nom → oqibat** ko'rinadi. Realizm emas, o'qiluvchanlik.
+
+### Dunyo
+- **Yo'l**: uzun `PlaneGeometry` (masalan 12×400), asfalt #2D2D32 (roughness 0.9). Chiziqlar alohida yupqa mesh: sariq uzuq o'q chiziq `InstancedMesh` (har 6 m da 3 m), oq chekka chiziq. Yo'l bo'yi tuproq #2E2B2D.
+- **Atrof**: tog' siluetlari (past poligonli `ConeGeometry` yoki ekstruziya qilingan siluet, juda to'q), elektr ustunlari va yo'l ustunchalari `InstancedMesh`, osmon #040812 va bir nechta seedli yulduz.
+- **Mashinalar**: primitivlardan yig'iladi (korpus `BoxGeometry` + bevel, kabina, g'ildirak `CylinderGeometry`), 300–2000 uchburchak. Qahramon mashina bitta to'yingan rangda (v6 da ko'k #375291), qolganlari oq/kulrang yoki bitta qizil yuk mashinasi.
+- **Harakat**: yo'l harakatlanmaydi — mashinalar `z(t) = z0 + v·t` bilan, quvib o'tish `x(t)` bo'yicha `smoothstep` yo'lak almashish (1–1,5 s). Hammasi `t` dan.
+
+### Fara konusi (asosiy 3D effekt)
+- `SpotLight` (angle 0.35–0.45, penumbra 0.6, decay 2) yo'lni yoritadi + ko'rinadigan **hajm konusi**: ochiq uchli `ConeGeometry`, `MeshBasicMaterial` additive, opacity 0.08–0.15, uzunlik bo'ylab gradient (shader yoki alpha texture: farada 1, uchida 0).
+- Orqa chiroqlar: kichik emissive qizil mesh, bloom ushlaydi.
+- **Uzoq fara**: konus uzunligi ×1.6, burchak ×1.2, intensivlik ×2, 6–8 kadrda.
+
+### Fara chaqnashi (o'lchangan v6)
+- Puls: ko'tarilish **2 kadr**, yarim kenglik **8 kadr**, so'nish ~6 kadr; ketma-ket 3 ta puls **0,6 s** oraliqda. Kadr yorqinligi Y ≈ +19 (55 → 75).
+- Ko'rinishi: fara joyida bloom (UnrealBloomPass threshold 0.8, strength 1.2–1.8 puls paytida) + **anamorfik gorizontal chiziq**: faraga yopishgan juda ingichka, keng `PlaneGeometry` (en ≈ kadr kengligi, bo'yi 2–4 px), additive oq-moviy, opacity pulsga ergashadi. Kameraga qaratilgan (billboard).
+- Chaqnash bilan bir kadrda aksent rangli **puls halqa** (HTML qatlamda, mashinaga proyeksiya qilingan); yorliq undan 2 kadr keyin.
+
+### Dunyoga bog'langan yorliqlar va yo'lak bo'yog'i
+- Pill joyi har kadrda: `obj.getWorldPosition(v).add(offsetY).project(camera)` → piksel → HTML `transform`. §9 dagi yorliq qoidalari amal qiladi; pill mashina ustida 40–80 px yuqorida.
+- **Yo'lak bo'yog'i** 3D'da: yo'lak ustida 2 sm balandlikda yupqa `PlaneGeometry`, `MeshBasicMaterial` yashil/qizil, opacity 0.35–0.5, `depthWrite: false`, oldi tomonga qarab alpha so'nadi.
+  - Ruxsat: opacity 0 → 0.45, 2 kadr; yorliq 2 kadr keyin; to'q sariq punktir strelka `Line2` (dashed) bilan yoki HTML SVG proyeksiyada chiziladi.
+  - Taqiq: 2 kadrda to'liq; yo'lak ustida doira ✕ (HTML, proyeksiya qilingan), overshoot yo'q.
+- **Kamera**: orqadan kuzatish (masofa 6–8 m, balandlik 2–3 m, FOV 40–50) yoki 60° yuqoridan. Kamera mashina bilan bir xil tezlikda yuradi, ozgina kechikadi (`lerp` emas — `t` dan hisoblangan siljish: `camZ = carZ(t - 0.15) - 7`).
+
+### Ranglar
+- Fon monoxrom ko'k-kulrang; to'yingan rang faqat chiroqlar va HUD'da.
+- HUD ma'no ranglari `foydali-reels` §2-F va §7 da.
+
+### Fizika
+Simulyatsiya kerak emas: tezlik, tormoz va quvib o'tish kinematik funksiyalar. Spidometr = `v(t)` dan hisoblanadi (raqam har 2 kadrda 1 birlik o'zgaradi), shuning uchun HUD va 3D doim sinxron.
+
+## 15. Unumdorlik
 
 - Sahna < 200k uchburchak. Takrorlanuvchi narsalar (daraxt, g'isht, zarracha) `InstancedMesh` bilan.
 - Statik geometriya birlashtiriladi (`mergeGeometries`). Soya faqat kerakli obyektlarda.
 - Kadr chizish 1080×1920 da < 150 ms. Eng og'ir paytni bir marta o'lchang (`hyperframes` review).
 - Shader va geometriya `buildReady` ichida tayyorlanadi, birinchi seek'da kompilyatsiya bo'lmaydi.
 
-## 14. Tekshirish ro'yxati
+## 16. Tekshirish ro'yxati
 
 - [ ] 3D mavzuga sabab bilan tanlangan: ichki tuzilish yoki jarayon ko'rinadi
-- [ ] Bitta uslub, brend ranglari faqat aksentda
+- [ ] Bitta uslub; palitra mavzudan (60/30/10), aksent faqat kalit joylarda
 - [ ] Hamma narsa `t` dan: bir kadrni ikki marta snapshot qilsa, bir xil chiqadi (`ffmpeg … -lavfi psnr` → `inf`)
 - [ ] Har shotda bitta nomli kamera harakati; kesish faqat mavzu almashganda
 - [ ] Har "Mana bu…" lahzasida yorliq obyektga yopishgan (3 xil kamera holatida tekshirilgan)
@@ -306,4 +425,8 @@ Sinovdan saboq: faqat quyosh + rim bo'lsa soyalar qop-qora chiqadi. Fill nur qo'
 - [ ] Obyekt y 420–1150 zonasida, titr va HUD uchun joy bor
 - [ ] Z-fighting, soya titrashi, NaN qora kadr yo'q
 - [ ] Kadr < 150 ms, uchburchak < 200k
+- [ ] Format D: yorug'lik va titr rangi bitta `speakers` ro'yxatidan; AI-shar haqiqatan sahnani yoritadi (PointLight)
+- [ ] Dunyo almashishi chaqnashning eng yorqin kadrlarida; kamera yo'li geometriya ichidan o'tmaydi
+- [ ] Format F: chaqnash 2 kadrda ko'tariladi; halqa → yorliq 2 kadr; yorliqlar mashina bilan yuradi (3 kamera holatida tekshirilgan); spidometr `v(t)` dan
+- [ ] `renderer.compile` ishlatilgan (`compileAsync` emas); og'ir 3D uchun uzun timeout'lar berilgan
 - [ ] `foydali-reels` tekshiruv ro'yxati ham o'tdi (ilmoq, titr, ovoz, CTA)
