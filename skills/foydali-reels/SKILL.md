@@ -1,6 +1,6 @@
 ---
 name: foydali-reels
-description: "The foydali.dev Instagram Reels formula: 3-second hook, 7 formats (features, rule, chain, AI dialogue, UI steps, 3D signal simulation, slash-command demo), karaoke and dialogue captions, HUD, motivated transitions, a palette per topic, CTA, voice. Read when making a 9:16 Uzbek-language video about AI and technology."
+description: "The foydali.dev Instagram Reels formula: 3-second hook, 8 formats (features, rule, chain, AI dialogue, UI steps, 3D signal simulation, slash-command demo, thought video), writing and rhetoric, karaoke and dialogue captions, HUD, motivated transitions, a palette per topic, CTA, voice. Read when making a 9:16 Uzbek-language video about AI and technology."
 license: MIT
 metadata:
   author: isoqovrozimurod
@@ -9,14 +9,16 @@ metadata:
 
 # The foydali.dev Reels formula
 
-This skill holds the rules for making short videos (Reels) for the foydali.dev Instagram blog. It comes from a frame-by-frame analysis of seven reference videos:
+This skill holds the rules for making short videos (Reels) for the foydali.dev Instagram blog. It comes from a frame-by-frame analysis of nine reference videos:
 - **v1**: 2.5D motion graphics, 11 chapters × 4 s (a rule, a risk);
 - **v2**: showing phone and app features, 2 chapters;
 - **v3**: a 3D cutaway diorama, a "problem → solution" chain;
 - **v4**: a 3D character in dialogue with an AI orb mentor; the light shows who is speaking; a payoff moment; a looping ending;
 - **v5**: a light UI tutorial in 7 steps; one blur-focus motion language; no music; a keyword CTA;
 - **v6**: a low-poly 3D night-highway simulation, one signal per chapter, meaning-coloured labels riding on the cars, a question-card CTA;
-- **v7**: a slash-command demo inside a chat UI, a dot-matrix dissolve, a card snapping to full screen, an occlusion cut.
+- **v7**: a slash-command demo inside a chat UI, a dot-matrix dissolve, a card snapping to full screen, an occlusion cut;
+- **v8**: a thought video (an empathy essay): strong writing and rhetoric, one metaphor image per sentence, a shape morph, "marker" captions, voice with no music;
+- **v9**: a "5 tools" list: a 3D cartoon avatar presenter, real screenshot cards, number badges, pill tags, a "links in the description" CTA.
 
 Read this skill first for every new Reel. Then:
 - `animatsiya-qoidalari` (motion rules);
@@ -36,17 +38,18 @@ The original Uzbek text of this skill is in `SKILL.uz.md`. Reply in the user's l
 - **Colour comes from the topic, not the brand**: each Reel's palette is picked from its topic, characters and story (§12). The brand colours (dark #070B1A, electric blue #2F6BFF, violet #7C3AED, cyan #22D3EE) are not required: they are one option in the catalogue ("Night cyber"). If every video uses one palette, the feed gets boring.
 - **Banned**: copying the reference creators' names, handles, T-shirt text or avatars; made-up statistics, fake follower counts, fake comments. Numbers come only from a real source.
 
-## 2. Seven formats: pick one by topic
+## 2. Eight formats: pick one by topic
 
 | Format | When | Length | Based on |
 |---|---|---|---|
-| **A. "N hidden features"** | Phone, app, AI tool, setting, life hack | 45–70 s | v2 |
+| **A. "N hidden features"** | Phone, app, AI tool, setting, life hack; an "N tools/plugins" list | 45–70 s | v2, v9 |
 | **B. "Rule / risk / myth"** | A rule, a fine, a mistake, busting a myth, statistics | 35–50 s | v1 |
 | **C. "Problem → solution chain"** | A process, a system, "how it works", building something | 60–150 s | v3 (3D) |
 | **D. "AI mentor dialogue"** | "Doing X with AI": a bot, a site, automation; a topic that scares beginners | 60–75 s | v4 (3D or 2.5D) |
 | **E. "Guide in N steps"** | An exact workflow in an app, a terminal or an AI tool; a fast, cheap video | 35–45 s | v5 (UI mock-ups) |
 | **F. "Signal / rule simulation"** | The "language" or rules of a system: signals, states, allowed and forbidden; each rule is one visible event | 40–60 s | v6 (3D low-poly sim) |
 | **G. "Slash-command demo"** | One tool, many results: a catalogue of commands, effects or prompts | 25–35 s | v7 (UI mock-up + result) |
+| **H. "Thought video"** | Something people misjudge; a verdict, a fear, a myth; "why do people …?" | 60–95 s | v8 (metaphor images + strong writing) |
 
 ### A. "N hidden features" (v2)
 
@@ -59,6 +62,13 @@ The original Uzbek text of this skill is in `SKILL.uz.md`. Reply in the user's l
 | Next chapter | … | A different colour world, a different transition |
 | Summary | 4–5 s | Kinetic text on a coloured background: the whole benefit in one sentence |
 | CTA | 5–8 s | Profile card + "Follow" |
+
+**The "N tools" variant (v9, 52 s):** works even when the author does not show their face.
+- Hook: a question ("Want to build a full Y with X?") + a numeric promise ("Here are five plugins… and all of them are free"). A 1–5 list builds row by row on screen with the names **blurred** (not said yet — an open loop).
+- Each chapter ≈ 7–8 s: "The first — NAME" → what it does (one verb) → one concrete proof (a number: "49 agents"; a status: "official"; a place: "on your own computer"). A **0.33 s pause** in the voice before each chapter.
+- A two-layer frame: a real screenshot card at the top (a GitHub page, docs, a terminal), the caption in the middle, the presenter at the bottom (our own 3D avatar or the author). The avatar makes one gesture per sentence: finger up (a number), hand on chin (thinking), fists (excitement), pointing at the viewer ("you"), thumbs up, a wave (goodbye).
+- Ending: "I put all the links … in the description" + a post mock-up (a numbered list of links) + "Save the video", the bookmark fills.
+- The links must really be in the description. Every tool on the list is real and checked.
 
 ### B. "Rule / risk / myth" (v1)
 
@@ -149,6 +159,29 @@ Inside a UI mock-up (chat or terminal) a command is typed, the result is born in
 - The results must be real (a real screen recording or a real render). No fake "effects".
 - Tie the loop to the music: in v7 ≈144 BPM, one loop ≈ 8 beats.
 
+### H. "Thought video" (v8)
+
+The goal is not to inform but to **change how the viewer sees something**. The thesis in one sentence: "We see X, but we do not see Y." Writing rules are in §13.
+
+| Part | Time (in 91 s) | What happens |
+|---|---|---|
+| Challenge | 0–5 s | On camera or in text: "Let me ask you a question. You think you know the answer. But you don't." |
+| The common view | 5–13 s | The question + 3 signs everyone knows, in short sentences |
+| The verdict and why we like it | 13–21 s | "And we conclude: …" + why that conclusion is **convenient for us** |
+| Twist: a thought experiment | 21–36 s | "Now imagine it differently." The viewer is put in that situation with "you"; question → "No." → a new understanding |
+| Metaphor | 36–51 s | The experiment becomes a metaphor and is extended ("not once — it never stops") + a one-word list |
+| Consequence | 51–65 s | The main conclusion on camera + a second metaphor + a contrast pair (the thesis) |
+| Paradox | 65–79 s | "Do you know where the most unfair part is?" + chiasmus + parallel antithesis |
+| Back to the viewer | 79–91 s | "Ask yourself: …" (a triad) → a conditional ending: "If you answer honestly, …" |
+
+- **Visuals:** one image per 1–2 sentences, showing the sentence's **metaphor**, not its words ("expensive loan" → a coin on a fishing hook). One image style for the whole video: dark background, a silhouette, one warm light. The image always moves slowly (~10–15% push-in per second).
+- Images: drawn by us (2.5D/3D, SVG silhouettes) or paid AI images — state the price and ask first.
+- **The face only on the key sentences:** at the start (the challenge), in the middle (the main conclusion), at the end (the most personal word). If the author does not show their face, those moments go fully black with only the text.
+- Where two ideas connect, a **shape morph** (§8).
+- Captions in the "Marker" style (§6). No music, or a very low bed (§9).
+- No "follow us" at the end, or a very soft one: the last sentence stays with the viewer. If a profile card is needed, it comes silently after the question, 2–3 s.
+- Topic examples: "Why are people afraid of AI?", "Why do young people quit programming?", "Why do parents ban phones?" — context before the verdict.
+
 ## 3. The first 3 seconds
 
 - No logo, no greeting, no "today we'll talk about". The main object and a question or promise are there from the very first frame.
@@ -166,8 +199,9 @@ Inside a UI mock-up (chat or terminal) a command is typed, the result is born in
 - **Rhythm**: something on screen changes every 0.5–1 s (a word, a chip, a number, the camera). A new idea every 3–8 s.
 - **Open loops**: "and the second one…", "But…", "that's only half". Every answer opens a new question.
 - **Show where we are**: a chapter tag ("● 01 · NAME"), a progress bar or path chips.
-- **No silence**: the narration is continuous, no pause longer than 0.3 s. There are two exceptions:
+- **No silence**: the narration is continuous, no pause longer than 0.3 s. Exceptions:
   - format E: there are 0.3–0.6 s pauses between steps, and the transition lands in that pause;
+  - format H: 0.3–0.5 s of silence after each sentence, so it can "sink in" (v8);
   - a deliberate 0.5 s of black and silence before the payoff (format D).
 - **The payoff moment**: the promised thing really shows on screen (a notification arrives, a file opens, a number changes). Before it, a 2–3 s riser; at the peak, a flash; then silence and the result.
 - **The ending returns to the start** (callback); the last frame invites a rewatch. In v4 the last flash takes the video back to its first scene, so the video loops.
@@ -199,6 +233,14 @@ Each video uses one style:
 | Background | None | None. 6–8 px black outline + soft shadow | None. Soft shadow. Above it a small dark pill: "● YOU" or "● AI" (18–20 px, wide tracking) |
 | Karaoke | Upcoming word grey (40%), spoken word white. In format E each word enters with a 0.15 s blur-in | All white, the word being spoken in the video's accent colour | The other words white, the active word **in the speaker's colour**: the person cyan (the #22D3EE family, #88E2F4 in v4), the AI its own colour (#F09673 in v4) |
 | Keyword | In the chapter colour (cyan, yellow) | — | In the speaker's colour |
+
+**The "Marker" style (v8, format H):**
+- A left-aligned block at the top left. A small white all-caps line (28–34 px) + the keyword on its own line, very large and narrow (condensed, 800–900, 80–110 px).
+- A new word first appears dim grey (~2 frames), then turns white.
+- The keyword appears white; **4–6 frames later** an accent-coloured box is drawn under it from left to right (≈ 8 frames, 0.27 s), with a thin cursor bar leading it; the word ends up black. It is "drawing with a marker", not karaoke.
+- Only one sentence on screen, built word by word. When it ends, the block fades out in 4 frames.
+
+**The "Mixed type" style (v9):** a bold black sans-serif + the keyword in an **accent-coloured italic serif**. The upcoming word is light grey, the spoken one black. Works well on light backgrounds.
 
 In v4 the dialogue caption stays in one place for the whole video: at ~67% of the frame height (y ≈ 1290 at 1080×1920, inside the caption zone). The speaker pill sits ~40 px above it. The camera places the face above the caption.
 
@@ -260,6 +302,20 @@ Components added from v6 and v7:
 | **"Working" line** (v7) | A small logo + "Working: name…" + a small CAPS tag on the right | Right after the bubble, then the dot-matrix dissolve |
 | **Result mosaic** (v7) | A 6×N grid of small video cards | Slides up from below (~0.25 s), under the CTA |
 
+Components added from v8 and v9:
+
+| Component | Look | Animation |
+|---|---|---|
+| **Metaphor image** (v8) | A full-screen image: dark background, a silhouette, one warm light | Always a slow push-in (~10–15% per second) + a slight rotation; it never stops |
+| **Marker box** (v8) | An accent-coloured rectangle under the keyword | Left to right in 8 frames with a leading cursor; the word goes from white to black |
+| **Screen card** (v9) | A white card, rounded corners, a soft shadow; a real screen inside (GitHub, docs, terminal) | Straightens from small and tilted into place in 4–6 frames; the old one fades out in 2 frames |
+| **Number badge + logo** (v9) | "1"…"5" in an accent square top left, the tool's logo top right, its name below | The name builds word by word (with the voice) |
+| **On-screen highlight** (v9) | The key phrase inside the card highlighted in the accent (as if the text were selected) | The highlight spreads left to right when the phrase is said |
+| **Pill tags** (v9) | Accent and black pills under the card: "5 plugins", "Free" | Pop from very small in 2–4 frames; each new one joins beside the last; they repeat the spoken word |
+| **Blurred list** (v9) | Numbered rows 1–N with the names blurred | Rows join one by one in 2–4 frames; names unblur when their chapter arrives |
+| **Avatar presenter** (v9) | A 3D cartoon character in the lower 45% of the frame (our own) | One gesture per sentence; a soft ~4-frame dissolve between gestures |
+| **Description CTA** (v9) | A post mock-up: a numbered list of links + a "In the description ↓" pill + a bookmark | The list builds, the pill drops in, the bookmark goes from empty to filled |
+
 Colours carry meaning: red = danger or cost, green = benefit or free, blue = water or information, orange = heat or warning, grey = time.
 
 ## 8. Transitions: the topic is the cause
@@ -280,6 +336,8 @@ Use 3–5 kinds of transition in one video. The same transition never comes twic
 | Act boundary, "the world changes" (format D) | **Coloured flash** (below), with a particle burst if needed |
 | Steps in the same style (format E) | **Blur-focus swap** (below), one for the whole video |
 | AI is working, a result is being born (format G) | **Dot-matrix dissolve** (below) |
+| One idea turns into another ("that's why", "that is exactly …") (format H) | **Shape morph** (below) |
+| The next item on a list (format A, v9) | The old card fades out in 2 frames, the new one straightens from a tilt |
 | From a card to full screen (format G) | **Snap grow**: 1–2 frames, the in-between frame at ~110% size |
 | The place or world changes, hiding a cut | **Occlusion cut**: an object (a hand, a card, a 3D object) fully covers the camera for 2–4 frames and the scene changes while it is covered |
 | Allowed / forbidden (format F) | Lane paint: allowed is soft (6 frames), forbidden is hard (2 frames) |
@@ -305,6 +363,8 @@ Use 3–5 kinds of transition in one video. The same transition never comes twic
 - In v7 the dot colour is #F18E6F–#F68657 (on cream). For us the dots are this video's accent colour.
 - In a canvas: pick each dot's visibility deterministically with `hash(i,j) < progress` (seeded), not `Math.random()`.
 
+**Shape morph** (v8): the outline of the previous image's object glows over 8 frames → the accent colour fills the shape over 10 frames → the shape becomes the next object (head → bell), ~1 s in all. Only where there is a bridge of meaning, 1–2 times per video. In code: `flubber`/MorphSVG between two SVG paths, or a shape key in 3D; with images, a masked swap.
+
 **Occlusion cut** (v7 clap-cut): the covering object closes the frame in 2–3 frames, stays fully closed for 1–2 frames, and opens on the new scene in 3–4 frames. If the closing and opening move the same way, the eye does not notice the cut.
 
 **Placement**:
@@ -321,6 +381,8 @@ Use 3–5 kinds of transition in one video. The same transition never comes twic
   - Format E: it can have no music (v5). The voice is clear and quick, with 0.3–0.6 s pauses.
   - Format F: the voice leads, the music is very low (v6: bass −28 dB, mids −21 dB); the edit follows the speech, not a beat.
   - Format G: music and voice are equal (v7: bass −22 dB), a fast pulse (≈144 BPM); each loop lands on a musical phrase, and the high end lifts at the result.
+  - Format H: **no music** (v8). A slower pace (~130 words/minute). 0.3–0.5 s of full silence after each sentence — the exception to the "no silence" rule in §4. Almost no SFX.
+  - "N tools" (v9): the voice leads, the music is very low; a 0.33 s pause before each chapter.
 - **SFX** (+3…6 dB over the voice, louder than the music):
   - whoosh on transitions;
   - pop on chips;
@@ -332,8 +394,8 @@ Use 3–5 kinds of transition in one video. The same transition never comes twic
 
 ## 10. Workflow
 
-1. **Topic and format** (A–G). The promise in one sentence: "What will the viewer know or be able to do at the end?"
-2. **Script** in Uzbek, part by part: for each part the voice text, what is on screen, the keyword, the transition. Check the hook and the ending separately.
+1. **Topic and format** (A–H). The promise in one sentence: "What will the viewer know or be able to do at the end?"
+2. **Script** in Uzbek, following the writing rules in §13, part by part: for each part the voice text, what is on screen, the keyword, the transition. Check the hook and the ending separately.
 3. **Palette and brief**: pick the palette by §12 (name, 4 hex values, colour script) and log it. Then the 6-tag brief from `animatsiya-qoidalari`, with the banned list; the palette goes into the brief.
 4. **Evidence material**: real screen recordings (ask the user or record them together), real numbers and sources.
 5. **Voice**: generated in NeuronAI with permission → word timings.
@@ -361,6 +423,8 @@ Use 3–5 kinds of transition in one video. The same transition never comes twic
 - [ ] Comment cards and like counts are real (or have no numbers and are marked as examples)
 - [ ] Format F: every chapter runs event → (2 frames) → name → consequence; colours match their meaning (red = danger, green = allowed); labels move with their objects
 - [ ] Format G: the UI mock-up is our own (no other app's logo); the results are real; the dot-matrix dissolve is deterministic (seeded)
+- [ ] Format H: the thesis fits in one sentence; the thought experiment uses "you"; every image is a metaphor; the ending is a question to the viewer, not a verdict
+- [ ] Writing (§13): average sentence ≤ 6 words; every paragraph ends on a short punch; one concrete proof or number per chapter; if "links in the description" is said, they are really there
 
 ## 12. Colour: every Reel has its own palette
 
@@ -406,3 +470,40 @@ Palettes measured from the references may be used too (colour only, never the cr
 - v4 night room: #02040F, #2F4BAB, #88E2F4, warm #F09673;
 - v5 cream and terracotta: #EEEDE4, #C05D38;
 - v6 night highway: #040812, #2D2D32, orange #ED8526, gold #E9C736.
+
+## 13. Writing: the craft of words and sentences
+
+These rules apply to every format. Most of them come from v8, which changes the viewer's mind with 41 sentences and 197 words.
+
+### Sentences
+- **Average sentence 4–6 words.** In v8 the average is 4.8; 14 of 41 sentences are 3 words or shorter. Only one long sentence (15–20 words) per video — for the most important line.
+- **Every paragraph ends on a short punch:** "But you don't." "It's their own fault." "It's simply busy." The punch is 1–3 words, often a negation or an affirmation.
+- **A one-word list** makes the load felt: "Rent. Debt. The child's clothes. Tomorrow's bread." Each is its own sentence and its own caption.
+- **Speak to "you".** The viewer is put inside the situation: "You have an exam tomorrow."
+- One sentence, one idea. One caption block, one sentence.
+
+### Rhetorical devices (3–5 per video)
+| Device | Template | Example (v8, translated) |
+|---|---|---|
+| Knowledge challenge | "You think … But …" | "You think you know the answer. But you don't." |
+| Exposing the convenience | "It's the most convenient answer. Because it …" | "…because it excuses us." |
+| Thought experiment | "Now imagine it differently. …" | a phone call the night before an exam |
+| Question → no → insight | "Is it X? No. It's simply Y." | "Has your intelligence dropped? No. It's simply busy." |
+| Metaphor + extension | "X is exactly that Y. Only it …" | "Poverty is that phone call. Only it doesn't ring once." |
+| Contrast pair | "We see X. We don't see Y." | the decision / the head |
+| Chiasmus | "The one for whom A costs most is the one most forced into A" | mistakes / forced |
+| Parallel antithesis | "When the rich …, … When the poor …, …" | experience / one step lower |
+| Rising triad | "in their X, with their Y, with their Z" | place / head / nights |
+| Conditional ending | "If you answer honestly, …" | you won't rush to judge |
+
+### Philosophy and tone
+- The video gives a **way of seeing**, not information: the viewer leaves with a new lens, not a fact.
+- Don't scold the viewer. First say their view out loud, respectfully, then let them test it themselves.
+- Context instead of blame: "We see the decision, not the head at the moment of the decision."
+- Let the viewer draw the conclusion: the last line is a question or a condition, not an order.
+- If a scientific idea is used (e.g. scarcity takes up mental bandwidth), it comes through story and metaphor; the source goes in the post text.
+
+### Turning it into captions and voice
+- **One** keyword per sentence (a negation, a load, a result), marked with the "marker" or the accent.
+- A full stop = a 0.3–0.5 s pause (format H) or 0.1–0.2 s (other formats).
+- For TTS, give the text in this shape: short sentences, clear punctuation; place pauses with SSML or by generating sentences separately.
