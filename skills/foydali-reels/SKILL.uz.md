@@ -1,11 +1,11 @@
 > O'zbekcha asl matn. Agent o'qiydigan asosiy fayl: `SKILL.md` (inglizcha).
 > Original Uzbek text. The file agents read is `SKILL.md` (English).
 >
-> **Tavsif / Description:** foydali.dev Instagram Reels formulasi: 3 soniyalik ilmoq, 8 format (funksiya, qoida, zanjir, AI dialog, UI qadamlar, 3D ishora simulyatsiyasi, slash-buyruq demo, fikr-video), matn va ritorika, karaoke va dialog titr, HUD, sababli o'tishlar, mavzuga qarab palitra, CTA, ovoz. AI va texnologiya bo'yicha o'zbekcha 9:16 video qilishda o'qing.
+> **Tavsif / Description:** foydali.dev Instagram Reels formulasi: 3 soniyalik ilmoq, 9 format (funksiya, qoida, zanjir, AI dialog, UI qadamlar, 3D ishora simulyatsiyasi, slash-buyruq demo, fikr-video, bo'lingan ekran), 4:5 karusel, matn va ritorika, karaoke va dialog titr, HUD, sababli o'tishlar, mavzuga qarab palitra, CTA, ovoz. AI va texnologiya bo'yicha o'zbekcha 9:16 video qilishda o'qing.
 
 # foydali.dev Reels formulasi
 
-Bu skill foydali.dev Instagram blogi uchun qisqa video (Reels) tayyorlash qoidalari. U to'qqizta namuna videoning kadrma-kadr tahlilidan olingan:
+Bu skill foydali.dev Instagram blogi uchun qisqa video (Reels) tayyorlash qoidalari. U 13 ta namuna video va bitta karuselning kadrma-kadr tahlilidan olingan:
 - **v1**: 2.5D motion grafika, 11 bob × 4 s (qoida, xavf);
 - **v2**: telefon va ilova funksiyalarini ko'rsatish, 2 bob;
 - **v3**: 3D kesma diorama, "muammo → yechim" zanjiri;
@@ -15,6 +15,11 @@ Bu skill foydali.dev Instagram blogi uchun qisqa video (Reels) tayyorlash qoidal
 - **v7**: chat UI ichida slash-buyruq demo, nuqtali eritish, kartadan to'liq ekranga snap, okklyuziya kesimi;
 - **v8**: fikr-video (hamdardlik esse): kuchli matn va ritorika, har gapga metafora rasmi, shakl morfi, "marker" titr, musiqasiz ovoz;
 - **v9**: "5 ta vosita" ro'yxati: 3D multfilm avatar boshlovchi, haqiqiy ekran kartalari, raqam nishoni, pill teglar, "linklar opisaniyada" CTA.
+- **t1**: "3 ta vosita": yaltiroq pol ustida 3D obyektlar, bitta ekran ham oynada, ham 3D monitorda;
+- **t2**: "7 ta repo": ilmoqda boshlovchi, keyin to'liq grafika, har bobga alohida fon dunyosi;
+- **t3**: bitta vosita taqdimoti: boshlovchi tepada, ekran pastda, titr chokda;
+- **t4**: "5 ta konnektor": grafika tepada, boshlovchi pastda, qizil ramka bilan ta'kidlash, e'tirozlar bloki;
+- **k1**: 4:5 karusel, 11 slayd, bitta qat'iy qolip (§14).
 
 Har yangi Reels'da avval shu skillni o'qing. Keyin:
 - `animatsiya-qoidalari` (harakat qoidalari);
@@ -32,11 +37,11 @@ To'liq tahlillar va kadrlar muallif kompyuterida saqlanadi, bu repoga kiritilmag
 - **Rang brenddan emas, mavzudan**: har Reels palitrasi mavzu, personaj va ssenariydan tanlanadi (§12). Brend ranglari (to'q #070B1A, elektr ko'k #2F6BFF, binafsha #7C3AED, moviy #22D3EE) majburiy emas: ular katalogdagi bitta variant ("Tungi kiber"). Hamma video bitta palitrada bo'lsa, lenta zerikarli bo'ladi.
 - **Taqiqlangan**: namuna mualliflarining nomi, handle'i, futbolka yozuvi, avatarini ko'chirish; to'qima statistika, soxta followers soni, soxta sharhlar. Raqam faqat haqiqiy manbadan olinadi.
 
-## 2. Sakkizta format: mavzuga qarab bittasini tanlang
+## 2. To'qqizta format: mavzuga qarab bittasini tanlang
 
 | Format | Qachon | Davomiylik | Asosi |
 |---|---|---|---|
-| **A. "N ta yashirin funksiya"** | Telefon, ilova, AI vosita, sozlama, lifehack; "N ta vosita/plagin" ro'yxati | 45–70 s | v2, v9 |
+| **A. "N ta yashirin funksiya"** | Telefon, ilova, AI vosita, sozlama, lifehack; "N ta vosita/plagin" ro'yxati | 45–70 s | v2, v9, t1 |
 | **B. "Qoida / xavf / afsona"** | Qoida, jarima, xato, afsonani buzish, statistika | 35–50 s | v1 |
 | **C. "Muammo → yechim zanjiri"** | Jarayon, tizim, "qanday ishlaydi", qurilish | 60–150 s | v3 (3D) |
 | **D. "AI murabbiy dialogi"** | "AI bilan X qilish": bot, sayt, avtomatlashtirish; boshlovchi uchun qo'rqinchli mavzu | 60–75 s | v4 (3D yoki 2.5D) |
@@ -44,6 +49,7 @@ To'liq tahlillar va kadrlar muallif kompyuterida saqlanadi, bu repoga kiritilmag
 | **F. "Ishora / qoida simulyatsiyasi"** | Bir tizimning "tili" yoki qoidalari: signal, holat, ruxsat va taqiq; har qoida bitta ko'rinadigan hodisa | 40–60 s | v6 (3D low-poly sim) |
 | **G. "Slash-buyruq demo"** | Bitta vosita ko'p natija beradi: buyruqlar, effektlar, promptlar katalogi | 25–35 s | v7 (UI maket + natija) |
 | **H. "Fikr-video"** | Odamlar noto'g'ri tushunadigan hodisa; hukm, qo'rquv, afsona; "nega odamlar …?" | 60–95 s | v8 (metafora rasmlari + kuchli matn) |
+| **I. "Bo'lingan ekran"** | Muallif (yoki avatar) gapiradi va shu paytda ekran isbotlaydi: vosita taqdimoti, "N ta vosita", foydasini biznes misolida tushuntirish | 45–105 s | t2, t3, t4 |
 
 ### A. "N ta yashirin funksiya" (v2)
 
@@ -63,6 +69,12 @@ To'liq tahlillar va kadrlar muallif kompyuterida saqlanadi, bu repoga kiritilmag
 - Kadr ikki qavat: tepada haqiqiy ekran kartasi (GitHub sahifasi, hujjat, terminal), o'rtada titr, pastda boshlovchi (o'zimizning 3D avatar yoki muallif). Avatar har jumlaga bitta ishora qiladi: barmoq yuqoriga (raqam), iyak (o'ylash), mushtlar (hayajon), tomoshabinga ko'rsatish ("siz"), bosh barmoq, qo'l silkitish (xayr).
 - Yakun: "Hammasining linkini … opisaniyaga yozib qo'ydim" + post maketi (raqamli havolalar ro'yxati) + "Videoni saqlab qo'ying", xatcho'p to'ladi.
 - Linklar haqiqatan opisaniyada bo'lishi shart. Ro'yxatdagi har vosita haqiqiy va tekshirilgan.
+
+**"3D pol" varianti (t1, 37 s):** yuzsiz, qimmat ko'rinadigan "N ta vosita".
+- Bitta dunyo: qora yaltiroq pol, har obyektning aksi va ostida yumshoq soya. Ilmoqda mavzu belgisi → **3D "?"** (muammo, fon to'q sariqqa o'tadi) → **3D papka** "Vositalar" ochiladi (va'da).
+- Har vositada kadr ikki qavat: tepada tekis oyna ichida haqiqiy ekran yozuvi, pastda **o'sha ekran** 3D monitorlar halqasida yoki noutbukda. Pastki qavat yangi ma'lumot bermaydi, chuqurlik beradi.
+- HUD: chapda "① Nom", o'ngda "1/3". Sarlavha yo'q, uning o'rnida titr.
+- Vosita ≈ 7 s: nomi → nima beradi → qachon kerak. CTA: kalit so'z pufagi va PDF xuddi shu polda 3D obyekt bo'lib turadi.
 
 ### B. "Qoida / xavf / afsona" (v1)
 
@@ -176,6 +188,26 @@ Maqsad — ma'lumot berish emas, **tomoshabinning qarashini o'zgartirish**. Tezi
 - Oxirida "obuna bo'ling" yo'q yoki juda yumshoq: yakuniy jumla tomoshabinda qoladi. Profil kartasi kerak bo'lsa, savoldan keyin jim, 2–3 s.
 - Mavzu misollari: "Nega odamlar AI'dan qo'rqadi?", "Nega yoshlar dasturlashni tashlab ketadi?", "Nega ota-onalar telefonni taqiqlaydi?" — hukmdan oldin kontekst.
 
+### I. "Bo'lingan ekran" (t2, t3, t4)
+
+Kadrning yarmi odam (ishonch), yarmi grafika (isbot). Foydali bo'lishining sababi: ko'z yuz va ekran orasida yuradi, shuning uchun uzun video ham sekin tuyulmaydi.
+
+| Bo'lak | Vaqt (106 s da) | Nima bo'ladi |
+|---|---|---|
+| Ilmoq | 0–4 s | Boshlovchi to'liq kadrda yoki yarimda + katta va'da ("Claude uchun 5 ta konnektor"). Eng kuchli so'z rangli qutida |
+| Muammo va metafora | 4–12 s | Bitta maishiy o'xshatish butun mavzuni tushuntiradi: "konnektor — bu perexodnik". Vositalar guruhi: **ko'z** (o'qiydi) va **qo'l** (bajaradi) |
+| Bob | 12–20 s | Boshlovchi **to'liq kadrda** 1,5 s ("1 · Nom", barmoq bilan sanaydi) → 50/50 → vosita nima qiladi → **bitta biznes misoli raqam bilan** |
+| E'tirozlar | 6 s | Tomoshabin o'ylayotgan 3 savol ovoz chiqarib aytiladi: "qanday ulanadi? xavfsizmi? limitni yeydimi?" Javobi — qo'llanmada |
+| CTA | 8–10 s | Qo'llanma tarkibi ro'yxati + "Izohga KALIT deb yozing" + to'liq kadrda yakun |
+
+- **Ikki tartib:** grafika tepada, odam pastda (t2 ilmog'i, t4) yoki odam tepada, ekran pastda (t3). Bitta videoda bittasi. Grafika tepada bo'lsa, pastdagi IG tugmalari uni yopmaydi — odatda shu yaxshiroq.
+- **Titr chokda:** ikki yarim chegarasida (y ≈ 50%), ikkalasini ham yopmaydi, ko'z sakramaydi.
+- To'liq kadr ↔ yarim almashuvi qattiq kesim bilan, **gap o'rtasida**: ovoz uzilmaydi, o'tish effekti yo'q.
+- Grafika odam aytgan **gapga** almashadi (t3 da har 3–5 s: sahifa → terminal → natija → soat → telefon).
+- Boshlovchi faqat ilmoqda ham bo'lishi mumkin (t2: 0–6 s), keyin to'liq grafika.
+- Muallif yuzini ko'rsatmasa: o'zimizning 3D avatar (v9) yoki format A "3D pol". Boshqa odamning yuzi ishlatilmaydi.
+- Misoldagi raqamlar haqiqiy bo'ladi yoki ekranda "misol" deb belgilanadi (t4 dagi voronka belgilanmagan — takrorlamaymiz).
+
 ## 3. Birinchi 3 soniya
 
 - Logotip, salom va "bugun gaplashamiz" bo'lmaydi. Birinchi kadrdayoq asosiy obyekt va savol yoki va'da turadi.
@@ -235,6 +267,13 @@ Har videoda bitta uslub ishlatiladi:
 - Ekranda faqat bitta gap, u so'zma-so'z quriladi. Gap tugagach blok 4 kadrda xiralashadi.
 
 **"Aralash shrift" uslubi (v9):** qora qalin sans-serif + kalit so'z **aksent rangli kursiv serif**. Kelayotgan so'z och kulrang, aytilgani qora. Och fonda yaxshi ishlaydi.
+
+**"Quti" uslubi (t1, t2):** faol so'z quti ichida, quti so'zdan so'zga **sakraydi** (silliq siljimaydi).
+- Qora fonda: oq matn, faol so'z oq qutida qora (t1).
+- Har qanday fonda: butun ibora oq qutida, faol so'z aksent qutida oq, keng (extended) qora shrift (t2). Fon dunyosi almashsa ham o'qiladi.
+- 2–4 so'zlik ibora; bob almashganda titr joyidan qimirlamaydi, o'tish uning orqasida bo'ladi.
+
+**"Chok" uslubi (t3, t4, format I):** titr ikki yarim chegarasida. Kichik CAPS oq matn to'q pill'da (t4) yoki oq qutida, kalit so'z rangli (t3).
 
 Dialog titri v4 da butun video davomida bir joyda turadi: kadr balandligining ~67% ida (1080×1920 da y ≈ 1290, titr zonasi ichida). Gapiruvchi pill undan ~40 px yuqorida. Kamera yuzni titr ustiga joylaydi.
 
@@ -310,6 +349,20 @@ v8 va v9 dan qo'shilgan komponentlar:
 | **Avatar boshlovchi** (v9) | Kadr pastki 45% ida 3D multfilm personaj (o'zimizniki) | Har jumlaga bitta ishora; ishoralar orasida ~4 kadrli yumshoq xiralashuv |
 | **Opisaniya CTA** (v9) | Post maketi: raqamli havolalar ro'yxati + "Opisaniyada ↓" pill + xatcho'p | Ro'yxat quriladi, pill tushadi, xatcho'p bo'sh → to'la |
 
+Telegram namunalaridan (t1–t4) qo'shilgan komponentlar:
+
+| Komponent | Ko'rinishi | Animatsiya |
+|---|---|---|
+| **Ta'kid ramkasi** (t4) | Haqiqiy ekranning kerakli qismi atrofida qizil ramka, qolgani kulrang pardada, yonida qizil pill izoh: "Yarmi shu yerda ketadi" | Parda va ramka birga: **4 kadrda** (0,13 s) chizib bo'linadi, pill shu bilan birga ochiladi. 0,6–1,5 s turadi, 2 kadrda ketadi. Variant: 4 burchak qavsi |
+| **3D belgi almashuvi** (t1) | Yaltiroq polda mavzu belgisi → "?" | Yangisi eskisining **ichidan** o'sadi, eskisi uning ichiga kichrayadi: 5–6 kadr, 2–3 ta mayda kub uchib chiqadi |
+| **3D papka** (t1) | "Vositalar" yozuvli papka, ichidan qog'ozlar | Ochiladi; keyingi sahna monitori **papka ichidan** ko'tariladi (≈8 kadr), tepadagi oyna shu paytda yonadi |
+| **Ekran va uning 3D nusxasi** (t1) | Tepada tekis oyna, pastda o'sha ekran monitorlar halqasida yoki noutbukda, aksi bilan | Halqa sekin aylanadi; ekran almashsa ikkalasi birga almashadi |
+| **Tez hisoblagich** (t2) | Katta raqam | 49 → 81 → 95 → 99: ≈0,5 s, sekinlashib to'xtaydi, aylanayotganda vertikal blur |
+| **Uslublar to'ri** (t2) | 99 ta kichik kadr | Raqam kichrayib sarlavhaga aylanadi, to'r qatorma-qator ≈0,6 s da to'ladi, kursor kerakligini tanlaydi |
+| **Fon dunyosi** (t2) | Har bobga o'z foni: ko'l, to'q ko'kda suzuvchi so'zlar, 3D setka, oq qog'oz | HUD (handle, nom pill'i) va titr joyida qoladi, faqat dunyo almashadi |
+| **Tanlash ramkasi** (t2, t3) | Kalit so'z atrofida muharrirdagidek 4 tutqichli ramka | So'z bilan birga chiqadi, ozgina qiyshaygan |
+| **Izoh → DM** (t1, t2) | Izoh qatoriga KALIT yoziladi, yuboriladi, DM'da fayl kartasi keladi | Yozish → yuborish → karta 0,3 s. Nima olishini ko'rsatadi. Va'da qilingan fayl haqiqatan tayyor bo'lishi shart |
+
 Ranglar ma'no beradi: qizil = xavf yoki xarajat, yashil = foyda yoki bepul, ko'k = suv yoki ma'lumot, to'q sariq = issiqlik yoki ogohlantirish, kulrang = vaqt.
 
 ## 8. O'tishlar: mavzu sabab bo'ladi
@@ -333,6 +386,9 @@ Bitta videoda 3–5 xil o'tish ishlatiladi. Bir xil o'tish ketma-ket ikki marta 
 | Bir tushuncha ikkinchisiga aylanadi ("shuning uchun", "ana shu …") (format H) | **Shakl morfi** (pastda) |
 | Ro'yxatning keyingi bandi (format A, v9) | Eski karta 2 kadrda xiralashadi, yangisi qiya holatdan to'g'rilanadi |
 | Kartadan to'liq ekranga (format G) | **Snap o'sish**: 1–2 kadr, oraliq kadr ~110% kattalikda |
+| Bob almashadi, har bobning o'z dunyosi bor (t2) | **Qattiq parda**: yangi fon o'ngdan 3–4 kadrda suriladi, titr va handle joyida qoladi; yangi dunyo avval bo'sh, elementlari keyin chiqadi |
+| Bir misoldan keyingisiga (t4) | **Gorizontal surtma**: karta 2–3 kadrda blur bilan cho'zilib ketadi, 2 kadr bo'sh fon, yangisi kiradi |
+| Yangi obyekt oldingisidan chiqadi (t1) | Papka ichidan monitor, karta ichidan oq varaq ko'tariladi |
 | Joy yoki dunyo almashadi, kesimni yashirish | **Okklyuziya kesimi**: obyekt (qo'l, karta, 3D obyekt) kamerani 2–4 kadr to'liq yopadi, yopiq kadrda sahna almashadi |
 | Ruxsat / taqiq (format F) | Yo'lak bo'yog'i: ruxsat yumshoq (6 kadr), taqiq qattiq (2 kadr) |
 
@@ -384,11 +440,12 @@ Bitta videoda 3–5 xil o'tish ishlatiladi. Bir xil o'tish ketma-ket ikki marta 
   - muhrga zarba;
   - bosishga click;
   - CTA'da "ding".
+- **SFX manbasi:** Openverse API — kalitsiz, `api.openverse.org/v1/audio/?q=click&license=cc0` (2026-12-13 da sinalgan: 240 ta CC0 "click"). Litsenziya filtri doim qo'yiladi, natijadagi `license` va `foreign_landing_url` loyihaga yozib qo'yiladi. Bitta kadrga aniq tushadi: ovozning **eng baland nuqtasi** (fayl boshi emas) harakat kadriga qo'yiladi.
 - Bir xil SFX'ning 2–3 varianti almashtirib ishlatiladi.
 
 ## 10. Ish tartibi
 
-1. **Mavzu va format** (A–H). Bitta jumlada va'da: "Tomoshabin oxirida nimani biladi yoki qila oladi?"
+1. **Mavzu va format** (A–I). Bitta jumlada va'da: "Tomoshabin oxirida nimani biladi yoki qila oladi?"
 2. **Ssenariy** o'zbekcha, §13 dagi matn qoidalari bilan, bo'lakma-bo'lak: har bo'lakda ovoz matni, ekranda nima, kalit so'z, o'tish. Ilmoq va yakunni alohida tekshiring.
 3. **Palitra va brief**: palitra §12 bo'yicha tanlanadi (nomi, 4 hex, rang ssenariysi) va jurnalga yoziladi. Keyin `animatsiya-qoidalari` dagi 6 tegli brief, taqiqlar ro'yxati bilan; palitra briefga kiradi.
 4. **Dalil materiali**: haqiqiy ekran yozuvlari (foydalanuvchidan so'raladi yoki birga yoziladi), haqiqiy raqam va manbalar.
@@ -418,6 +475,9 @@ Bitta videoda 3–5 xil o'tish ishlatiladi. Bir xil o'tish ketma-ket ikki marta 
 - [ ] Format F: har bobda hodisa → (2 kadr) → nom → oqibat tartibi; rang ma'noga mos (qizil = xavf, yashil = ruxsat); yorliqlar obyekt bilan birga yuradi
 - [ ] Format G: UI maketi o'zimizniki (begona ilova logotipi yo'q); natijalar haqiqiy; nuqtali eritish deterministik (seedli)
 - [ ] Format H: tezis bitta jumlada; fikriy tajriba "siz" bilan; har rasm metafora; yakun hukm emas, tomoshabinga savol
+- [ ] Format I: titr chokda; ekran gapga mos almashadi; har bobda bitta aniq misol; misol raqamlari haqiqiy yoki "misol" deb belgilangan
+- [ ] Ta'kid ramkasi bir vaqtda bitta joyda; parda ketgach ekran yana to'liq o'qiladi
+- [ ] Vosita tavsiya qilinsa: repo yoki sayti ochib tekshirilgan, litsenziyasi va narxi (bepul/pullik) to'g'ri aytilgan
 - [ ] Matn (§13): o'rtacha gap ≤ 6 so'z; har abzats qisqa zarba bilan tugaydi; har bobda bitta aniq dalil yoki raqam; "Linklar opisaniyada" deyilsa — haqiqatan bor
 
 ## 12. Rang: har Reels o'z palitrasida
@@ -501,3 +561,24 @@ Bu qoidalar hamma formatga tegishli. Eng ko'p v8 dan olingan: u 41 gap va 197 so
 - Har gapda **bitta** kalit so'z (inkor, yuk, natija): u "marker" yoki aksent bilan ajratiladi.
 - Gap oxiridagi nuqta = 0,3–0,5 s pauza (format H) yoki 0,1–0,2 s (boshqa formatlar).
 - TTS uchun matn shu ko'rinishda beriladi: qisqa gaplar, tinish belgilari aniq; pauzalar SSML yoki gaplarni alohida generatsiya qilib qo'yiladi.
+
+## 14. Karusel (4:5, k1)
+
+Reels'ga juft post: ro'yxat, taqqoslash, "N ta platforma/vosita". Saqlash uchun eng qulay shakl. O'lcham 1080×1350, 8–11 slayd.
+
+### Slayd qolipi (hamma slaydda bir xil, faqat rang va mazmun almashadi)
+| Zona | Nima turadi |
+|---|---|
+| Tepa 40% (y 0–540) | Mavzu rangidagi maydon + katta logotip yoki obyekt. Chapda avatar va handle, o'ngda "03 / 11" pill |
+| Chok (y ≈ 540) | Katta yumaloq **raqam nishoni** (~160 px, qalin och hoshiya, soya) chokni bosib turadi; yonida 2 ta pill: asosiy raqam va qiyinlik (Oson / O'rta / Qiyin) |
+| Sarlavha | 2 qator: 1-qator qora (**harakat**), 2-qator kulrang (**foyda**): "Komissiyasiz, / pul 100% sizniki" |
+| Jadval karta | Doim bir xil savollar: Nima qilasiz / AI qanday yordam beradi / Kim to'laydi. Oxirgi qator brend rangida: **"Birinchi qadam"** — bugun qilinadigan bitta aniq ish |
+| Pastki chiziq | Progress + "Suring →" |
+
+- Och fon ≈ #F3F2EE, ikkinchi qator kulrangi ≈ #ABABB0. Pastki 60% hech qachon o'zgarmaydi — odam qayerga qarashni 2-slaydda o'rganadi.
+- **Muqova:** natija ko'rinadi (bildirishnoma kartasi chokni bosib turadi) + va'da + 3 pill. Bildirishnomadagi summa haqiqiy bo'lmasa, qo'yilmaydi.
+- **Tartib:** eng qiziq va kam ma'lum band birinchi, hammaga tanish bandlar oxirida.
+- **Oxirgi slayd:** o'sha jadval qolipida 3 harakat (Saqlash / Ulashish / Obuna) + bitta javob beriladigan savol: "Qaysi biridan boshlaysiz?"
+- Reklama bo'lsa, u ochiq "reklama" yoki "o'z mahsulotim" deb yoziladi.
+- Hisoblagich hamma slaydda bir xil (k1 da xato bor: "/ 10" va oxirida "11 / 11").
+- Foiz, stavka va narxlar **joylash kuni rasmiy sahifadan** tekshiriladi: ular tez o'zgaradi. Slayd chetiga "2026-12 holatiga" deb yoziladi.
