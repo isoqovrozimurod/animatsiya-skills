@@ -1,6 +1,6 @@
 ---
 name: foydali-reels
-description: "The foydali.dev Instagram Reels formula: 3-second hook, 8 formats (features, rule, chain, AI dialogue, UI steps, 3D signal simulation, slash-command demo, thought video), writing and rhetoric, karaoke and dialogue captions, HUD, motivated transitions, a palette per topic, CTA, voice. Read when making a 9:16 Uzbek-language video about AI and technology."
+description: "The foydali.dev Instagram Reels formula: 3-second hook, 9 formats (features, rule, chain, AI dialogue, UI steps, 3D signal simulation, slash-command demo, thought video, split screen), 4:5 carousel, writing and rhetoric, karaoke and dialogue captions, HUD, motivated transitions, a palette per topic, CTA, voice. Read when making a 9:16 Uzbek-language video about AI and technology."
 license: MIT
 metadata:
   author: isoqovrozimurod
@@ -9,7 +9,7 @@ metadata:
 
 # The foydali.dev Reels formula
 
-This skill holds the rules for making short videos (Reels) for the foydali.dev Instagram blog. It comes from a frame-by-frame analysis of nine reference videos:
+This skill holds the rules for making short videos (Reels) for the foydali.dev Instagram blog. It comes from a frame-by-frame analysis of 13 reference videos and one carousel:
 - **v1**: 2.5D motion graphics, 11 chapters × 4 s (a rule, a risk);
 - **v2**: showing phone and app features, 2 chapters;
 - **v3**: a 3D cutaway diorama, a "problem → solution" chain;
@@ -19,6 +19,11 @@ This skill holds the rules for making short videos (Reels) for the foydali.dev I
 - **v7**: a slash-command demo inside a chat UI, a dot-matrix dissolve, a card snapping to full screen, an occlusion cut;
 - **v8**: a thought video (an empathy essay): strong writing and rhetoric, one metaphor image per sentence, a shape morph, "marker" captions, voice with no music;
 - **v9**: a "5 tools" list: a 3D cartoon avatar presenter, real screenshot cards, number badges, pill tags, a "links in the description" CTA.
+- **t1**: "3 tools": 3D objects on a glossy floor, the same screen shown both in a window and on a 3D monitor;
+- **t2**: "7 repos": a presenter in the hook, then full graphics, with a separate background world for each chapter;
+- **t3**: a single-tool showcase: presenter on top, screen below, captions on the seam;
+- **t4**: "5 connectors": graphics on top, presenter below, emphasis with a red frame, an objections block;
+- **k1**: a 4:5 carousel, 11 slides, one strict template (§14).
 
 Read this skill first for every new Reel. Then:
 - `animatsiya-qoidalari` (motion rules);
@@ -38,11 +43,11 @@ The original Uzbek text of this skill is in `SKILL.uz.md`. Reply in the user's l
 - **Colour comes from the topic, not the brand**: each Reel's palette is picked from its topic, characters and story (§12). The brand colours (dark #070B1A, electric blue #2F6BFF, violet #7C3AED, cyan #22D3EE) are not required: they are one option in the catalogue ("Night cyber"). If every video uses one palette, the feed gets boring.
 - **Banned**: copying the reference creators' names, handles, T-shirt text or avatars; made-up statistics, fake follower counts, fake comments. Numbers come only from a real source.
 
-## 2. Eight formats: pick one by topic
+## 2. Nine formats: pick one by topic
 
 | Format | When | Length | Based on |
 |---|---|---|---|
-| **A. "N hidden features"** | Phone, app, AI tool, setting, life hack; an "N tools/plugins" list | 45–70 s | v2, v9 |
+| **A. "N hidden features"** | Phone, app, AI tool, setting, life hack; an "N tools/plugins" list | 45–70 s | v2, v9, t1 |
 | **B. "Rule / risk / myth"** | A rule, a fine, a mistake, busting a myth, statistics | 35–50 s | v1 |
 | **C. "Problem → solution chain"** | A process, a system, "how it works", building something | 60–150 s | v3 (3D) |
 | **D. "AI mentor dialogue"** | "Doing X with AI": a bot, a site, automation; a topic that scares beginners | 60–75 s | v4 (3D or 2.5D) |
@@ -50,6 +55,7 @@ The original Uzbek text of this skill is in `SKILL.uz.md`. Reply in the user's l
 | **F. "Signal / rule simulation"** | The "language" or rules of a system: signals, states, allowed and forbidden; each rule is one visible event | 40–60 s | v6 (3D low-poly sim) |
 | **G. "Slash-command demo"** | One tool, many results: a catalogue of commands, effects or prompts | 25–35 s | v7 (UI mock-up + result) |
 | **H. "Thought video"** | Something people misjudge; a verdict, a fear, a myth; "why do people …?" | 60–95 s | v8 (metaphor images + strong writing) |
+| **I. "Split screen"** | The author (or an avatar) talks while the screen proves it: a tool showcase, "N tools", explaining a benefit through a business example | 45–105 s | t2, t3, t4 |
 
 ### A. "N hidden features" (v2)
 
@@ -69,6 +75,12 @@ The original Uzbek text of this skill is in `SKILL.uz.md`. Reply in the user's l
 - A two-layer frame: a real screenshot card at the top (a GitHub page, docs, a terminal), the caption in the middle, the presenter at the bottom (our own 3D avatar or the author). The avatar makes one gesture per sentence: finger up (a number), hand on chin (thinking), fists (excitement), pointing at the viewer ("you"), thumbs up, a wave (goodbye).
 - Ending: "I put all the links … in the description" + a post mock-up (a numbered list of links) + "Save the video", the bookmark fills.
 - The links must really be in the description. Every tool on the list is real and checked.
+
+**The "3D floor" variant (t1, 37 s):** a faceless "N tools" video that looks expensive.
+- One world: a black glossy floor, with a reflection and a soft shadow under every object. In the hook: the topic's symbol → a **3D "?"** (the problem, the background turns burnt orange) → a **3D folder** named "Tools" opens (the promise).
+- For each tool the frame has two layers: a real screen recording in a flat window at the top, and **the same screen** on a ring of 3D monitors or a laptop below. The lower layer adds no new information; it adds depth.
+- HUD: "① Name" on the left, "1/3" on the right. No title: the caption takes its place.
+- A tool ≈ 7 s: its name → what it gives you → when you need it. CTA: the keyword bubble and the PDF stand on the same floor as 3D objects.
 
 ### B. "Rule / risk / myth" (v1)
 
@@ -182,6 +194,26 @@ The goal is not to inform but to **change how the viewer sees something**. The t
 - No "follow us" at the end, or a very soft one: the last sentence stays with the viewer. If a profile card is needed, it comes silently after the question, 2–3 s.
 - Topic examples: "Why are people afraid of AI?", "Why do young people quit programming?", "Why do parents ban phones?" — context before the verdict.
 
+### I. "Split screen" (t2, t3, t4)
+
+Half the frame is a person (trust), half is graphics (proof). Why it helps: the eye moves between the face and the screen, so even a long video does not feel slow.
+
+| Part | Time (in 106 s) | What happens |
+|---|---|---|
+| Hook | 0–4 s | The presenter, full frame or in one half, + a big promise ("5 connectors for Claude"). The strongest word sits in a coloured box |
+| Problem and metaphor | 4–12 s | One everyday comparison explains the whole topic: "a connector is a plug adapter". The tools are grouped: **eyes** (they read) and **hands** (they act) |
+| Chapter | 12–20 s | The presenter **full frame** for 1.5 s ("1 · Name", counting on fingers) → 50/50 → what the tool does → **one business example with a number** |
+| Objections | 6 s | The 3 questions the viewer is already thinking are said out loud: "How do I connect it? Is it safe? Will it eat my limit?" The answers are in the guide |
+| CTA | 8–10 s | A list of what the guide contains + "Comment KEYWORD" + a full-frame ending |
+
+- **Two layouts:** graphics on top and the person below (the t2 hook, t4), or the person on top and the screen below (t3). Use one per video. With graphics on top, the IG buttons at the bottom do not cover them, so that is usually the better choice.
+- **Captions on the seam:** on the line between the halves (y ≈ 50%). They cover neither half and the eye does not jump.
+- Full frame ↔ split is a hard cut **in the middle of a sentence**: the voice does not stop and there is no transition effect.
+- The graphics change with the **sentence** being said (every 3–5 s in t3: page → terminal → result → clock → phone).
+- The presenter may appear only in the hook (t2: 0–6 s), followed by full graphics.
+- If the author does not show their face: our own 3D avatar (v9) or the "3D floor" variant of format A. Never use another person's face.
+- Numbers in an example are real, or marked "example" on screen (the funnel in t4 is not marked; do not repeat that).
+
 ## 3. The first 3 seconds
 
 - No logo, no greeting, no "today we'll talk about". The main object and a question or promise are there from the very first frame.
@@ -241,6 +273,13 @@ Each video uses one style:
 - Only one sentence on screen, built word by word. When it ends, the block fades out in 4 frames.
 
 **The "Mixed type" style (v9):** a bold black sans-serif + the keyword in an **accent-coloured italic serif**. The upcoming word is light grey, the spoken one black. Works well on light backgrounds.
+
+**The "Box" style (t1, t2):** the active word sits in a box, and the box **jumps** from word to word (it does not slide smoothly).
+- On a black background: white text, the active word black in a white box (t1).
+- On any background: the whole phrase in a white box, the active word white in an accent box, a wide (extended) black font (t2). It stays readable even when the background world changes.
+- Phrases of 2–4 words; when the chapter changes the caption does not move, and the transition happens behind it.
+
+**The "Seam" style (t3, t4, format I):** the caption sits on the line between the two halves. Small white all-caps text on a dark pill (t4), or a white box with a coloured keyword (t3).
 
 In v4 the dialogue caption stays in one place for the whole video: at ~67% of the frame height (y ≈ 1290 at 1080×1920, inside the caption zone). The speaker pill sits ~40 px above it. The camera places the face above the caption.
 
@@ -316,6 +355,20 @@ Components added from v8 and v9:
 | **Avatar presenter** (v9) | A 3D cartoon character in the lower 45% of the frame (our own) | One gesture per sentence; a soft ~4-frame dissolve between gestures |
 | **Description CTA** (v9) | A post mock-up: a numbered list of links + a "In the description ↓" pill + a bookmark | The list builds, the pill drops in, the bookmark goes from empty to filled |
 
+Components added from t1–t4:
+
+| Component | Look | Animation |
+|---|---|---|
+| **Emphasis frame** (t4) | A red frame around the part of a real screen that matters, the rest under a grey veil, a red pill note beside it: "Half of them leave here" | Veil and frame together: drawn in **4 frames** (0.13 s), the pill opens with them. Holds 0.6–1.5 s, leaves in 2 frames. Variant: 4 corner brackets |
+| **3D symbol swap** (t1) | The topic's symbol on a glossy floor → "?" | The new one grows from **inside** the old one, which shrinks into it: 5–6 frames, with 2–3 small cubes flying out |
+| **3D folder** (t1) | A folder labelled "Tools" with papers inside | It opens; the next scene's monitor rises **out of the folder** (≈8 frames) while the window above lights up |
+| **A screen and its 3D copy** (t1) | A flat window at the top; below it the same screen on a monitor ring or a laptop, with a reflection | The ring turns slowly; when the screen changes, both change together |
+| **Fast counter** (t2) | A big number | 49 → 81 → 95 → 99 in ≈0.5 s, slowing to a stop, with vertical blur while it spins |
+| **Style grid** (t2) | 99 small frames | The number shrinks into a heading, the grid fills row by row in ≈0.6 s, a cursor picks the one needed |
+| **Background world** (t2) | A background per chapter: a lake, words floating in navy, a 3D grid, white paper | The HUD (handle, name pill) and the caption stay put; only the world changes |
+| **Selection frame** (t2, t3) | A frame with 4 handles around the keyword, as in an editor | Appears with the word, slightly tilted |
+| **Comment → DM** (t1, t2) | KEYWORD is typed in the comment field and sent, then a file card arrives in the DM | Type → send → card in 0.3 s. It shows what the viewer will get. The promised file must really exist |
+
 Colours carry meaning: red = danger or cost, green = benefit or free, blue = water or information, orange = heat or warning, grey = time.
 
 ## 8. Transitions: the topic is the cause
@@ -339,6 +392,9 @@ Use 3–5 kinds of transition in one video. The same transition never comes twic
 | One idea turns into another ("that's why", "that is exactly …") (format H) | **Shape morph** (below) |
 | The next item on a list (format A, v9) | The old card fades out in 2 frames, the new one straightens from a tilt |
 | From a card to full screen (format G) | **Snap grow**: 1–2 frames, the in-between frame at ~110% size |
+| A new chapter, each with its own world (t2) | **Hard wipe**: the new background slides in from the right in 3–4 frames, the caption and handle stay put; the new world starts empty and its elements come in after |
+| From one example to the next (t4) | **Horizontal swipe**: the card stretches away with blur in 2–3 frames, 2 frames of empty background, the new one enters |
+| The new object comes out of the previous one (t1) | A monitor rises out of a folder, a white sheet out of a card |
 | The place or world changes, hiding a cut | **Occlusion cut**: an object (a hand, a card, a 3D object) fully covers the camera for 2–4 frames and the scene changes while it is covered |
 | Allowed / forbidden (format F) | Lane paint: allowed is soft (6 frames), forbidden is hard (2 frames) |
 
@@ -390,11 +446,12 @@ Use 3–5 kinds of transition in one video. The same transition never comes twic
   - thud on stamps;
   - click on taps;
   - "ding" on the CTA.
+- **SFX source:** the Openverse API needs no key: `api.openverse.org/v1/audio/?q=click&license=cc0` (tested 2026-12-13: 240 CC0 results for "click"). Always set the licence filter, and log each result's `license` and `foreign_landing_url` in the project. To land on the exact frame, align the sound's **loudest point** (not the start of the file) with the action's frame.
 - Alternate 2–3 variants of the same SFX.
 
 ## 10. Workflow
 
-1. **Topic and format** (A–H). The promise in one sentence: "What will the viewer know or be able to do at the end?"
+1. **Topic and format** (A–I). The promise in one sentence: "What will the viewer know or be able to do at the end?"
 2. **Script** in Uzbek, following the writing rules in §13, part by part: for each part the voice text, what is on screen, the keyword, the transition. Check the hook and the ending separately.
 3. **Palette and brief**: pick the palette by §12 (name, 4 hex values, colour script) and log it. Then the 6-tag brief from `animatsiya-qoidalari`, with the banned list; the palette goes into the brief.
 4. **Evidence material**: real screen recordings (ask the user or record them together), real numbers and sources.
@@ -424,6 +481,9 @@ Use 3–5 kinds of transition in one video. The same transition never comes twic
 - [ ] Format F: every chapter runs event → (2 frames) → name → consequence; colours match their meaning (red = danger, green = allowed); labels move with their objects
 - [ ] Format G: the UI mock-up is our own (no other app's logo); the results are real; the dot-matrix dissolve is deterministic (seeded)
 - [ ] Format H: the thesis fits in one sentence; the thought experiment uses "you"; every image is a metaphor; the ending is a question to the viewer, not a verdict
+- [ ] Format I: captions on the seam; the screen changes with the sentence; one concrete example per chapter; example numbers are real or marked "example"
+- [ ] The emphasis frame marks one place at a time; once the veil lifts, the screen is fully readable again
+- [ ] If a tool is recommended: its repo or site was opened and checked, and its licence and price (free/paid) are stated correctly
 - [ ] Writing (§13): average sentence ≤ 6 words; every paragraph ends on a short punch; one concrete proof or number per chapter; if "links in the description" is said, they are really there
 
 ## 12. Colour: every Reel has its own palette
@@ -507,3 +567,24 @@ These rules apply to every format. Most of them come from v8, which changes the 
 - **One** keyword per sentence (a negation, a load, a result), marked with the "marker" or the accent.
 - A full stop = a 0.3–0.5 s pause (format H) or 0.1–0.2 s (other formats).
 - For TTS, give the text in this shape: short sentences, clear punctuation; place pauses with SSML or by generating sentences separately.
+
+## 14. Carousel (4:5, k1)
+
+A companion post to a Reel: a list, a comparison, "N platforms/tools". It is the easiest shape to save. Size 1080×1350, 8–11 slides.
+
+### Slide template (the same on every slide; only the colour and content change)
+| Zone | What goes there |
+|---|---|
+| Top 40% (y 0–540) | A field in the topic's colour + a large logo or object. Avatar and handle on the left, a "03 / 11" pill on the right |
+| Seam (y ≈ 540) | A large round **number badge** (~160 px, thick light border, shadow) sits across the seam; beside it 2 pills: the key number and the difficulty (Easy / Medium / Hard) |
+| Heading | 2 lines: line 1 black (**the action**), line 2 grey (**the benefit**): "No commission, / 100% of the money is yours" |
+| Table card | Always the same questions: What you do / How AI helps / Who pays. The last row is filled with the brand colour: **"First step"**, one concrete thing to do today |
+| Bottom line | Progress + "Swipe →" |
+
+- Light background ≈ #F3F2EE, the grey of line 2 ≈ #ABABB0. The bottom 60% never changes: by slide 2 the reader has learned where to look.
+- **Cover:** the result is visible (a notification card across the seam) + the promise + 3 pills. If the amount in the notification is not real, leave it out.
+- **Order:** the most interesting and least known item first, the ones everybody knows last.
+- **Last slide:** the same table template with 3 actions (Save / Share / Follow) + one question that is easy to answer: "Which one will you start with?"
+- If there is an advert, it is openly labelled "ad" or "my own product".
+- The counter is the same on every slide (k1 gets this wrong: "/ 10", then "11 / 11" at the end).
+- Percentages, rates and prices are checked **on the official page on the day of posting**, because they change quickly. Put "as of 2026-12" in the corner of the slide.
